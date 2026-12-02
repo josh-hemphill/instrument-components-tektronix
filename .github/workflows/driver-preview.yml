@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: josh-hemphill/instrument-components
-          ref: 4105d6659ad46b163ca9f252cc250b01fc5e0ba8
+          ref: a8747e65cfed5b84342f3d79ebc63ec961d40ca8
           path: .release-sdk
           sparse-checkout: tools/release-package.py
           sparse-checkout-cone-mode: false
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: josh-hemphill/instrument-components
-          ref: 4105d6659ad46b163ca9f252cc250b01fc5e0ba8
+          ref: a8747e65cfed5b84342f3d79ebc63ec961d40ca8
           path: .release-sdk
           sparse-checkout: tools/release-package.py
           sparse-checkout-cone-mode: false

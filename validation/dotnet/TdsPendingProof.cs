@@ -78,7 +78,7 @@ internal static class TdsPendingProof
             PendingAt=pendingAt;Message=test.Script[PendingAt].Message;Response=test.Script[PendingAt].Response;
             var prefix=test.Script.Take(PendingAt).ToList();
             if(second is not null){prefix.AddRange(test.Script.Skip(PendingAt+1).Where(s=>s.Kind!="close"));prefix.AddRange(second.Script.Where(s=>s.Kind!="close"));}
-            if(owned)prefix.Add(new("close"));Script=new(prefix);
+            if(owned)prefix.Add(new("close"));Script=FixtureScripts.Create(prefix);
         }
         public bool Step(string message,bool write)
         {
@@ -103,12 +103,14 @@ internal static class TdsPendingProof
         public async ValueTask<IAsyncMessageIo> OpenAsync(DriverOpenContext context,CancellationToken cancellationToken=default)=>new NativeIo(this,await Script.OpenAsync(context,cancellationToken));
         private sealed class SyncIo(Host host,IMessageIo inner):IMessageIo
         {
+            public MessageCapabilities Capabilities=>inner.Capabilities;
             public void Write(string message){Require(!host._nativeOnly,"Native path used sync write");if(host.Step(message,true))host.PendingSync();else inner.Write(message);}
             public string Query(string message){Require(!host._nativeOnly,"Native path used sync query");return host.Step(message,false)?host.PendingSync():inner.Query(message);}
             public void Dispose()=>inner.Dispose();
         }
         private sealed class NativeIo(Host host,IAsyncMessageIo inner):IAsyncMessageIo
         {
+            public MessageCapabilities Capabilities=>inner.Capabilities;
             public async ValueTask WriteAsync(string message,CancellationToken cancellationToken=default){if(host.Step(message,true))await host.Pending(cancellationToken);else await inner.WriteAsync(message,cancellationToken);}
             public async ValueTask<string> QueryAsync(string message,CancellationToken cancellationToken=default)=>host.Step(message,false)?await host.Pending(cancellationToken):await inner.QueryAsync(message,cancellationToken);
             public void Dispose()=>inner.Dispose();

@@ -6,6 +6,7 @@ using InstrumentComponents.TestKit;
 using Vendor=InstrumentComponents.Drivers.Tektronix.Drivers;
 using Identity=InstrumentComponents.Drivers.DeviceIdentity;
 await Proof.Run();
+await ExtendedProof.RunAsync();
 internal static class Proof {
     private static Dictionary<string,InventoryBinding> Bindings()=>Vendor.Profiles().ToDictionary(p=>p.Id,p=>{
         var psu=p.Operations.Contains(Operation.CatalogDcPowerSupplySetVoltage);var fgen=p.Operations.Contains(Operation.CatalogFunctionGeneratorOutputEnable);var outputs=new List<Output>();
@@ -19,14 +20,14 @@ internal static class Proof {
         TdsProof.Run();
         await TdsProof.AdmissionAsync();
         await TdsPendingProof.Run();
-        var empty=new Script([]);var registration=Vendor.Factories(empty);var passive=new DriverRegistry(registration);
+        var empty=FixtureScripts.Create([]);var registration=Vendor.Factories(empty);var passive=new DriverRegistry(registration);
         foreach(var factory in registration)foreach(var rule in factory.Descriptor.Rules){
             var identity=rule switch {ExactIdentityRule r=>new Identity(r.Manufacturer,r.Model),ExactProductRule r=>new Identity(VendorId:r.VendorId,ProductId:r.ProductId),_=>throw new InvalidOperationException("Expected exact migrated hint")};
             if(passive.Select(Candidate with{Identity=identity}).DriverId!=factory.Descriptor.Id)throw new InvalidOperationException("Identity ambiguity");
         }
         if(empty.Opens!=0)throw new InvalidOperationException("Passive selection opened IO");
         for(var mode=0;mode<4;mode++)foreach(var test in GeneratedDrivers.GeneratedCases.Create()){
-            var script=new Script(test.Script);var bindings=test.Id.Split('|')[1]=="U"?null:Bindings();
+            var script=FixtureScripts.Create(test.Script);var bindings=test.Id.Split('|')[1]=="U"?null:Bindings();
             var connections=bindings?.Select(p=>new InstrumentComponents.Drivers.Tektronix.ConnectionBinding(p.Key,Candidate.Endpoint,p.Value)).ToArray();
             var registry=new DriverRegistry(test.Id.StartsWith("tektronix.tds1002|",StringComparison.Ordinal)?[TdsFixture.Factory(script,mode==1)]:mode==1?Vendor.NativeFactories(script,connections:connections):Vendor.Factories(script,connections:connections));var selection=new DriverSelection(DriverId:test.Id.Split('|')[0]);
             var sync=mode==0?registry.Open(Candidate,selection):null;var native=mode==1?await registry.OpenNativeAsync(Candidate,selection):null;var worker=mode>=2?await registry.OpenWorkerAsync(Candidate,selection):null;

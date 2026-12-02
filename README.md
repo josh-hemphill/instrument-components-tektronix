@@ -1,5 +1,14 @@
 # Instrument Components Tektronix drivers
 
+## Unreleased development capabilities
+
+Current 0.4 admission requires TDS2CMA/TDS2CMAX. TDS2CM remains unresolved because the primary compatibility statements conflict; see the [applicability evidence](spec/extended-capabilities.md). Historical 0.3 commissioning notes below do not establish current admission.
+
+The current source expands the earlier 0.3 subsets. These additions require a new preview version and matching SDK; publication and hardware validation are separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
+
+The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
+
+
 Independently packaged Rust (`instrument-driver-tektronix`) and .NET (`InstrumentComponents.Drivers.Tektronix`)
 source-derived profiles, coordinated release target `0.3.0-alpha.1`. Check registries and the matching release for availability;
 no devices in this library have physical bench validation yet.
@@ -78,7 +87,7 @@ The committed exact wire cases now execute through endpoint bindings, including 
 
 The exact confirmed model is **TDS1002**, without A/B. The coordinated **0.3.0-alpha.1** target includes its explicit manual-derived scalar backend. The historical 0.2 distribution excludes this factory. Hardware validation remains pending. Current package execution and Council distribution review gate publication; check the matching release for public availability.
 
-Register Rust `tds1002::Factory` / C# `Tds1002Factory` explicitly, with exact endpoint bindings and frozen module/probe/commissioning configuration. Each selected endpoint has its own probe factors. A documented **TDS2CM, TDS2CMA or TDS2CMAX** module is required for this GPIB subset. **TDS2MEM does not supply GPIB**. No direct USB/B-model adapter assumption or automatic interface discovery is made. Manufacturer TEKTRONIX and exact models TDS1002/TDS 1002 are passive matches; A/B aliases never match.
+Register Rust `tds1002::Factory` / C# `Tds1002Factory` explicitly, with exact endpoint bindings and frozen module/probe/commissioning configuration. Each selected endpoint has its own probe factors. Current development source requires a commissioned **TDS2CMA or TDS2CMAX** module. TDS2CM admission is withheld because the primary applicability tables conflict; see the [development contract](spec/extended-capabilities.md) for the affirmative and conflicting evidence. **TDS2MEM does not supply GPIB**. No direct USB/B-model adapter assumption or automatic interface discovery is made. Manufacturer TEKTRONIX and exact models TDS1002/TDS 1002 are passive matches; A/B aliases never match.
 
 The ten supported neutral methods are Set/ReadTimebaseScale, SetChannelScale/Display/Coupling, Run/Stop/Single and fresh MeasureVpp/Frequency on channels1/2. Nominal timebase is5ns–50s/div in the model's1–2.5–5 sequence; vertical settings use the declared1/10/100/1000 voltage-probe factor and exact nominal scales. Waveform transfer, trigger source/level/slope setters, reset/shutdown/identity and math/current/B-only commands are deferred. Existing MDO3024 profiles remain unchanged and do not substitute for this factory.
 

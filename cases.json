@@ -2662,6 +2662,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 5.00000000000E-09"
         },
@@ -2711,6 +2716,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -2764,6 +2774,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E-08"
         },
@@ -2813,6 +2828,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -2866,6 +2886,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 1.00000000000E-07"
         },
@@ -2915,6 +2940,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -2968,6 +2998,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 5.00000000000E-07"
         },
@@ -3017,6 +3052,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3070,6 +3110,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E-06"
         },
@@ -3119,6 +3164,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3172,6 +3222,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 1.00000000000E-05"
         },
@@ -3221,6 +3276,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3274,6 +3334,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 5.00000000000E-05"
         },
@@ -3323,6 +3388,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3376,6 +3446,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E-04"
         },
@@ -3425,6 +3500,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3478,6 +3558,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 1.00000000000E-03"
         },
@@ -3527,6 +3612,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3580,6 +3670,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 5.00000000000E-03"
         },
@@ -3629,6 +3724,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3682,6 +3782,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E-02"
         },
@@ -3731,6 +3836,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3784,6 +3894,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 1.00000000000E-01"
         },
@@ -3833,6 +3948,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3886,6 +4006,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 5.00000000000E-01"
         },
@@ -3935,6 +4060,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -3988,6 +4118,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E+00"
         },
@@ -4037,6 +4172,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -4090,6 +4230,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 1.00000000000E+01"
         },
@@ -4141,6 +4286,11 @@
           "response": "MAIN"
         },
         {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
           "kind": "write",
           "message": ":HOR:MAIN:SCA 2.50000000000E+01"
         },
@@ -4190,6 +4340,11 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -6657,8 +6812,62 @@
           "response": "0"
         },
         {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
           "kind": "write",
           "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": "SEQUENCE"
         },
         {
           "kind": "write",
@@ -6973,8 +7182,62 @@
           "response": "0"
         },
         {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
           "kind": "write",
           "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": "SEQUENCE"
         },
         {
           "kind": "write",
@@ -7750,7 +8013,7 @@
       "expectedError": "UnsupportedOperation"
     },
     {
-      "id": "tektronix.tds1002|E|deferred-operation-1",
+      "id": "tektronix.tds1002|E|qualified-trigger-source",
       "calls": [
         {
           "operation": "OscilloscopeSetTriggerSource",
@@ -7761,13 +8024,46 @@
       ],
       "script": [
         {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:TYPE EDGE"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:EDGE:SOU CH1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
           "kind": "close"
         }
       ],
-      "expectedError": "UnsupportedOperation"
+      "expected": {
+        "kind": "unit"
+      }
     },
     {
-      "id": "tektronix.tds1002|E|deferred-operation-2",
+      "id": "tektronix.tds1002|E|qualified-trigger-level",
       "calls": [
         {
           "operation": "OscilloscopeSetTriggerLevel",
@@ -7778,13 +8074,77 @@
       ],
       "script": [
         {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:SCA?",
+          "response": "1.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.0"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
           "kind": "close"
         }
       ],
-      "expectedError": "UnsupportedOperation"
+      "expected": {
+        "kind": "unit"
+      }
     },
     {
-      "id": "tektronix.tds1002|E|deferred-operation-3",
+      "id": "tektronix.tds1002|E|qualified-trigger-slope",
       "calls": [
         {
           "operation": "OscilloscopeSetTriggerSlope",
@@ -7795,10 +8155,43 @@
       ],
       "script": [
         {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:TYPE EDGE"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:EDGE:SLO RISE"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
           "kind": "close"
         }
       ],
-      "expectedError": "UnsupportedOperation"
+      "expected": {
+        "kind": "unit"
+      }
     },
     {
       "id": "tektronix.tds1002|E|dese-reject-0",
@@ -25149,8 +25542,8 @@
           "response": "MAIN"
         },
         {
-          "kind": "write",
-          "message": ":HOR:MAIN:SCA 1.00000000000E-03",
+          "kind": "query",
+          "message": ":ACQ:MODE?",
           "error": "Transport"
         },
         {
@@ -25192,6 +25585,61 @@
           "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:SCA 1.00000000000E-03",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSetTimebaseScale-action-failure-7",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 0.001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "write",
@@ -25751,8 +26199,8 @@
           "response": "0"
         },
         {
-          "kind": "write",
-          "message": ":ACQ:STOPA SEQ",
+          "kind": "query",
+          "message": ":HOR:VIEW?",
           "error": "Transport"
         },
         {
@@ -25789,12 +26237,13 @@
           "response": "0"
         },
         {
-          "kind": "write",
-          "message": ":ACQ:STOPA SEQ"
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
         },
         {
-          "kind": "write",
-          "message": ":ACQ:STATE RUN",
+          "kind": "query",
+          "message": ":DISP:FORM?",
           "error": "Transport"
         },
         {
@@ -25831,8 +26280,860 @@
           "response": "0"
         },
         {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-7",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-8",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-9",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-10",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-11",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-12",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-13",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-14",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STOPA SEQ",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-15",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
           "kind": "write",
           "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-16",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": "SEQUENCE"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE RUN",
+          "error": "Transport"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Transport"
+    },
+    {
+      "id": "tektronix.tds1002|E|OscilloscopeSingle-action-failure-17",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": "SEQUENCE"
         },
         {
           "kind": "write",

@@ -5,7 +5,7 @@ use instrument_driver_tektronix::tds1002::{
     Binding, Commissioning, CommunicationModule, Configuration, Factory, Probe,
 };
 use instrument_runtime::{DriverRegistry, Selection};
-use instrument_testkit::{Script, ScriptStep};
+use instrument_testkit::ScriptStep;
 use std::{collections::BTreeSet, sync::Arc};
 pub fn run() -> Result<()> {
     let ids = [
@@ -30,7 +30,7 @@ pub fn run() -> Result<()> {
         );
     }
     steps.push(ScriptStep::Close(Ok(())));
-    let script = Script::new(steps);
+    let script = crate::trusted_script(steps);
     // Application code begins here. Replace Script with an application-supplied
     // commissioned connector enforcing LF/EOI,256-byte bodies and finite deadlines.
     // CM/CMA/CMAX GPIB, main/YT/normal trigger, matching probes, clean status,

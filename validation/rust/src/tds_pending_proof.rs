@@ -86,7 +86,7 @@ impl Host {
             prefix.push(ScriptStep::Close(Ok(())));
         }
         Self {
-            script: Script::new(prefix),
+            script: crate::trusted_script(prefix),
             pending_at,
             pending_message,
             pending_write: write,
@@ -174,6 +174,9 @@ impl AsyncConnector for Host {
     }
 }
 impl MessageIo for SyncIo {
+    fn capabilities(&self) -> instrument_scpi::MessageCapabilities {
+        self.inner.capabilities()
+    }
     fn write(&mut self, message: &str) -> Result<()> {
         assert!(!self.host.native_only);
         if self.host.step(message, true) {
@@ -195,6 +198,9 @@ impl MessageIo for SyncIo {
     }
 }
 impl AsyncMessageIo for NativeIo {
+    fn capabilities(&self) -> instrument_scpi::MessageCapabilities {
+        self.inner.capabilities()
+    }
     fn write<'a>(&'a mut self, message: &'a str) -> DriverFuture<'a, ()> {
         Box::pin(async move {
             if self.host.step(message, true) {

@@ -19,18 +19,18 @@ internal static class TdsProof
     }
     private static void Synchronous()
     {
-        var script=new Script([]);
+        var script=FixtureScripts.Create([]);
         Tds1002Factory Build(IEnumerable<Tds1002Binding> bindings)=>new(bindings,script);
         Error(DriverErrorKind.InvalidArgument,()=>Build([]));
-        foreach(var module in new[]{Tds1002CommunicationModule.Unknown,Tds1002CommunicationModule.Tds2Mem,(Tds1002CommunicationModule)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]));
+        foreach(var module in new[]{Tds1002CommunicationModule.Unknown,Tds1002CommunicationModule.Tds2Cm,Tds1002CommunicationModule.Tds2Mem,(Tds1002CommunicationModule)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]));
         foreach(var probe in new[]{Tds1002Probe.Unknown,(Tds1002Probe)99})foreach(var channel in new[]{1,2})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=channel==1?TdsFixture.Configuration with{Channel1Probe=probe}:TdsFixture.Configuration with{Channel2Probe=probe}}]));
         foreach(var commissioning in new[]{Tds1002Commissioning.Unknown,(Tds1002Commissioning)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{Commissioning=commissioning}}]));
         foreach(var scheme in new[]{"hpib","usb","\u00a0scpi","scpi\u2003"})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Endpoint=new(scheme,"fixture")} ]));
         Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Endpoint=new("scpi"," \t")} ]));
         Error(DriverErrorKind.InvalidArgument,()=>Build([Binding,Binding with{Endpoint=new(" \tSCPI ","fixture")} ]));
         var valid=Enumerable.Range(0,4096).Select(i=>Binding with{Endpoint=new("scpi","route"+i)}).ToArray();Build(valid);Error(DriverErrorKind.InvalidArgument,()=>Build(valid.Append(Binding)));
-        foreach(var module in new[]{Tds1002CommunicationModule.Tds2Cm,Tds1002CommunicationModule.Tds2Cma,Tds1002CommunicationModule.Tds2Cmax})Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]);
-        var factory=Build([Binding]);Require(factory.Descriptor.Operations.Count==10,"Exact operation subset");var registry=new DriverRegistry([factory]);
+        foreach(var module in new[]{Tds1002CommunicationModule.Tds2Cma,Tds1002CommunicationModule.Tds2Cmax})Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]);
+        var factory=Build([Binding]);Require(factory.Descriptor.Operations.Count==26,"Exact operation subset");var registry=new DriverRegistry([factory]);
         foreach(var model in new[]{"TDS1002","TDS 1002"})Require(registry.Select(Candidate with{Identity=new("tektronix",model)}).DriverId=="tektronix.tds1002","Passive identity");
         foreach(var model in new[]{"TDS1002A","TDS1002B","TDS2002"})Error(DriverErrorKind.DriverNotFound,()=>registry.Select(Candidate with{Identity=new("TEKTRONIX",model)}));
         Error(DriverErrorKind.InvalidArgument,()=>registry.Open(Candidate with{Endpoint=new("scpi","unbound")},Selection));
@@ -40,7 +40,7 @@ internal static class TdsProof
         var cases=GeneratedDrivers.GeneratedCases.Create();var normal=cases.Single(c=>c.Id=="tektronix.tds1002|E|acquisition-Stop");
         foreach(var test in cases.Where(c=>c.Id.StartsWith("tektronix.tds1002|",StringComparison.Ordinal)&&c.ExpectedError is not null))
         {
-            var hadIo=test.Script.Any(s=>s.Kind!="close");var steps=test.Script.Where(s=>s.Kind!="close").Concat(hadIo?[ScriptStep.Close()]:normal.Script);var host=new Script(steps);
+            var hadIo=test.Script.Any(s=>s.Kind!="close");var steps=test.Script.Where(s=>s.Kind!="close").Concat(hadIo?[ScriptStep.Close()]:normal.Script);var host=FixtureScripts.Create(steps);
             var handle=new DriverRegistry([TdsFixture.Factory(host,false)]).Open(Candidate,Selection);
             for(var i=0;i<test.Calls.Count;i++){if(i+1==test.Calls.Count)Error(test.ExpectedError!.Value,()=>handle.Invoke(test.Calls[i]));else handle.Invoke(test.Calls[i]);}
             if(hadIo){var events=host.Events.Count;Error(DriverErrorKind.SessionNeedsRecovery,()=>new Oscilloscope(handle).Stop());Require(host.Events.Count==events,"Failure retried IO");}else Invoke(handle,normal);
@@ -61,7 +61,7 @@ internal static class TdsProof
     {
         var steps=new List<ScriptStep>();
         foreach(var(factor,wire)in new[]{("10","2.00000000000E-02"),("100","2.00000000000E-01")})steps.AddRange([ScriptStep.Write(":HEAD OFF"),ScriptStep.Write(":VERB ON"),ScriptStep.Query(":DESE?","255"),ScriptStep.Query("*ESR?","0"),ScriptStep.Query(":CH1:PRO?",factor),ScriptStep.Write(":CH1:SCA "+wire),ScriptStep.Query("*ESR?","0"),ScriptStep.Close()]);
-        var script=new Script(steps);var factory=new Tds1002Factory([Binding,new(new("scpi","other"),TdsFixture.Configuration with{Channel1Probe=Tds1002Probe.X100})],script);
+        var script=FixtureScripts.Create(steps);var factory=new Tds1002Factory([Binding,new(new("scpi","other"),TdsFixture.Configuration with{Channel1Probe=Tds1002Probe.X100})],script);
         var registry=new DriverRegistry([factory]);var first=registry.Open(Candidate,Selection);new Oscilloscope(first).SetChannelScale(1,.02);first.Close();
         var second=registry.Open(Candidate with{Endpoint=new("scpi","other")},Selection);var before=script.Events.Count;
         Error(DriverErrorKind.InvalidArgument,()=>new Oscilloscope(second).SetChannelScale(1,.02));Require(script.Events.Count==before,"Endpoint inherited other probe");
@@ -77,7 +77,7 @@ internal static class TdsProof
                 var raw=value.ToString("E11",CultureInfo.InvariantCulture);var marker=raw.IndexOf('E');var exponent=int.Parse(raw.AsSpan(marker+1),CultureInfo.InvariantCulture);var text=raw[..(marker+1)]+(exponent<0?"-":"+")+Math.Abs(exponent).ToString("00",CultureInfo.InvariantCulture);
                 steps.AddRange([ScriptStep.Write(":HEAD OFF"),ScriptStep.Write(":VERB ON"),ScriptStep.Query(":DESE?","255"),ScriptStep.Query("*ESR?","0"),ScriptStep.Query($":CH{channel}:PRO?",factor.ToString(CultureInfo.InvariantCulture)),ScriptStep.Write($":CH{channel}:SCA {text}"),ScriptStep.Query("*ESR?","0")]);
             }
-            steps.Add(ScriptStep.Close());var script=new Script(steps);var config=channel==1?TdsFixture.Configuration with{Channel1Probe=probe}:TdsFixture.Configuration with{Channel2Probe=probe};
+            steps.Add(ScriptStep.Close());var script=FixtureScripts.Create(steps);var config=channel==1?TdsFixture.Configuration with{Channel1Probe=probe}:TdsFixture.Configuration with{Channel2Probe=probe};
             var mutable=new List<Tds1002Binding>{new(Candidate.Endpoint,config)};var factory=new Tds1002Factory(mutable,script);mutable[0]=Binding with{Configuration=TdsFixture.Configuration with{Channel1Probe=Tds1002Probe.Unknown}};mutable.Clear();
             var handle=new DriverRegistry([factory]).Open(Candidate,Selection);var scope=new Oscilloscope(handle);
             foreach(var value in values){var before=script.Events.Count;foreach(var neighbor in new[]{Math.BitIncrement(value),Math.BitDecrement(value)})Error(DriverErrorKind.InvalidArgument,()=>scope.SetChannelScale(channel,neighbor));Require(script.Events.Count==before,"Neighbor emitted IO");scope.SetChannelScale(channel,value);}
@@ -86,7 +86,7 @@ internal static class TdsProof
     }
     internal static async Task AdmissionAsync()
     {
-        var script=new Script([]);var registry=new DriverRegistry([TdsFixture.Factory(script,false)]);
+        var script=FixtureScripts.Create([]);var registry=new DriverRegistry([TdsFixture.Factory(script,false)]);
         try{await registry.OpenNativeAsync(Candidate,Selection);throw new InvalidOperationException("Absent native accepted");}catch(DriverException e){Require(e.Kind==DriverErrorKind.UnsupportedExecutionMode,"Native absence kind");}
         registry=new([TdsFixture.Factory(script,true)]);
         foreach(var native in new[]{false,true})try{if(native)await registry.OpenNativeAsync(Candidate,Selection,[Operation.Reset]);else await registry.OpenWorkerAsync(Candidate,Selection,[Operation.Reset]);throw new InvalidOperationException("Unsupported required accepted");}catch(DriverException e){Require(e.Kind==DriverErrorKind.UnsupportedOperation,"Unsupported required kind");}

@@ -51,11 +51,12 @@ fn invoke(handle: &DeviceHandle, case: &CatalogCase) -> Result<()> {
     Ok(())
 }
 pub fn run() -> Result<()> {
-    let script = Script::new([]);
+    let script = crate::trusted_script([]);
     let base = binding();
     invalid(factory(vec![], &script));
     for module in [
         t::CommunicationModule::Unknown,
+        t::CommunicationModule::Tds2Cm,
         t::CommunicationModule::Tds2Mem,
     ] {
         let mut b = base.clone();
@@ -99,7 +100,6 @@ pub fn run() -> Result<()> {
     oversized.push(base.clone());
     invalid(factory(oversized, &script));
     for module in [
-        t::CommunicationModule::Tds2Cm,
         t::CommunicationModule::Tds2Cma,
         t::CommunicationModule::Tds2Cmax,
     ] {
@@ -108,7 +108,7 @@ pub fn run() -> Result<()> {
         factory(vec![b], &script)?;
     }
     let f: Arc<dyn DriverFactory> = Arc::new(factory(vec![base.clone()], &script)?);
-    assert_eq!(f.descriptor().operations.len(), 10);
+    assert_eq!(f.descriptor().operations.len(), 26);
     let registry = DriverRegistry::new(vec![f])?;
     for model in ["TDS1002", "TDS 1002"] {
         let mut c = candidate();
@@ -182,7 +182,7 @@ pub fn run() -> Result<()> {
         } else {
             steps.extend(normal.script.clone());
         }
-        let script = Script::new(steps);
+        let script = crate::trusted_script(steps);
         let handle = open(
             tds_fixture::factory(&script, false)?,
             ConnectionOwnership::Owned,
@@ -214,7 +214,7 @@ pub fn run() -> Result<()> {
         script.assert_complete()?;
         assert_eq!(script.closes(), 1);
     }
-    let script = Script::new(normal.script.clone());
+    let script = crate::trusted_script(normal.script.clone());
     let mut original = vec![base];
     let f = factory(original.clone(), &script)?;
     original[0].endpoint.address = "changed".into();
@@ -280,7 +280,7 @@ pub fn run() -> Result<()> {
         ErrorKind::SessionClosed
     );
     script.assert_complete()?;
-    let script = Script::new(
+    let script = crate::trusted_script(
         normal
             .script
             .iter()
@@ -302,7 +302,7 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 fn endpoint_probes() -> Result<()> {
-    let one = Script::new([
+    let one = crate::trusted_script([
         ScriptStep::Write(":HEAD OFF".into()),
         ScriptStep::Write(":VERB ON".into()),
         ScriptStep::Query(":DESE?".into(), Ok("255".into())),
@@ -388,7 +388,7 @@ fn probe_grids() -> Result<()> {
                 ]);
             }
             steps.push(ScriptStep::Close(Ok(())));
-            let script = Script::new(steps);
+            let script = crate::trusted_script(steps);
             let mut b = binding();
             if channel == 1 {
                 b.configuration.channel_1_probe = probe;
@@ -426,7 +426,7 @@ fn probe_grids() -> Result<()> {
 }
 #[cfg(feature = "async")]
 pub async fn admission_async() -> Result<()> {
-    let script = Script::new([]);
+    let script = crate::trusted_script([]);
     let registry = DriverRegistry::new(vec![tds_fixture::factory(&script, false)?])?;
     assert_eq!(
         registry

@@ -10,7 +10,7 @@ internal static class TdsExamples
         var ids=new[]{"timebase-nominal-16","channel-1-scale-100mv","channel-1-display-True","channel-1-coupling-DC","channel-1-fresh-Frequency"};
         var cases=GeneratedDrivers.GeneratedCases.Create().ToDictionary(c=>c.Id,StringComparer.Ordinal);
         var steps=ids.SelectMany(id=>cases["tektronix.tds1002|E|"+id].Script.Where(s=>s.Kind!="close")).Append(ScriptStep.Close());
-        var script=new Script(steps);
+        var script=FixtureScripts.Create(steps);
         // Application code begins here. Replace Script with the commissioned
         // LF/EOI,256-byte,finite-deadline connector. Require a CM/CMA/CMAX GPIB
         // module, correct probes/main/YT/normal trigger, DESE255, clean status,
