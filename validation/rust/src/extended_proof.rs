@@ -68,8 +68,8 @@ pub async fn run() -> Result<()> {
                 )?;
                 for (i, r) in case.calls.iter().enumerate() {
                     let value = handle.invoke(r.clone());
-                    if injected && value.is_err() {
-                        assert_eq!(value.unwrap_err().kind, ErrorKind::Timeout, "{}", case.id);
+                    if let (true, Err(error)) = (injected, &value) {
+                        assert_eq!(error.kind, ErrorKind::Timeout, "{}", case.id);
                         observed_failure = true;
                         break;
                     }
@@ -87,8 +87,8 @@ pub async fn run() -> Result<()> {
                     .await?;
                 for (i, r) in case.calls.iter().enumerate() {
                     let value = handle.invoke_async(r.clone()).await;
-                    if injected && value.is_err() {
-                        assert_eq!(value.unwrap_err().kind, ErrorKind::Timeout, "{}", case.id);
+                    if let (true, Err(error)) = (injected, &value) {
+                        assert_eq!(error.kind, ErrorKind::Timeout, "{}", case.id);
                         observed_failure = true;
                         break;
                     }
@@ -110,8 +110,8 @@ pub async fn run() -> Result<()> {
                     } else {
                         handle.invoke(r.clone())
                     };
-                    if injected && value.is_err() {
-                        assert_eq!(value.unwrap_err().kind, ErrorKind::Timeout, "{}", case.id);
+                    if let (true, Err(error)) = (injected, &value) {
+                        assert_eq!(error.kind, ErrorKind::Timeout, "{}", case.id);
                         observed_failure = true;
                         break;
                     }
