@@ -84,7 +84,7 @@ public sealed partial class Tds1002Factory
                     return Checked([Query(":TRIG:MAIN:EDGE:SOU?",b=>{if(b is "ACLINE" or "AC LINE")throw Bad();if(b is not("CH1" or "CH2" or "EXT" or "EXT5" or "ACLINE" or "AC LINE"))throw Parse();return null;}),Write(":TRIG:MAIN:TYPE EDGE"),Write(":TRIG:MAIN:EDGE:COUP "+coupling)]);
                 case OscilloscopeSetTriggerLevelRequest p:return TriggerLevel(p.Volts);
                 case OscilloscopeSetTriggerHoldoffRequest p:
-                    if(p.Seconds<500e-9||p.Seconds>10)throw Bad();return Checked([Write(":TRIG:MAIN:HOLD:VAL "+Real12(p.Seconds)),Query(":TRIG:MAIN:HOLD:VAL?",b=>Holdoff(b)==p.Seconds?null:throw Device())]);
+                    if(p.Seconds<500e-9||p.Seconds>10||Nr3(Real12(p.Seconds),false)!=p.Seconds)throw Bad();return Checked([Write(":TRIG:MAIN:HOLD:VAL "+Real12(p.Seconds)),Query(":TRIG:MAIN:HOLD:VAL?",b=>Holdoff(b)==p.Seconds?null:throw Device())]);
                 case OscilloscopeReadTriggerHoldoffRequest:return Checked([Query(":TRIG:MAIN:HOLD:VAL?",b=>new CatalogReply.Numeric(new(Holdoff(b),Unit.Second)))]);
                 default:return null;
             }

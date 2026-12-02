@@ -1348,4 +1348,22 @@ new ScriptStep("query", "*ESR?", "0", null),
 new ScriptStep("close", "", "", null),
 },
 null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|holdoff-wire-precision-no-io-0.0010000000000000002", new CatalogRequest[] {
+new OscilloscopeSetTriggerHoldoffRequest(0.0010000000000000002),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|holdoff-wire-precision-no-io-0.00100000000000001", new CatalogRequest[] {
+new OscilloscopeSetTriggerHoldoffRequest(0.00100000000000001),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|holdoff-wire-precision-no-io-0.001234567890123", new CatalogRequest[] {
+new OscilloscopeSetTriggerHoldoffRequest(0.001234567890123),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
 }; }

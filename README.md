@@ -2,18 +2,20 @@
 
 ## Unreleased development capabilities
 
+This branch targets unpublished `0.4.0-alpha.1` with the exact matching SDK. Use verified CI development feeds before publication; registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/90df70e136c38c4f652ea9661afaeb851c20c9b7/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
+
 Current 0.4 admission requires TDS2CMA/TDS2CMAX. TDS2CM remains unresolved because the primary compatibility statements conflict; see the [applicability evidence](spec/extended-capabilities.md). Historical 0.3 commissioning notes below do not establish current admission.
 
 The current source expands the earlier 0.3 subsets. These additions require a new preview version and matching SDK; publication and hardware validation are separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
 
-The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
+The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode,500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
 
 Independently packaged Rust (`instrument-driver-tektronix`) and .NET (`InstrumentComponents.Drivers.Tektronix`)
-source-derived profiles, coordinated release target `0.3.0-alpha.1`. Check registries and the matching release for availability;
+Historical published 0.3 source-derived profiles (the current 0.4.0-alpha.1 candidate is unpublished). Check registries and the matching release for availability;
 no devices in this library have physical bench validation yet.
 
-## Install and try the preview
+## Install the published 0.3 baseline (historical API)
 
 ```sh
 cargo add instrument-driver-tektronix@=0.3.0-alpha.1

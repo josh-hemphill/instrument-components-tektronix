@@ -28395,6 +28395,57 @@
         }
       ],
       "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.0010000000000000002",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerHoldoff",
+          "arguments": {
+            "seconds": 0.0010000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.00100000000000001",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerHoldoff",
+          "arguments": {
+            "seconds": 0.00100000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.001234567890123",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerHoldoff",
+          "arguments": {
+            "seconds": 0.001234567890123
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
     }
   ]
 }

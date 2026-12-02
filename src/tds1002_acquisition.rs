@@ -322,7 +322,9 @@ impl Core {
             }
             OscilloscopeSetTriggerLevel { volts } => return self.trigger_level(*volts).map(Some),
             OscilloscopeSetTriggerHoldoff { seconds } => {
-                if !(500e-9..=10.0).contains(seconds) {
+                if !(500e-9..=10.0).contains(seconds)
+                    || super::real12(*seconds).parse::<f64>().ok() != Some(*seconds)
+                {
                     return Err(bad());
                 }
                 vec![

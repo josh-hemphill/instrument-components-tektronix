@@ -1345,5 +1345,23 @@ ScriptStep::Query("*ESR?".into(), Ok("0".into())),
 ScriptStep::Close(Ok(())),
 ],
 expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.0010000000000000002", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerHoldoff { seconds: 0.0010000000000000002 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.00100000000000001", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerHoldoff { seconds: 0.00100000000000001 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|holdoff-wire-precision-no-io-0.001234567890123", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerHoldoff { seconds: 0.001234567890123 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
 ] }
 }

@@ -46,7 +46,17 @@ pub async fn run() -> Result<()> {
                 .into(),
                 address: "manual-fixture".into(),
             };
-            let script = Script::new(case.script.clone()).with_capabilities(caps());
+            let precision_refusal = case.id.contains("|X|holdoff-wire-precision-no-io-");
+            let mut steps = case.script.clone();
+            if precision_refusal {
+                steps.pop();
+                let healthy = extended_cases::cases()
+                    .into_iter()
+                    .find(|c| c.id == "tektronix.tds1002|X|holdoff-read-0.001")
+                    .unwrap();
+                steps.extend(healthy.script);
+            }
+            let script = Script::new(steps).with_capabilities(caps());
             let factory = factory(id, &endpoint, &script)?;
             let registry = DriverRegistry::new(vec![factory])?;
             let candidate = Candidate {
@@ -75,6 +85,15 @@ pub async fn run() -> Result<()> {
                     }
                     compare(value, &case, i + 1 == case.calls.len());
                 }
+                if precision_refusal {
+                    assert_eq!(
+                        handle
+                            .invoke(CatalogRequest::OscilloscopeReadTriggerHoldoff)?
+                            .into_quantity()?
+                            .value,
+                        0.001
+                    );
+                }
                 handle.close(false)?;
             } else if mode == 1 {
                 let handle = registry
@@ -93,6 +112,16 @@ pub async fn run() -> Result<()> {
                         break;
                     }
                     compare(value, &case, i + 1 == case.calls.len());
+                }
+                if precision_refusal {
+                    assert_eq!(
+                        handle
+                            .invoke_async(CatalogRequest::OscilloscopeReadTriggerHoldoff)
+                            .await?
+                            .into_quantity()?
+                            .value,
+                        0.001
+                    );
                 }
                 handle.close(false).await?;
             } else {
@@ -116,6 +145,16 @@ pub async fn run() -> Result<()> {
                         break;
                     }
                     compare(value, &case, i + 1 == case.calls.len());
+                }
+                if precision_refusal {
+                    assert_eq!(
+                        handle
+                            .invoke_async(CatalogRequest::OscilloscopeReadTriggerHoldoff)
+                            .await?
+                            .into_quantity()?
+                            .value,
+                        0.001
+                    );
                 }
                 handle.close(false).await?;
                 script.assert_thread_affinity()?;
