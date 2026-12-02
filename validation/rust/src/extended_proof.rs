@@ -47,7 +47,8 @@ pub async fn run() -> Result<()> {
                 .into(),
                 address: "manual-fixture".into(),
             };
-            let precision_refusal = case.id.contains("|X|holdoff-wire-precision-no-io-");
+            let precision_refusal = case.id.contains("|X|holdoff-wire-precision-no-io-")
+                || case.id.contains("|X|precision-no-io-");
             let mut steps = case.script.clone();
             if precision_refusal {
                 steps.pop();

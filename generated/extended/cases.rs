@@ -1456,5 +1456,41 @@ ScriptStep::Query("*ESR?".into(), Ok("0".into())),
 ScriptStep::Close(Ok(())),
 ],
 expected: Some(CatalogReply::Unit), expected_error: None },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.001234567890123", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerLevel { volts: 0.001234567890123 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel--0.001234567890123", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerLevel { volts: -0.001234567890123 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.30000000000000004", calls: vec![
+CatalogRequest::OscilloscopeSetTriggerLevel { volts: 0.30000000000000004 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.001234567890123", calls: vec![
+CatalogRequest::OscilloscopeSetChannelPosition { channel: 1, divisions: 0.001234567890123 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition--0.001234567890123", calls: vec![
+CatalogRequest::OscilloscopeSetChannelPosition { channel: 1, divisions: -0.001234567890123 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
+CatalogCase { id: "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.30000000000000004", calls: vec![
+CatalogRequest::OscilloscopeSetChannelPosition { channel: 1, divisions: 0.30000000000000004 },
+], script: vec![
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::InvalidArgument) },
 ] }
 }

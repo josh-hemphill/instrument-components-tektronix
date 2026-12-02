@@ -1459,4 +1459,40 @@ new ScriptStep("query", "*ESR?", "0", null),
 new ScriptStep("close", "", "", null),
 },
 new CatalogReply.Empty()),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.001234567890123", new CatalogRequest[] {
+new OscilloscopeSetTriggerLevelRequest(0.001234567890123),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel--0.001234567890123", new CatalogRequest[] {
+new OscilloscopeSetTriggerLevelRequest(-0.001234567890123),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.30000000000000004", new CatalogRequest[] {
+new OscilloscopeSetTriggerLevelRequest(0.30000000000000004),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.001234567890123", new CatalogRequest[] {
+new OscilloscopeSetChannelPositionRequest(1, 0.001234567890123),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition--0.001234567890123", new CatalogRequest[] {
+new OscilloscopeSetChannelPositionRequest(1, -0.001234567890123),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
+new CatalogCase("tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.30000000000000004", new CatalogRequest[] {
+new OscilloscopeSetChannelPositionRequest(1, 0.30000000000000004),
+}, new ScriptStep[] {
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.InvalidArgument),
 }; }

@@ -79,6 +79,16 @@ fn checked(actions: Vec<Step<super::Check>>, headers: bool) -> Vec<Step<super::C
     result.push(query("*ESR?", super::Check::Esr));
     result
 }
+fn exact_real12(value: f64) -> Result<String> {
+    let text = super::real12(value);
+    if text.parse::<f64>().ok() != Some(value) {
+        return Err(error(
+            ErrorKind::InvalidArgument,
+            "Exact setting exceeds SDK 12-significant-digit wire precision",
+        ));
+    }
+    Ok(text)
+}
 fn mode(body: &str) -> Result<AcquisitionMode> {
     match body {
         "SAMPLE" => Ok(AcquisitionMode::Sample),
@@ -229,6 +239,7 @@ impl Core {
             }
             OscilloscopeSetChannelPosition { channel, divisions } => {
                 let probe = self.probe(*channel)?;
+                let wire = exact_real12(*divisions)?;
                 if divisions.abs() > 1000.0 {
                     return Err(bad());
                 }
@@ -238,7 +249,7 @@ impl Core {
                         &format!(":CH{channel}:SCA?"),
                         Check::PositionScale(*channel, probe, *divisions),
                     ),
-                    write(&format!(":CH{channel}:POS {}", real12(*divisions))),
+                    write(&format!(":CH{channel}:POS {wire}")),
                     q(
                         &format!(":CH{channel}:POS?"),
                         Check::PositionResult(*channel, *divisions),
@@ -322,13 +333,12 @@ impl Core {
             }
             OscilloscopeSetTriggerLevel { volts } => return self.trigger_level(*volts).map(Some),
             OscilloscopeSetTriggerHoldoff { seconds } => {
-                if !(500e-9..=10.0).contains(seconds)
-                    || super::real12(*seconds).parse::<f64>().ok() != Some(*seconds)
-                {
+                if !(500e-9..=10.0).contains(seconds) {
                     return Err(bad());
                 }
+                let wire = exact_real12(*seconds)?;
                 vec![
-                    write(&format!(":TRIG:MAIN:HOLD:VAL {}", super::real12(*seconds))),
+                    write(&format!(":TRIG:MAIN:HOLD:VAL {wire}")),
                     q(":TRIG:MAIN:HOLD:VAL?", Check::Holdoff(Some(*seconds))),
                 ]
             }
@@ -341,6 +351,7 @@ impl Core {
         if !volts.is_finite() || volts.abs() > 40000.0 {
             return Err(bad());
         }
+        let wire = exact_real12(volts)?;
         self.state.lock().unwrap().source = None;
         let mut steps = vec![
             query(
@@ -366,7 +377,7 @@ impl Core {
         steps.extend([
             Step::When {
                 condition: super::Check::Extra(Check::ValidateLevel(volts)),
-                step: Box::new(write(&format!(":TRIG:MAIN:LEV {}", real12(volts)))),
+                step: Box::new(write(&format!(":TRIG:MAIN:LEV {wire}"))),
             },
             q(":TRIG:MAIN:LEV?", Check::ReadLevel(volts)),
         ]);

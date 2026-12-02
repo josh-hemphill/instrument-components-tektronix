@@ -66,8 +66,8 @@ public sealed partial class Tds1002Factory
                 case OscilloscopeSetTimebaseScaleRequest p:
                     if(!Timebases.Contains(p.SecondsPerDiv))throw Bad();return Checked([Main(),Query(":ACQ:MODE?",b=>{if(Acquisition(b)==AcquisitionMode.PeakDetect&&p.SecondsPerDiv<5e-6)throw Bad();return null;}),Write(":HOR:MAIN:SCA "+Real12(p.SecondsPerDiv))]);
                 case OscilloscopeSetChannelPositionRequest p:
-                    var factor=Probe(p.Channel);var realizedScale=0.0;if(Math.Abs(p.Divisions)>1000)throw Bad();
-                    return Checked([Query($":CH{p.Channel}:PRO?",b=>ProbeValue(b,factor)),Query($":CH{p.Channel}:SCA?",b=>{realizedScale=ActualScale(b,factor);Position(p.Divisions,realizedScale,factor);return null;}),Write($":CH{p.Channel}:POS "+Real12(p.Divisions)),Query($":CH{p.Channel}:POS?",b=>{var actual=Nr3(b,false);try{Position(actual,realizedScale,factor);if(actual!=p.Divisions)throw Device();}catch(DriverException){throw Device();}return null;})]);
+                    var factor=Probe(p.Channel);var realizedScale=0.0;if(Math.Abs(p.Divisions)>1000)throw Bad();var positionWire=ExactReal12(p.Divisions);
+                    return Checked([Query($":CH{p.Channel}:PRO?",b=>ProbeValue(b,factor)),Query($":CH{p.Channel}:SCA?",b=>{realizedScale=ActualScale(b,factor);Position(p.Divisions,realizedScale,factor);return null;}),Write($":CH{p.Channel}:POS "+positionWire),Query($":CH{p.Channel}:POS?",b=>{var actual=Nr3(b,false);try{Position(actual,realizedScale,factor);if(actual!=p.Divisions)throw Device();}catch(DriverException){throw Device();}return null;})]);
                 case OscilloscopeReadChannelPositionRequest p:
                     var readProbe=Probe(p.Channel);var readScale=0.0;return Checked([Query($":CH{p.Channel}:PRO?",b=>ProbeValue(b,readProbe)),Query($":CH{p.Channel}:SCA?",b=>{readScale=ActualScale(b,readProbe);return null;}),Query($":CH{p.Channel}:POS?",b=>{var value=Nr3(b,false);try{Position(value,readScale,readProbe);}catch(DriverException){throw Device();}return new CatalogReply.Numeric(new(value,Unit.Division));})]);
                 case OscilloscopeSetChannelBandwidthLimitRequest p:
@@ -84,21 +84,22 @@ public sealed partial class Tds1002Factory
                     return Checked([Query(":TRIG:MAIN:EDGE:SOU?",b=>{if(b is "ACLINE" or "AC LINE")throw Bad();if(b is not("CH1" or "CH2" or "EXT" or "EXT5" or "ACLINE" or "AC LINE"))throw Parse();return null;}),Write(":TRIG:MAIN:TYPE EDGE"),Write(":TRIG:MAIN:EDGE:COUP "+coupling)]);
                 case OscilloscopeSetTriggerLevelRequest p:return TriggerLevel(p.Volts);
                 case OscilloscopeSetTriggerHoldoffRequest p:
-                    if(p.Seconds<500e-9||p.Seconds>10||Nr3(Real12(p.Seconds),false)!=p.Seconds)throw Bad();return Checked([Write(":TRIG:MAIN:HOLD:VAL "+Real12(p.Seconds)),Query(":TRIG:MAIN:HOLD:VAL?",b=>Holdoff(b)==p.Seconds?null:throw Device())]);
+                    if(p.Seconds<500e-9||p.Seconds>10)throw Bad();var holdoffWire=ExactReal12(p.Seconds);return Checked([Write(":TRIG:MAIN:HOLD:VAL "+holdoffWire),Query(":TRIG:MAIN:HOLD:VAL?",b=>Holdoff(b)==p.Seconds?null:throw Device())]);
                 case OscilloscopeReadTriggerHoldoffRequest:return Checked([Query(":TRIG:MAIN:HOLD:VAL?",b=>new CatalogReply.Numeric(new(Holdoff(b),Unit.Second)))]);
                 default:return null;
             }
         }
+        private static string ExactReal12(double value){var wire=Real12(value);if(Nr3(wire,false)!=value)throw new DriverException(DriverErrorKind.InvalidArgument,"Exact setting exceeds SDK 12-significant-digit wire precision");return wire;}
         private static double Holdoff(string body){var value=Nr3(body,false);if(value<500e-9||value>10)throw Device();return value;}
         // Ground-referenced internal level bounds are qualified for centered,
         // noninverted channels; EXT/EXT5 retain their documented absolute limits.
         private List<MessageStep> TriggerLevel(double volts)
         {
-            if(!double.IsFinite(volts)||Math.Abs(volts)>40000)throw Bad();string? source=null;var scale=new double[2];var position=new double[2];var inverted=new bool[2];
+            if(!double.IsFinite(volts)||Math.Abs(volts)>40000)throw Bad();var wire=ExactReal12(volts);string? source=null;var scale=new double[2];var position=new double[2];var inverted=new bool[2];
             List<MessageStep> steps=[Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:EDGE:SOU?",b=>{source=b switch{"CH1"=>"CH1","CH2"=>"CH2","EXT"=>"EXT","EXT5"=>"EXT5","ACLINE" or "AC LINE"=>throw Bad(),_=>throw Parse()};return null;})];
             foreach(uint channel in new uint[]{1,2}){var i=(int)channel-1;var probe=Probe(channel);bool Active()=>source=="CH"+channel.ToString(CultureInfo.InvariantCulture);steps.AddRange([Query($":CH{channel}:PRO?",b=>ProbeValue(b,probe)) with{When=Active},Query($":CH{channel}:SCA?",b=>{scale[i]=ActualScale(b,probe);return null;}) with{When=Active},Query($":CH{channel}:POS?",b=>{position[i]=Nr3(b,false);Position(position[i],scale[i],probe);return null;}) with{When=Active},Query($":CH{channel}:INV?",b=>{inverted[i]=b switch{"OFF"=>false,"ON"=>true,_=>throw Parse()};return null;}) with{When=Active}]);}
             double Limit(){switch(source){case "CH1":case "CH2":var i=source=="CH1"?0:1;if(position[i]!=0||inverted[i])throw new DriverException(DriverErrorKind.UnsupportedOperation,"Internal trigger level requires centered noninverted source");return 8*scale[i];case "EXT":return 1.6;case "EXT5":return 8;default:throw Parse();}}
-            steps.Add(Write(":TRIG:MAIN:LEV "+Real12(volts)) with{When=()=>Math.Abs(volts)<=Limit()?true:throw Bad()});steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(actual==0&&b.Split('E','e')[0].Any(c=>c is >= '1' and <= '9'))throw Parse();if(!double.IsFinite(actual)||Math.Abs(actual)>Limit()||actual!=volts)throw Device();return null;}));return Checked(steps);
+            steps.Add(Write(":TRIG:MAIN:LEV "+wire) with{When=()=>Math.Abs(volts)<=Limit()?true:throw Bad()});steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(actual==0&&b.Split('E','e')[0].Any(c=>c is >= '1' and <= '9'))throw Parse();if(!double.IsFinite(actual)||Math.Abs(actual)>Limit()||actual!=volts)throw Device();return null;}));return Checked(steps);
         }
         private List<MessageStep> Capture(uint channel)
         {

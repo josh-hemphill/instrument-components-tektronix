@@ -33866,6 +33866,111 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.001234567890123",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.001234567890123
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel--0.001234567890123",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.001234567890123
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetTriggerLevel-0.30000000000000004",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.30000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.001234567890123",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 1,
+            "divisions": 0.001234567890123
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition--0.001234567890123",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 1,
+            "divisions": -0.001234567890123
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|X|precision-no-io-OscilloscopeSetChannelPosition-0.30000000000000004",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 1,
+            "divisions": 0.30000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
     }
   ]
 }
