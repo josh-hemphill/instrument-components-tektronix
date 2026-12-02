@@ -37,7 +37,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
         foreach(var binding in entries)
         {
             if(binding is null)throw Bad();EndpointValid(binding.Endpoint);var configuration=binding.Configuration;
-            if(configuration is null||configuration.CommunicationModule is not(Tds1002CommunicationModule.Tds2Cma or Tds1002CommunicationModule.Tds2Cmax)
+            if(configuration is null||configuration.CommunicationModule is not(Tds1002CommunicationModule.Tds2Cm or Tds1002CommunicationModule.Tds2Cma or Tds1002CommunicationModule.Tds2Cmax)
                 ||configuration.Commissioning!=Tds1002Commissioning.QualifiedGpibNormalModeConfirmed)throw Bad();
             var core=new Core(Factor(configuration.Channel1Probe),Factor(configuration.Channel2Probe));
             if(!routes.TryAdd(NativeMessages.Key(binding.Endpoint),core))throw Bad();

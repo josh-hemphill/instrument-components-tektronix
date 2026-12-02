@@ -1,10 +1,12 @@
 # Executable TDS1002 coverage
 
+Historical scalar-shard record: the ten-method/no-trace scope below describes the earlier scalar subset, not the current full factory. The current factory has28 operations, including calibrated waveform and explicit addressed recovery. See [extended contracts](../spec/extended-capabilities.md) and [module qualification](../spec/models/TDS1002-MODULE-COMPATIBILITY.md).
+
 These tests instantiate the new concrete factory and use independent synthetic transcripts/host events. The user confirmed TDS1002, without A/B. No physical observations, calibrated performance or installed module/probe truth are inferred. Public0.2.0-alpha.1 lacks this factory.
 
 | Requirement | Executable proof |
 |---|---|
-| T-PROC-01–02 | `tds_proof::run` / `TdsProof.Run`: passive exact identities and A/B rejection; CMA/CMAX acceptance/MEM exclusion; unknown and C# undefined enums; empty/ASCII scheme/blank/unbound/normalized duplicates and1/4096/4097 bounds; no acquisition on failure. Mutable binding lists/config changes cannot affect a subsequent valid operation. |
+| T-PROC-01–02 | `tds_proof::run` / `TdsProof.Run`: passive exact identities and A/B rejection; CM/CMA/CMAX acceptance/MEM exclusion; unknown and C# undefined enums; empty/ASCII scheme/blank/unbound/normalized duplicates and1/4096/4097 bounds; no acquisition on failure. Mutable binding lists/config changes cannot affect a subsequent valid operation. |
 | T-PROC-03–04 | `probe_grids` / `ProbeGrids`: all4 probe factors ×both channels ×11 nominal scale values, adjacent binary64 rejection before prefix with healthy successful follow-up; all31 timebase values from independent oracle and their adjacent binary64 rejection. `endpoint_probes` / `EndpointProbes` binds two endpoints with different probe factors in one factory and verifies isolated selected configuration. NaN/±Infinity/zero/negative, invalid channel/coupling cause no IO then valid Stop succeeds. |
 | T-PROC-05/07/11 | All334 independent cases execute across four frontends, including strict units/tokens/status masks, PON/warning ESR, invalid measurement sentinel, numeric grammar/underflow/bounds. Basic procedural proof follows every new error with SessionNeedsRecovery/no more traffic if IO began, or a successful Stop after local rejection. C# additionally runs procedural parsers/formatters under fr-FR culture. Valid value remains withheld until final ESR0. |
 | T-PROC-06/10 | Independent repeated-fresh/Single-then-measure scripts verify full STOP/SAMPLE/SEQUENCE/RUN/OPC/state/count/source/type/unit/value/poststatus on every scalar call. Run/Single remain start-only. All10 supported operations are explicit; trace, trigger setters, reset, shutdown and identity are absent. No hidden channel enable, trigger/source normalization or cached VALUE. |
@@ -15,4 +17,5 @@ These tests instantiate the new concrete factory and use independent synthetic t
 
 Connectors enforce finite deadlines and256-byte allocation at the transport boundary, remove LF/EOI framing only and reject binary wrappers before stripping headers. Scope calls leave HEAD OFF/VERB ON; ESR reads consume history. Fresh scalar calls replace acquisition with SAMPLE/SEQUENCE and end stopped. Cancellation can leave an acquisition running; external resynchronization/recommission/reopen is required, and close sends no inferred cleanup. Probe/electrical settings and physical input protection remain application responsibilities.
 
-Current 0.4 qualification: TDS2CM is retained as an enum value but refused before acquisition because primary compatibility statements conflict. CMA/CMAX are admitted; CM is not proven physically incompatible. See [current extended contract](../spec/extended-capabilities.md). Historical review snapshots retain the older admission record.
+
+Original CM is admitted based on the explicit TDS1002 compatibility entry in Tektronix063-2644-02 p2. The module is discontinued and EMI specifications are not guaranteed for the pairing; physical qualification remains separate. See [module qualification](../spec/models/TDS1002-MODULE-COMPATIBILITY.md).

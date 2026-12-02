@@ -22,15 +22,15 @@ internal static class TdsProof
         var script=FixtureScripts.Create([]);
         Tds1002Factory Build(IEnumerable<Tds1002Binding> bindings)=>new(bindings,script);
         Error(DriverErrorKind.InvalidArgument,()=>Build([]));
-        foreach(var module in new[]{Tds1002CommunicationModule.Unknown,Tds1002CommunicationModule.Tds2Cm,Tds1002CommunicationModule.Tds2Mem,(Tds1002CommunicationModule)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]));
+        foreach(var module in new[]{Tds1002CommunicationModule.Unknown,Tds1002CommunicationModule.Tds2Mem,(Tds1002CommunicationModule)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]));
         foreach(var probe in new[]{Tds1002Probe.Unknown,(Tds1002Probe)99})foreach(var channel in new[]{1,2})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=channel==1?TdsFixture.Configuration with{Channel1Probe=probe}:TdsFixture.Configuration with{Channel2Probe=probe}}]));
         foreach(var commissioning in new[]{Tds1002Commissioning.Unknown,(Tds1002Commissioning)99})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Configuration=TdsFixture.Configuration with{Commissioning=commissioning}}]));
         foreach(var scheme in new[]{"hpib","usb","\u00a0scpi","scpi\u2003"})Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Endpoint=new(scheme,"fixture")} ]));
         Error(DriverErrorKind.InvalidArgument,()=>Build([Binding with{Endpoint=new("scpi"," \t")} ]));
         Error(DriverErrorKind.InvalidArgument,()=>Build([Binding,Binding with{Endpoint=new(" \tSCPI ","fixture")} ]));
         var valid=Enumerable.Range(0,4096).Select(i=>Binding with{Endpoint=new("scpi","route"+i)}).ToArray();Build(valid);Error(DriverErrorKind.InvalidArgument,()=>Build(valid.Append(Binding)));
-        foreach(var module in new[]{Tds1002CommunicationModule.Tds2Cma,Tds1002CommunicationModule.Tds2Cmax})Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]);
-        var factory=Build([Binding]);Require(factory.Descriptor.Operations.Count==26,"Exact operation subset");var registry=new DriverRegistry([factory]);
+        foreach(var module in new[]{Tds1002CommunicationModule.Tds2Cm,Tds1002CommunicationModule.Tds2Cma,Tds1002CommunicationModule.Tds2Cmax})Build([Binding with{Configuration=TdsFixture.Configuration with{CommunicationModule=module}}]);
+        var factory=Build([Binding]);Require(factory.Descriptor.Operations.Count==28,"Exact operation subset");var registry=new DriverRegistry([factory]);
         foreach(var model in new[]{"TDS1002","TDS 1002"})Require(registry.Select(Candidate with{Identity=new("tektronix",model)}).DriverId=="tektronix.tds1002","Passive identity");
         foreach(var model in new[]{"TDS1002A","TDS1002B","TDS2002"})Error(DriverErrorKind.DriverNotFound,()=>registry.Select(Candidate with{Identity=new("TEKTRONIX",model)}));
         Error(DriverErrorKind.InvalidArgument,()=>registry.Open(Candidate with{Endpoint=new("scpi","unbound")},Selection));

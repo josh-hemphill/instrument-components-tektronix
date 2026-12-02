@@ -34,6 +34,7 @@ fn compare(actual: Result<CatalogReply>, case: &CatalogCase, last: bool) {
 pub async fn run() -> Result<()> {
     let mut verified = 0usize;
     let mut faults = 0usize;
+    let (mut cm_runs, mut cm_faults) = (0usize, 0usize);
     for mode in 0..4 {
         for (case, injected) in proof_cases() {
             let id = case.id.split('|').next().unwrap();
@@ -57,7 +58,7 @@ pub async fn run() -> Result<()> {
                 steps.extend(healthy.script);
             }
             let script = Script::new(steps).with_capabilities(caps());
-            let factory = factory(id, &endpoint, &script)?;
+            let factory = factory(case.id, &endpoint, &script)?;
             let registry = DriverRegistry::new(vec![factory])?;
             let candidate = Candidate {
                 endpoint,
@@ -168,15 +169,23 @@ pub async fn run() -> Result<()> {
                 .assert_complete()
                 .unwrap_or_else(|e| panic!("{} mode{mode}: {e} {:?}", case.id, script.events()));
             verified += 1;
+            if case.id.contains("|CM|") {
+                cm_runs += 1;
+                if injected {
+                    cm_faults += 1;
+                }
+            }
             if injected {
                 faults += 1;
             }
         }
     }
     println!("PASS extended registered scenarios: {verified}, injected timeouts: {faults}");
+    assert_eq!((cm_runs, cm_faults), (304, 292));
+    println!("PASS original CM subset: {cm_runs} registered runs, {cm_faults} injected timeouts");
     Ok(())
 }
-fn factory(_id: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn DriverFactory>> {
+fn factory(id: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn DriverFactory>> {
     use instrument_driver_tektronix::tds1002::*;
     let host = Arc::new(script.clone());
     Ok(Arc::new(
@@ -184,7 +193,11 @@ fn factory(_id: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn Dr
             vec![Binding {
                 endpoint: endpoint.clone(),
                 configuration: Configuration {
-                    communication_module: CommunicationModule::Tds2Cma,
+                    communication_module: if id.contains("|CM|") {
+                        CommunicationModule::Tds2Cm
+                    } else {
+                        CommunicationModule::Tds2Cma
+                    },
                     channel_1_probe: Probe::X1,
                     channel_2_probe: Probe::X1,
                     commissioning: Commissioning::QualifiedGpibNormalModeConfirmed,

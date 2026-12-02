@@ -56,7 +56,6 @@ pub fn run() -> Result<()> {
     invalid(factory(vec![], &script));
     for module in [
         t::CommunicationModule::Unknown,
-        t::CommunicationModule::Tds2Cm,
         t::CommunicationModule::Tds2Mem,
     ] {
         let mut b = base.clone();
@@ -100,6 +99,7 @@ pub fn run() -> Result<()> {
     oversized.push(base.clone());
     invalid(factory(oversized, &script));
     for module in [
+        t::CommunicationModule::Tds2Cm,
         t::CommunicationModule::Tds2Cma,
         t::CommunicationModule::Tds2Cmax,
     ] {
@@ -108,7 +108,7 @@ pub fn run() -> Result<()> {
         factory(vec![b], &script)?;
     }
     let f: Arc<dyn DriverFactory> = Arc::new(factory(vec![base.clone()], &script)?);
-    assert_eq!(f.descriptor().operations.len(), 26);
+    assert_eq!(f.descriptor().operations.len(), 28);
     let registry = DriverRegistry::new(vec![f])?;
     for model in ["TDS1002", "TDS 1002"] {
         let mut c = candidate();

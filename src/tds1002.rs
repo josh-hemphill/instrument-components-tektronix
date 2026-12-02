@@ -131,7 +131,9 @@ impl Factory {
             let c = binding.configuration;
             if !matches!(
                 c.communication_module,
-                CommunicationModule::Tds2Cma | CommunicationModule::Tds2Cmax
+                CommunicationModule::Tds2Cm
+                    | CommunicationModule::Tds2Cma
+                    | CommunicationModule::Tds2Cmax
             ) || c.commissioning != Commissioning::QualifiedGpibNormalModeConfirmed
             {
                 return Err(bad());

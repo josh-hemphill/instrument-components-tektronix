@@ -2,7 +2,7 @@
 
 These examples specify the intended public construction and operation sequence for implementation and compile verification. The application supplies a real complete-message connector; these snippets do not contain a VISA installation, hardware discovery or physical bench result.
 
-Before opening, fit a documented TDS2CMA/CMAX GPIB module and commission addressed remote GPIB, main view, YT display, normal trigger, Trigger View off, matching connected voltage probes, DESE255 and clean event/status state. Use exclusive stable control. The supplied connector must enforce finite deadlines,256-byte response allocation, LF/EOI framing and plain-text bodies that reject binary headers. Standard .NET VISA composition uses `endpointScheme: "scpi"`, `terminator: "\n"`, `maxResponseBytes: 256`, `allowBinaryBlocks: false`, and a positive timeout suitable for the timebase/trigger wait.
+Before opening, fit a documented TDS2CM/CMA/CMAX GPIB module and commission addressed remote GPIB, main view, YT display, normal trigger, Trigger View off, matching connected voltage probes, DESE255 and clean event/status state. Use exclusive stable control. The supplied connector must enforce finite deadlines,256-byte response allocation, LF/EOI framing and plain-text bodies that reject binary headers. Standard .NET VISA composition uses `endpointScheme: "scpi"`, `terminator: "\n"`, `maxResponseBytes: 256`, `allowBinaryBlocks: false`, and a positive timeout suitable for the timebase/trigger wait.
 
 Rust, with application-owned `connector: Arc<dyn instrument_scpi::Connector>`:
 
@@ -78,4 +78,5 @@ Opening is passive. The first operation writes HEADER OFF and VERBOSE ON, verifi
 
 For genuine native async, attach the separately supplied native connector and select NativeAsync in the registry; do not wrap synchronous methods and call that native. Dedicated-worker frontends are available for blocking hosts. All paths share one serialized runtime handle and the same immutable requests. On uncertainty, timeout or cancellation, do not retry through the quarantined handle: externally resynchronize/recommission and reopen.
 
-Current 0.4 qualification: TDS2CM is retained as an enum value but refused before acquisition because primary compatibility statements conflict. CMA/CMAX are admitted; CM is not proven physically incompatible. See [current extended contract](../extended-capabilities.md). Historical review snapshots retain the older admission record.
+
+Original CM is admitted based on the explicit TDS1002 compatibility entry in Tektronix063-2644-02 p2. The module is discontinued and EMI specifications are not guaranteed for the pairing; physical qualification remains separate. See [module qualification](TDS1002-MODULE-COMPATIBILITY.md).
