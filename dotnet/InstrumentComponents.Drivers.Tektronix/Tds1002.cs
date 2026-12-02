@@ -26,7 +26,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
         Operation.CatalogOscilloscopeSetChannelScale,Operation.CatalogOscilloscopeSetChannelDisplay,Operation.CatalogOscilloscopeSetChannelCoupling,
         Operation.CatalogOscilloscopeRun,Operation.CatalogOscilloscopeStop,Operation.CatalogOscilloscopeSingle,
         Operation.CatalogOscilloscopeMeasureVpp,Operation.CatalogOscilloscopeMeasureFrequency,
-        Operation.CatalogOscilloscopeSetAcquisitionMode,Operation.CatalogOscilloscopeSetAverageCount,Operation.CatalogOscilloscopeSetTriggerCoupling,
+        Operation.CatalogOscilloscopeSetAcquisitionMode,Operation.CatalogOscilloscopeSetAverageCount,Operation.CatalogOscilloscopeSetTriggerCoupling,Operation.CatalogOscilloscopeSetTriggerHoldoff,Operation.CatalogOscilloscopeReadTriggerHoldoff,
         Operation.CatalogOscilloscopeSetTriggerMode,Operation.CatalogOscilloscopeSetTriggerSource,Operation.CatalogOscilloscopeSetTriggerSlope,Operation.CatalogOscilloscopeSetTriggerLevel,
         Operation.CatalogOscilloscopeSetChannelPosition,Operation.CatalogOscilloscopeReadChannelPosition,Operation.CatalogOscilloscopeSetChannelBandwidthLimit,Operation.CatalogOscilloscopeSetChannelInverted,
         Operation.CatalogOscilloscopeAutoset,Operation.CatalogOscilloscopeWaitSingle,Operation.CatalogOscilloscopeCaptureWaveform}.ToFrozenSet();

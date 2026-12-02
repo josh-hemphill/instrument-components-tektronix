@@ -14,7 +14,7 @@ public sealed partial class Tds1002Factory
         public void Invalidate(){_draft=_pending=_completed=null;}
         public void Begin(CatalogRequest request)
         {
-            if(request is OscilloscopeWaitSingleRequest or OscilloscopeCaptureWaveformRequest or OscilloscopeReadTimebaseScaleRequest or OscilloscopeReadChannelPositionRequest)return;
+            if(request is OscilloscopeWaitSingleRequest or OscilloscopeCaptureWaveformRequest or OscilloscopeReadTimebaseScaleRequest or OscilloscopeReadChannelPositionRequest or OscilloscopeReadTriggerHoldoffRequest)return;
             _pending=_completed=null;
         }
         public void Commit(CatalogRequest request)
@@ -51,7 +51,7 @@ public sealed partial class Tds1002Factory
         }
         private IReadOnlyList<MessageStep>? Extended(CatalogRequest request)
         {
-            if(_pending is not null&&request is OscilloscopeReadTimebaseScaleRequest or OscilloscopeReadChannelPositionRequest)throw Bad();
+            if(_pending is not null&&request is OscilloscopeReadTimebaseScaleRequest or OscilloscopeReadChannelPositionRequest or OscilloscopeReadTriggerHoldoffRequest)throw Bad();
             switch(request)
             {
                 case OscilloscopeSingleRequest:return StartSingle();
@@ -83,9 +83,13 @@ public sealed partial class Tds1002Factory
                     var coupling=p.Coupling switch {TriggerCoupling.Ac=>"AC",TriggerCoupling.Dc=>"DC",TriggerCoupling.HighFrequencyReject=>"HFREJ",TriggerCoupling.LowFrequencyReject=>"LFREJ",TriggerCoupling.NoiseReject=>"NOISEREJ",_=>throw Bad()};
                     return Checked([Query(":TRIG:MAIN:EDGE:SOU?",b=>{if(b is "ACLINE" or "AC LINE")throw Bad();if(b is not("CH1" or "CH2" or "EXT" or "EXT5" or "ACLINE" or "AC LINE"))throw Parse();return null;}),Write(":TRIG:MAIN:TYPE EDGE"),Write(":TRIG:MAIN:EDGE:COUP "+coupling)]);
                 case OscilloscopeSetTriggerLevelRequest p:return TriggerLevel(p.Volts);
+                case OscilloscopeSetTriggerHoldoffRequest p:
+                    if(p.Seconds<500e-9||p.Seconds>10)throw Bad();return Checked([Write(":TRIG:MAIN:HOLD:VAL "+Real12(p.Seconds)),Query(":TRIG:MAIN:HOLD:VAL?",b=>Holdoff(b)==p.Seconds?null:throw Device())]);
+                case OscilloscopeReadTriggerHoldoffRequest:return Checked([Query(":TRIG:MAIN:HOLD:VAL?",b=>new CatalogReply.Numeric(new(Holdoff(b),Unit.Second)))]);
                 default:return null;
             }
         }
+        private static double Holdoff(string body){var value=Nr3(body,false);if(value<500e-9||value>10)throw Device();return value;}
         // Ground-referenced internal level bounds are qualified for centered,
         // noninverted channels; EXT/EXT5 retain their documented absolute limits.
         private List<MessageStep> TriggerLevel(double volts)
@@ -94,7 +98,7 @@ public sealed partial class Tds1002Factory
             List<MessageStep> steps=[Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:EDGE:SOU?",b=>{source=b switch{"CH1"=>"CH1","CH2"=>"CH2","EXT"=>"EXT","EXT5"=>"EXT5","ACLINE" or "AC LINE"=>throw Bad(),_=>throw Parse()};return null;})];
             foreach(uint channel in new uint[]{1,2}){var i=(int)channel-1;var probe=Probe(channel);bool Active()=>source=="CH"+channel.ToString(CultureInfo.InvariantCulture);steps.AddRange([Query($":CH{channel}:PRO?",b=>ProbeValue(b,probe)) with{When=Active},Query($":CH{channel}:SCA?",b=>{scale[i]=ActualScale(b,probe);return null;}) with{When=Active},Query($":CH{channel}:POS?",b=>{position[i]=Nr3(b,false);Position(position[i],scale[i],probe);return null;}) with{When=Active},Query($":CH{channel}:INV?",b=>{inverted[i]=b switch{"OFF"=>false,"ON"=>true,_=>throw Parse()};return null;}) with{When=Active}]);}
             double Limit(){switch(source){case "CH1":case "CH2":var i=source=="CH1"?0:1;if(position[i]!=0||inverted[i])throw new DriverException(DriverErrorKind.UnsupportedOperation,"Internal trigger level requires centered noninverted source");return 8*scale[i];case "EXT":return 1.6;case "EXT5":return 8;default:throw Parse();}}
-            steps.Add(Write(":TRIG:MAIN:LEV "+Real12(volts)) with{When=()=>Math.Abs(volts)<=Limit()?true:throw Bad()});steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(!double.IsFinite(actual)||Math.Abs(actual)>Limit()||actual!=volts)throw Device();return null;}));return Checked(steps);
+            steps.Add(Write(":TRIG:MAIN:LEV "+Real12(volts)) with{When=()=>Math.Abs(volts)<=Limit()?true:throw Bad()});steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(actual==0&&b.Split('E','e')[0].Any(c=>c is >= '1' and <= '9'))throw Parse();if(!double.IsFinite(actual)||Math.Abs(actual)>Limit()||actual!=volts)throw Device();return null;}));return Checked(steps);
         }
         private List<MessageStep> Capture(uint channel)
         {

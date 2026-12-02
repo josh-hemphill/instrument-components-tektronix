@@ -16,7 +16,7 @@ These requirements complement exact transcript cases; non-JSON values and concur
 
 | ID | Required proof |
 |---|---|
-| T-PROC-01 | Exact passive identities TDS1002 and TDS 1002 match, wrong A/B/non1002 models do not; no query/reset/open traffic from metadata or registration. Communication-module Unknown, MEM, undefined C# enums and unknown probes/commissioning reject before acquisition. CM/CMA/CMAX are accepted for GPIB; no direct USB fallback. |
+| T-PROC-01 | Exact passive identities TDS1002 and TDS 1002 match, wrong A/B/non1002 models do not; no query/reset/open traffic from metadata or registration. Communication-module Unknown, MEM, undefined C# enums and unknown probes/commissioning reject before acquisition. CMA/CMAX are accepted for GPIB; no direct USB fallback. |
 | T-PROC-02 | Empty/blank/wrong-scheme/unbound and normalized duplicate endpoints reject before acquisition; constructor bounds1/4096 valid and4097 invalid. Deep-copy caller collections/configurations and verify a later valid call still uses original probe/endpoint settings. |
 | T-PROC-03 | Per-endpoint probe factors remain isolated. Test all1/10/100/1000 factors on both channels, all11 canonical vertical scales and all31 canonical main timebase scales; reject near-neighbor binary64 values before IO. Integer-derived millivolt/probe division and exact literal timebase grids agree in both languages. |
 | T-PROC-04 | Zero/negative/NaN/Infinity and off-grid numeric requests, channel0/3 and unknown coupling symbols cause no HEAD/VERBOSE/status/action IO and preserve health. A subsequent valid operation succeeds. |
@@ -37,3 +37,5 @@ The final gate builds and executes generated-source and packed release-form cons
 Pin the compatible SDK/tool producer to an immutable commit. The current expansion's94-operation SDK is suitable if its reviewed implementation/API remains unchanged; an old public package cannot be called compatible merely because its version string matches a development feed. Public alpha.1 lacks this factory. A coordinated new package version and release qualification are separate from prepublication development-feed proof.
 
 The Council independently reviews this specification/oracle and the eventual implementation/evidence. Physical model/module/firmware/probe configuration, trigger timing, measurement performance and raw bench traces remain future hardware evidence. No merge, publication, live instrument access or repository creation is included.
+
+Current 0.4 qualification: TDS2CM is retained as an enum value but refused before acquisition because primary compatibility statements conflict. CMA/CMAX are admitted; CM is not proven physically incompatible. See [current extended contract](../extended-capabilities.md). Historical review snapshots retain the older admission record.

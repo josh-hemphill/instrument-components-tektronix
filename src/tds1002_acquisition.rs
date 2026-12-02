@@ -54,6 +54,7 @@ pub(super) enum Check {
     WhenSource(u32),
     ValidateLevel(f64),
     ReadLevel(f64),
+    Holdoff(Option<f64>),
     SourceCoupling(TriggerCoupling),
     Scale(u32),
     Position(u32),
@@ -116,6 +117,7 @@ impl Core {
                 | CatalogRequest::OscilloscopeCaptureWaveform { .. }
                 | CatalogRequest::OscilloscopeReadTimebaseScale
                 | CatalogRequest::OscilloscopeReadChannelPosition { .. }
+                | CatalogRequest::OscilloscopeReadTriggerHoldoff
         ) {
             let state = self.state.get_mut().unwrap();
             state.pending = None;
@@ -175,7 +177,9 @@ impl Core {
         if self.state.lock().unwrap().pending.is_some()
             && matches!(
                 request,
-                OscilloscopeReadTimebaseScale | OscilloscopeReadChannelPosition { .. }
+                OscilloscopeReadTimebaseScale
+                    | OscilloscopeReadChannelPosition { .. }
+                    | OscilloscopeReadTriggerHoldoff
             )
         {
             return Err(bad());
@@ -317,6 +321,16 @@ impl Core {
                 ]
             }
             OscilloscopeSetTriggerLevel { volts } => return self.trigger_level(*volts).map(Some),
+            OscilloscopeSetTriggerHoldoff { seconds } => {
+                if !(500e-9..=10.0).contains(seconds) {
+                    return Err(bad());
+                }
+                vec![
+                    write(&format!(":TRIG:MAIN:HOLD:VAL {}", super::real12(*seconds))),
+                    q(":TRIG:MAIN:HOLD:VAL?", Check::Holdoff(Some(*seconds))),
+                ]
+            }
+            OscilloscopeReadTriggerHoldoff => vec![q(":TRIG:MAIN:HOLD:VAL?", Check::Holdoff(None))],
             _ => return Ok(None),
         };
         Ok(Some(checked(actions, true)))
@@ -490,6 +504,10 @@ impl Core {
                     return Err(parse());
                 }
                 let value = body.parse::<f64>().map_err(|_| parse())?;
+                let mantissa = body.split(['E', 'e']).next().ok_or_else(parse)?;
+                if value == 0.0 && mantissa.bytes().any(|b| matches!(b, b'1'..=b'9')) {
+                    return Err(parse());
+                }
                 let source = state.source.ok_or_else(parse)?;
                 let limit = match source {
                     1 | 2 => 8.0 * state.scale[(source - 1) as usize],
@@ -499,6 +517,19 @@ impl Core {
                 };
                 if !value.is_finite() || value.abs() > limit || value != expected {
                     return Err(device());
+                }
+            }
+            Check::Holdoff(expected) => {
+                let value = nr3(body, false)?;
+                if !(500e-9..=10.0).contains(&value) || expected.is_some_and(|e| e != value) {
+                    return Err(device());
+                }
+                if expected.is_none() {
+                    return Ok(Some(CatalogReply::Quantity(Quantity {
+                        value,
+                        unit: Unit::Second,
+                        status: MeasurementStatus::Valid,
+                    })));
                 }
             }
             Check::DraftTime => {

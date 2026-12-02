@@ -102,6 +102,8 @@ fn operations() -> BTreeSet<Operation> {
         OscilloscopeSetAcquisitionMode,
         OscilloscopeSetAverageCount,
         OscilloscopeSetTriggerCoupling,
+        OscilloscopeSetTriggerHoldoff,
+        OscilloscopeReadTriggerHoldoff,
         OscilloscopeSetTriggerMode,
         OscilloscopeSetTriggerSource,
         OscilloscopeSetTriggerSlope,
