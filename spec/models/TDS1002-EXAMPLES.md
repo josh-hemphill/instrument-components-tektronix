@@ -77,3 +77,6 @@ handle.Close(); // releases owned host only
 Opening is passive. The first operation writes HEADER OFF and VERBOSE ON, verifies DESE255 and reads/clears ESR. Every completed operation checks ESR again. A fresh scalar method intentionally replaces a prior average/peak mode and leaves the instrument stopped in SAMPLE/SEQUENCE; it preserves externally configured trigger source/level/slope. Run and Single only start acquisitions. Close does not restore modes, event history, communication format or instrument outputs.
 
 For genuine native async, attach the separately supplied native connector and select NativeAsync in the registry; do not wrap synchronous methods and call that native. Dedicated-worker frontends are available for blocking hosts. All paths share one serialized runtime handle and the same immutable requests. On uncertainty, timeout or cancellation, do not retry through the quarantined handle: externally resynchronize/recommission and reopen.
+
+
+Original CM is admitted based on the explicit TDS1002 compatibility entry in Tektronix063-2644-02 p2. The module is discontinued and EMI specifications are not guaranteed for the pairing; physical qualification remains separate. See [module qualification](TDS1002-MODULE-COMPATIBILITY.md).

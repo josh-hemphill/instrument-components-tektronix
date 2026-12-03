@@ -10,7 +10,7 @@ public sealed record Tds1002Configuration(Tds1002CommunicationModule Communicati
 public sealed record Tds1002Binding(Endpoint Endpoint,Tds1002Configuration Configuration);
 /// <summary>Explicit non-B scalar subset. Measurements replace acquisition state
 /// and consume status; close releases resources without restoring device state.</summary>
-public sealed class Tds1002Factory:IDriverFactory
+public sealed partial class Tds1002Factory:IDriverFactory
 {
     private readonly FrozenDictionary<(string,string),Core> _routes;
     private readonly IScpiConnector _connector;
@@ -22,10 +22,14 @@ public sealed class Tds1002Factory:IDriverFactory
     {
         if(value is null||value.Scheme is null||value.Scheme.Any(c=>!char.IsAscii(c))||!value.Scheme.Trim().Equals("scpi",StringComparison.OrdinalIgnoreCase)||string.IsNullOrWhiteSpace(value.Address))throw Bad();
     }
-    private static readonly FrozenSet<Operation> Supported=new[]{Operation.CatalogOscilloscopeSetTimebaseScale,Operation.CatalogOscilloscopeReadTimebaseScale,
+    private static readonly FrozenSet<Operation> Supported=new[]{Operation.CatalogDeviceClear,Operation.CatalogClearStatus,Operation.CatalogOscilloscopeSetTimebaseScale,Operation.CatalogOscilloscopeReadTimebaseScale,
         Operation.CatalogOscilloscopeSetChannelScale,Operation.CatalogOscilloscopeSetChannelDisplay,Operation.CatalogOscilloscopeSetChannelCoupling,
         Operation.CatalogOscilloscopeRun,Operation.CatalogOscilloscopeStop,Operation.CatalogOscilloscopeSingle,
-        Operation.CatalogOscilloscopeMeasureVpp,Operation.CatalogOscilloscopeMeasureFrequency}.ToFrozenSet();
+        Operation.CatalogOscilloscopeMeasureVpp,Operation.CatalogOscilloscopeMeasureFrequency,
+        Operation.CatalogOscilloscopeSetAcquisitionMode,Operation.CatalogOscilloscopeSetAverageCount,Operation.CatalogOscilloscopeSetTriggerCoupling,Operation.CatalogOscilloscopeSetTriggerHoldoff,Operation.CatalogOscilloscopeReadTriggerHoldoff,
+        Operation.CatalogOscilloscopeSetTriggerMode,Operation.CatalogOscilloscopeSetTriggerSource,Operation.CatalogOscilloscopeSetTriggerSlope,Operation.CatalogOscilloscopeSetTriggerLevel,
+        Operation.CatalogOscilloscopeSetChannelPosition,Operation.CatalogOscilloscopeReadChannelPosition,Operation.CatalogOscilloscopeSetChannelBandwidthLimit,Operation.CatalogOscilloscopeSetChannelInverted,
+        Operation.CatalogOscilloscopeAutoset,Operation.CatalogOscilloscopeWaitSingle,Operation.CatalogOscilloscopeCaptureWaveform}.ToFrozenSet();
     public Tds1002Factory(IEnumerable<Tds1002Binding> bindings,IScpiConnector connector,IAsyncScpiConnector? nativeConnector=null)
     {
         if(bindings is null||connector is null)throw Bad();var entries=bindings.Take(4097).ToArray();
@@ -48,7 +52,7 @@ public sealed class Tds1002Factory:IDriverFactory
         EndpointValid(context.Candidate.Endpoint);if(!Enum.IsDefined(context.Ownership))throw Bad();
         if(!_routes.TryGetValue(NativeMessages.Key(context.Candidate.Endpoint),out var core))throw Bad();
         if(context.RequiredOperations is{} required&&!required.IsSubsetOf(Supported))throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
-        return core;
+        return core.Clone();
     }
     public IDeviceBackend Open(DriverOpenContext context){var core=Selected(context);return new MessageDevice(core,_connector.Open(context),context.Ownership);}
     public async ValueTask<IAsyncDeviceBackend> OpenNativeAsync(DriverOpenContext context,CancellationToken cancellationToken=default)
@@ -85,7 +89,7 @@ public sealed class Tds1002Factory:IDriverFactory
     {if(body!=expected)throw known.Contains(body,StringComparer.Ordinal)?Device():Parse();return null;}
     private static CatalogReply? ProbeValue(string body,uint expected)
     {var value=Integer(body,1000);if(value is not(1 or 10 or 100 or 1000))throw Parse();if(value!=expected)throw Device();return null;}
-    private sealed class Core(uint channel1,uint channel2):IMessageEngine
+    private sealed partial class Core(uint channel1,uint channel2):IMessageEngine
     {
         public IReadOnlySet<Operation> Operations=>Supported;
         private uint Probe(uint channel)=>channel switch{1=>channel1,2=>channel2,_=>throw Bad()};
@@ -107,6 +111,8 @@ public sealed class Tds1002Factory:IDriverFactory
         }
         public IReadOnlyList<MessageStep> Prepare(CatalogRequest request)
         {
+            if(request is DeviceClearRequest)return[new("",Action:InstrumentComponents.Scpi.Procedural.MessageAction.DeviceClear)];if(request is ClearStatusRequest)return[new("*CLS"),new("*ESR?",b=>{if(Integer(b,255)!=0)throw Device();return null;})];
+            if(Extended(request) is {} extended)return extended;
             List<MessageStep> actions;
             switch(request)
             {

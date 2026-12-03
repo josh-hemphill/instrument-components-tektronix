@@ -1,3 +1,5 @@
+#[cfg(feature = "async")]
+mod extended_proof;
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix as driver;
 use instrument_runtime::*;
@@ -98,7 +100,7 @@ fn check(actual: Result<CatalogReply>, case: &CatalogCase, last: bool) {
     }
 }
 fn identities() -> Result<()> {
-    let script = Script::new([]);
+    let script = crate::trusted_script([]);
     let registry = DriverRegistry::new(driver::sync_factories(
         Arc::new(script.clone()),
         &BTreeMap::new(),
@@ -143,7 +145,7 @@ fn synchronous() -> Result<()> {
     tds_proof::run()?;
     identities()?;
     for case in generated_cases::cases() {
-        let script = Script::new(case.script.clone());
+        let script = crate::trusted_script(case.script.clone());
         let factories = if case.id.starts_with("tektronix.tds1002|") {
             vec![tds_fixture::factory(&script, false)?]
         } else {
@@ -184,7 +186,7 @@ async fn asynchronous() -> Result<()> {
     tds_pending_proof::run().await?;
     for mode in 0..3 {
         for case in generated_cases::cases() {
-            let script = Script::new(case.script.clone());
+            let script = crate::trusted_script(case.script.clone());
             let factories = if case.id.starts_with("tektronix.tds1002|") {
                 vec![tds_fixture::factory(&script, mode == 0)?]
             } else if mode == 0 {
@@ -265,13 +267,32 @@ async fn asynchronous() -> Result<()> {
     Ok(())
 }
 fn main() -> Result<()> {
+    std::thread::Builder::new()
+        .name("package-proof".into())
+        .stack_size(32 * 1024 * 1024)
+        .spawn(proof)
+        .expect("proof thread")
+        .join()
+        .expect("proof panicked")
+}
+fn proof() -> Result<()> {
     synchronous()?;
     #[cfg(feature = "async")]
     tokio::runtime::Builder::new_current_thread()
         .enable_time()
         .build()
         .unwrap()
-        .block_on(asynchronous())?;
+        .block_on(async {
+            asynchronous().await?;
+            extended_proof::run().await
+        })?;
     println!("PASS Tektronix package: {} independent cases; exact traffic, values, units, errors and resource lifetime",generated_cases::cases().len());
     Ok(())
+}
+
+fn trusted_script(steps: impl IntoIterator<Item = ScriptStep>) -> Script {
+    Script::new(steps).with_capabilities(instrument_scpi::MessageCapabilities {
+        exclusive_session: true,
+        ..Default::default()
+    })
 }

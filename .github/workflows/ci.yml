@@ -19,12 +19,12 @@ jobs:
           python-version: '3.12'
       - run: python spec/acceptance/compose.py --check
       - run: python spec/acceptance/reproduce-tds1002.py
-  # Keep workflow and SDK source pins on a merged core commit.
+  # Keep workflow and SDK source pins on the same reviewed candidate commit; publication remains separate.
   sdk:
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@4105d6659ad46b163ca9f252cc250b01fc5e0ba8
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@c4b48f366f34a6718c7770ef54120edd6f1b165d
     with:
       source_repository: josh-hemphill/instrument-components
-      source_ref: 4105d6659ad46b163ca9f252cc250b01fc5e0ba8
+      source_ref: c4b48f366f34a6718c7770ef54120edd6f1b165d
   package:
     needs: [acceptance, sdk]
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@4105d6659ad46b163ca9f252cc250b01fc5e0ba8
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@c4b48f366f34a6718c7770ef54120edd6f1b165d

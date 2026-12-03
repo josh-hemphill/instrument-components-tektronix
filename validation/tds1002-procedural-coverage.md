@@ -1,5 +1,7 @@
 # Executable TDS1002 coverage
 
+Historical scalar-shard record: the ten-method/no-trace scope below describes the earlier scalar subset, not the current full factory. The current factory has28 operations, including calibrated waveform and explicit addressed recovery. See [extended contracts](../spec/extended-capabilities.md) and [module qualification](../spec/models/TDS1002-MODULE-COMPATIBILITY.md).
+
 These tests instantiate the new concrete factory and use independent synthetic transcripts/host events. The user confirmed TDS1002, without A/B. No physical observations, calibrated performance or installed module/probe truth are inferred. Public0.2.0-alpha.1 lacks this factory.
 
 | Requirement | Executable proof |
@@ -14,3 +16,6 @@ These tests instantiate the new concrete factory and use independent synthetic t
 | Examples and delivery | `tds_examples::run` / `TdsExamples.Run`: compiled explicit factory/config/registry and five typed scope operations, synthetic oracle setup, persistent acquisition/status effects disclosed. Hosted generated/source and packed release-form Rust/default/async and .NET Native AOT Linux/Windows x64 ×net8/net10 plus intentional IL2026/IL3050 failure are required separately. A source IL execution is not Native AOT evidence. |
 
 Connectors enforce finite deadlines and256-byte allocation at the transport boundary, remove LF/EOI framing only and reject binary wrappers before stripping headers. Scope calls leave HEAD OFF/VERB ON; ESR reads consume history. Fresh scalar calls replace acquisition with SAMPLE/SEQUENCE and end stopped. Cancellation can leave an acquisition running; external resynchronization/recommission/reopen is required, and close sends no inferred cleanup. Probe/electrical settings and physical input protection remain application responsibilities.
+
+
+Original CM is admitted based on the explicit TDS1002 compatibility entry in Tektronix063-2644-02 p2. The module is discontinued and EMI specifications are not guaranteed for the pairing; physical qualification remains separate. See [module qualification](../spec/models/TDS1002-MODULE-COMPATIBILITY.md).

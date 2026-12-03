@@ -82,9 +82,13 @@ fn endpoint(value: &Endpoint) -> Result<()> {
     }
     Ok(())
 }
+#[path = "tds1002_acquisition.rs"]
+mod acquisition;
 fn operations() -> BTreeSet<Operation> {
     use CatalogOperation::*;
     [
+        DeviceClear,
+        ClearStatus,
         OscilloscopeSetTimebaseScale,
         OscilloscopeReadTimebaseScale,
         OscilloscopeSetChannelScale,
@@ -95,6 +99,22 @@ fn operations() -> BTreeSet<Operation> {
         OscilloscopeSingle,
         OscilloscopeMeasureVpp,
         OscilloscopeMeasureFrequency,
+        OscilloscopeSetAcquisitionMode,
+        OscilloscopeSetAverageCount,
+        OscilloscopeSetTriggerCoupling,
+        OscilloscopeSetTriggerHoldoff,
+        OscilloscopeReadTriggerHoldoff,
+        OscilloscopeSetTriggerMode,
+        OscilloscopeSetTriggerSource,
+        OscilloscopeSetTriggerSlope,
+        OscilloscopeSetTriggerLevel,
+        OscilloscopeSetChannelPosition,
+        OscilloscopeReadChannelPosition,
+        OscilloscopeSetChannelBandwidthLimit,
+        OscilloscopeSetChannelInverted,
+        OscilloscopeAutoset,
+        OscilloscopeWaitSingle,
+        OscilloscopeCaptureWaveform,
     ]
     .into_iter()
     .map(Operation::Catalog)
@@ -120,6 +140,7 @@ impl Factory {
             }
             let core = Core {
                 probes: [c.channel_1_probe.factor()?, c.channel_2_probe.factor()?],
+                state: std::sync::Mutex::new(acquisition::State::default()),
             };
             if routes
                 .insert(tx::endpoint_key(&binding.endpoint), core)
@@ -210,9 +231,17 @@ impl DriverFactory for Factory {
         })
     }
 }
-#[derive(Clone)]
 struct Core {
     probes: [u32; 2],
+    state: std::sync::Mutex<acquisition::State>,
+}
+impl Clone for Core {
+    fn clone(&self) -> Self {
+        Self {
+            probes: self.probes,
+            state: std::sync::Mutex::new(acquisition::State::default()),
+        }
+    }
 }
 // Canonical decimal literals, rather than multiplication of rounded doubles.
 const TIMEBASES: [f64; 31] = [
@@ -294,6 +323,7 @@ fn nr3(body: &str, measurement: bool) -> Result<f64> {
 }
 #[derive(Clone)]
 enum Check {
+    Extra(acquisition::Check),
     Mask,
     Esr,
     Token(String, &'static [&'static str]),
@@ -393,6 +423,15 @@ impl Engine for Core {
     }
     fn prepare(&self, request: &CatalogRequest) -> Result<Vec<Step<Check>>> {
         use CatalogRequest::*;
+        if matches!(request, CatalogRequest::DeviceClear) {
+            return Ok(vec![Step::DeviceClear]);
+        }
+        if matches!(request, CatalogRequest::ClearStatus) {
+            return Ok(vec![write("*CLS"), query("*ESR?", Check::Esr)]);
+        }
+        if let Some(extended) = self.extended(request)? {
+            return Ok(extended);
+        }
         let actions = match request {
             OscilloscopeSetTimebaseScale { seconds_per_div } => {
                 if !TIMEBASES.contains(seconds_per_div) {
@@ -454,8 +493,66 @@ impl Engine for Core {
         steps.push(query("*ESR?", Check::Esr));
         Ok(steps)
     }
+    fn begin(&mut self, request: &CatalogRequest) {
+        self.begin_extended(request);
+    }
+    fn commit(&mut self, request: &CatalogRequest) {
+        self.commit_extended(request);
+    }
+    fn invalidate(&mut self) {
+        *self.state.lock().unwrap() = acquisition::State::default();
+    }
+    fn requirements(&self, op: CatalogOperation) -> instrument_scpi::MessageCapabilities {
+        if op == CatalogOperation::OscilloscopeCaptureWaveform {
+            instrument_scpi::MessageCapabilities {
+                max_body_bytes: 12500,
+                bounded_queries: true,
+                raw_messages: true,
+                end_of_message: true,
+                exclusive_session: true,
+                ..Default::default()
+            }
+        } else {
+            instrument_scpi::MessageCapabilities {
+                max_body_bytes: if op == CatalogOperation::DeviceClear {
+                    0
+                } else {
+                    256
+                },
+                addressed_clear: op == CatalogOperation::DeviceClear,
+                exclusive_session: matches!(
+                    op,
+                    CatalogOperation::OscilloscopeSingle | CatalogOperation::OscilloscopeWaitSingle
+                ),
+                ..Default::default()
+            }
+        }
+    }
+    fn should_run(&self, c: &Check) -> Result<bool> {
+        match c {
+            Check::Extra(c) => self.conditional(c),
+            _ => Err(error(
+                ErrorKind::DriverContractViolation,
+                "Invalid scope predicate",
+            )),
+        }
+    }
+    fn decode_bytes(&self, check: Check, bytes: &[u8]) -> Result<Option<CatalogReply>> {
+        if !matches!(&check, Check::Extra(acquisition::Check::Curve(_)))
+            || bytes.len() < 2
+            || bytes.len() > 12500
+            || !bytes.ends_with(b"\n")
+            || bytes[bytes.len() - 2] == b'\r'
+            || !bytes.is_ascii()
+        {
+            return Err(parse());
+        }
+        let body = std::str::from_utf8(&bytes[..bytes.len() - 1]).map_err(|_| parse())?;
+        self.decode(check, body)
+    }
     fn decode(&self, check: Check, body: &str) -> Result<Option<CatalogReply>> {
         match check {
+            Check::Extra(extra) => return self.decode_extended(extra, body),
             Check::Mask | Check::Esr => {
                 let expected = if matches!(check, Check::Mask) { 255 } else { 0 };
                 if integer(body, 255)? != expected {

@@ -1,5 +1,7 @@
 # TDS1002 composition, procedural acceptance and distribution plan v1
 
+Historical scalar-shard record: the ten-method/no-trace scope below describes the earlier scalar subset, not the current full factory. The current factory has28 operations, including calibrated waveform and explicit addressed recovery. See [extended contracts](../extended-capabilities.md) and [module qualification](TDS1002-MODULE-COMPATIBILITY.md).
+
 This supplement accompanies `TDS1002.md`. The root architecture remains unchanged: an explicitly registered external Tektronix factory uses neutral SDK requests and application-supplied standard complete-message connectors. No model exception, optional communications-module implementation or waveform parser is added to shared core classes.
 
 ## Explicit composition and fixture identity
@@ -37,3 +39,6 @@ The final gate builds and executes generated-source and packed release-form cons
 Pin the compatible SDK/tool producer to an immutable commit. The current expansion's94-operation SDK is suitable if its reviewed implementation/API remains unchanged; an old public package cannot be called compatible merely because its version string matches a development feed. Public alpha.1 lacks this factory. A coordinated new package version and release qualification are separate from prepublication development-feed proof.
 
 The Council independently reviews this specification/oracle and the eventual implementation/evidence. Physical model/module/firmware/probe configuration, trigger timing, measurement performance and raw bench traces remain future hardware evidence. No merge, publication, live instrument access or repository creation is included.
+
+
+Original CM is admitted based on the explicit TDS1002 compatibility entry in Tektronix063-2644-02 p2. The module is discontinued and EMI specifications are not guaranteed for the pairing; physical qualification remains separate. See [module qualification](TDS1002-MODULE-COMPATIBILITY.md).

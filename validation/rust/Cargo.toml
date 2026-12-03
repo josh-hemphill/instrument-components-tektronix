@@ -5,12 +5,17 @@ edition="2021"
 publish=false
 [workspace]
 [dependencies]
-instrument-driver-tektronix="=0.3.0-alpha.1"
-instrument-api="=0.3.0-alpha.1"
-instrument-runtime="=0.3.0-alpha.1"
-instrument-scpi="=0.3.0-alpha.1"
-instrument-testkit="=0.3.0-alpha.1"
+instrument-driver-tektronix="=0.4.0-alpha.1"
+instrument-api="=0.4.0-alpha.1"
+instrument-runtime="=0.4.0-alpha.1"
+instrument-scpi="=0.4.0-alpha.1"
+instrument-testkit="=0.4.0-alpha.1"
 tokio={version="1",features=["rt","macros","time"],optional=true}
 [features]
 default=[]
 async=["instrument-driver-tektronix/async","instrument-api/async","instrument-runtime/async","instrument-scpi/async","instrument-testkit/async","dep:tokio"]
+
+# Keep fixture construction unoptimized; all driver/SDK dependencies retain
+# release optimization. The broad static golden corpus is validation data.
+[profile.release.package.tektronix-package-proof]
+opt-level=0

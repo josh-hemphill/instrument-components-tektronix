@@ -1,10 +1,21 @@
 # Instrument Components Tektronix drivers
 
+## Unreleased development capabilities
+
+This branch targets unpublished `0.4.0-alpha.1` with the exact matching SDK. Use verified CI development feeds before publication; registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
+
+The 0.4 candidate admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty; the original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing. This is documented compatibility, not hardware validation.
+
+The current source expands the earlier 0.3 subsets. These additions require a new preview version and matching SDK; publication and hardware validation are separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
+
+The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode,500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
+
+
 Independently packaged Rust (`instrument-driver-tektronix`) and .NET (`InstrumentComponents.Drivers.Tektronix`)
-source-derived profiles, coordinated release target `0.3.0-alpha.1`. Check registries and the matching release for availability;
+Historical published 0.3 source-derived profiles (the current 0.4.0-alpha.1 candidate is unpublished). Check registries and the matching release for availability;
 no devices in this library have physical bench validation yet.
 
-## Install and try the preview
+## Install the published 0.3 baseline (historical API)
 
 ```sh
 cargo add instrument-driver-tektronix@=0.3.0-alpha.1
@@ -78,7 +89,7 @@ The committed exact wire cases now execute through endpoint bindings, including 
 
 The exact confirmed model is **TDS1002**, without A/B. The coordinated **0.3.0-alpha.1** target includes its explicit manual-derived scalar backend. The historical 0.2 distribution excludes this factory. Hardware validation remains pending. Current package execution and Council distribution review gate publication; check the matching release for public availability.
 
-Register Rust `tds1002::Factory` / C# `Tds1002Factory` explicitly, with exact endpoint bindings and frozen module/probe/commissioning configuration. Each selected endpoint has its own probe factors. A documented **TDS2CM, TDS2CMA or TDS2CMAX** module is required for this GPIB subset. **TDS2MEM does not supply GPIB**. No direct USB/B-model adapter assumption or automatic interface discovery is made. Manufacturer TEKTRONIX and exact models TDS1002/TDS 1002 are passive matches; A/B aliases never match.
+Register Rust `tds1002::Factory` / C# `Tds1002Factory` explicitly, with exact endpoint bindings and frozen module/probe/commissioning configuration. Each selected endpoint has its own probe factors. Current development source admits commissioned **TDS2CM, TDS2CMA and TDS2CMAX** GPIB modules. The [module compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) cites the exact-model manufacturer table; original CM is discontinued and Tektronix does not guarantee EMI specifications for that pairing. **TDS2MEM does not supply GPIB**. No direct USB/B-model adapter assumption or automatic interface discovery is made. Manufacturer TEKTRONIX and exact models TDS1002/TDS 1002 are passive matches; A/B aliases never match.
 
 The ten supported neutral methods are Set/ReadTimebaseScale, SetChannelScale/Display/Coupling, Run/Stop/Single and fresh MeasureVpp/Frequency on channels1/2. Nominal timebase is5ns–50s/div in the model's1–2.5–5 sequence; vertical settings use the declared1/10/100/1000 voltage-probe factor and exact nominal scales. Waveform transfer, trigger source/level/slope setters, reset/shutdown/identity and math/current/B-only commands are deferred. Existing MDO3024 profiles remain unchanged and do not substitute for this factory.
 

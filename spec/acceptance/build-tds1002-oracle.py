@@ -13,6 +13,7 @@ def call(op,**args):return {'operation':op,'arguments':args}
 def q(message,response):return {'kind':'query','message':message,'response':response}
 def w(message):return {'kind':'write','message':message}
 def prefix():return [w(':HEAD OFF'),w(':VERB ON'),q(':DESE?','255'),q('*ESR?','0')]
+def single_actions():return [q(':HOR:VIEW?','MAIN'),q(':DISP:FORM?','YT'),q(':TRIG:MAIN:TYPE?','EDGE'),q(':TRIG:MAIN:MODE?','NORMAL'),q(':HOR:MAIN:SCA?','5.0E-6'),q(':ACQ:MODE?','SAMPLE'),q(':ACQ:NUMAVG?','16'),q(':SEL:CH1?','1'),q(':SEL:CH2?','0'),w(':ACQ:STATE STOP'),w(':ACQ:STOPA SEQ'),q(':ACQ:STOPA?','SEQUENCE'),w(':ACQ:STATE RUN')]
 def end():return [q('*ESR?','0')]
 def fmt(x):
  s=f'{x:.11E}';a,e=s.split('E');n=int(e);return a+'E'+('+'if n>=0 else'-')+f'{abs(n):02d}'
@@ -32,7 +33,7 @@ def measure(channel,kind='Vpp',body=None):
 
 timebase=[float('5e-9')]+[float(str(m)+'e'+str(e))for e in range(-8,2)for m in[1,2.5,5]]
 assert len(timebase)==31
-for i,t in enumerate(timebase):rows.append(c('timebase-nominal-'+str(i),[call('OscilloscopeSetTimebaseScale',seconds_per_div=t)],prefix()+[q(':HOR:VIEW?','MAIN'),w(':HOR:MAIN:SCA '+fmt(t))]+end(),unit))
+for i,t in enumerate(timebase):rows.append(c('timebase-nominal-'+str(i),[call('OscilloscopeSetTimebaseScale',seconds_per_div=t)],prefix()+[q(':HOR:VIEW?','MAIN'),q(':ACQ:MODE?','SAMPLE'),w(':HOR:MAIN:SCA '+fmt(t))]+end(),unit))
 for name,body,v in [('minimum','5E-9',5e-9),('ordinary','2.5E-6',2.5e-6),('maximum','5.0E1',50)]:rows.append(c('timebase-read-'+name,[call('OscilloscopeReadTimebaseScale')],prefix()+[q(':HOR:VIEW?','MAIN'),q(':HOR:MAIN:SCA?',body)]+end(),qty(v,'Second')))
 for channel,probe in[(1,10),(2,1)]:
  for m in[2,5,10,20,50,100,200,500,1000,2000,5000]:
@@ -41,9 +42,9 @@ for channel,probe in[(1,10),(2,1)]:
  for enabled in[False,True]:rows.append(c(f'channel-{channel}-display-{enabled}',[call('OscilloscopeSetChannelDisplay',channel=channel,enabled=enabled)],prefix()+[w(f':SEL:CH{channel} '+('ON'if enabled else'OFF'))]+end(),unit))
  for coupling in['AC','DC','GND']:rows.append(c(f'channel-{channel}-coupling-'+coupling,[call('OscilloscopeSetChannelCoupling',channel=channel,coupling=coupling)],prefix()+[w(f':CH{channel}:COUP '+coupling)]+end(),unit))
  for kind,val,unitname in[('Vpp',5.16,'Volt'),('Frequency',28.75e6,'Hertz')]:rows.append(c(f'channel-{channel}-fresh-'+kind,[call('OscilloscopeMeasure'+kind,channel=channel)],measure(channel,kind),qty(val,unitname)))
-for name,steps in[('Run',[w(':ACQ:STOPA RUNSTOP'),w(':ACQ:STATE RUN')]),('Stop',[w(':ACQ:STATE STOP')]),('Single',[w(':ACQ:STOPA SEQ'),w(':ACQ:STATE RUN')])]:rows.append(c('acquisition-'+name,[call('Oscilloscope'+name)],prefix()+steps+end(),unit))
+for name,steps in[('Run',[w(':ACQ:STOPA RUNSTOP'),w(':ACQ:STATE RUN')]),('Stop',[w(':ACQ:STATE STOP')]),('Single',single_actions())]:rows.append(c('acquisition-'+name,[call('Oscilloscope'+name)],prefix()+steps+end(),unit))
 rows.append(c('repeat-measurements-are-fresh',[call('OscilloscopeMeasureVpp',channel=1),call('OscilloscopeMeasureFrequency',channel=2)],measure(1)+measure(2,'Frequency'),qty(28.75e6,'Hertz')))
-rows.append(c('single-is-start-only-then-fresh-restart',[call('OscilloscopeSingle'),call('OscilloscopeMeasureVpp',channel=1)],prefix()+[w(':ACQ:STOPA SEQ'),w(':ACQ:STATE RUN')]+end()+measure(1),qty(5.16,'Volt')))
+rows.append(c('single-is-start-only-then-fresh-restart',[call('OscilloscopeSingle'),call('OscilloscopeMeasureVpp',channel=1)],prefix()+single_actions()+end()+measure(1),qty(5.16,'Volt')))
 for v in[0,-1,4.999e-9,50.0001,1e-6+2.117582368135751e-22]:rows.append(c('invalid-timebase-'+str(v),[call('OscilloscopeSetTimebaseScale',seconds_per_div=v)],[],error='InvalidArgument'))
 for channel in[0,3,4294967295]:
  for op,args in[('OscilloscopeSetChannelScale',{'volts_per_div':1}),('OscilloscopeSetChannelDisplay',{'enabled':True}),('OscilloscopeSetChannelCoupling',{'coupling':'DC'}),('OscilloscopeMeasureVpp',{}),('OscilloscopeMeasureFrequency',{})]:rows.append(c(op+'-invalid-channel-'+str(channel),[call(op,channel=channel,**args)],[],error='InvalidArgument'))
@@ -51,7 +52,11 @@ for channel,values in[(1,[0,-1,.01999,50.001,.03]),(2,[0,-1,.00199,5.001,.003])]
  for i,v in enumerate(values):rows.append(c(f'invalid-channel-{channel}-scale-{i}',[call('OscilloscopeSetChannelScale',channel=channel,volts_per_div=v)],[],error='InvalidArgument'))
 for value in['ac','Ac','GROUND','DCX','1']:
  rows.append(c('invalid-coupling-'+value,[call('OscilloscopeSetChannelCoupling',channel=1,coupling=value)],[],error='InvalidArgument'))
-for i,(op,args)in enumerate([('OscilloscopeCaptureVoltageTrace',{'channel':1}),('OscilloscopeSetTriggerSource',{'source':'CH1'}),('OscilloscopeSetTriggerLevel',{'volts':1}),('OscilloscopeSetTriggerSlope',{'slope':'RISE'})]):rows.append(c('deferred-operation-'+str(i),[call(op,**args)],[],error='UnsupportedOperation'))
+rows.append(c('deferred-operation-0',[call('OscilloscopeCaptureVoltageTrace',channel=1)],[],error='UnsupportedOperation'))
+rows.append(c('qualified-trigger-source',[call('OscilloscopeSetTriggerSource',source='CH1')],prefix()+[w(':TRIG:MAIN:TYPE EDGE'),w(':TRIG:MAIN:EDGE:SOU CH1')]+end(),unit))
+rows.append(c('qualified-trigger-level',[call('OscilloscopeSetTriggerLevel',volts=1)],prefix()+[q(':TRIG:MAIN:TYPE?','EDGE'),q(':TRIG:MAIN:EDGE:SOU?','CH1'),q(':CH1:PRO?','10'),q(':CH1:SCA?','1.0E0'),q(':CH1:POS?','0.0E0'),q(':CH1:INV?','OFF'),w(':TRIG:MAIN:LEV 1.00000000000E+00'),q(':TRIG:MAIN:LEV?','1.0')]+end(),unit))
+rows.append(c('qualified-trigger-slope',[call('OscilloscopeSetTriggerSlope',slope='RISE')],prefix()+[w(':TRIG:MAIN:TYPE EDGE'),w(':TRIG:MAIN:EDGE:SLO RISE')]+end(),unit))
+
 for i,(body,error)in enumerate([('0','Device'),('60','Device'),('256','Parse'),('-1','Parse'),('255.0','Parse'),(' 255','Parse'),('255 ','Parse'),('NaN','Parse')]):
  steps=prefix()[:3];steps[-1]['response']=body
  rows.append(c('dese-reject-'+str(i),[call('OscilloscopeStop')],steps,error=error))
@@ -84,7 +89,7 @@ for kind in['Vpp','Frequency']:
   for error in['Transport','Timeout']:
    steps=measure(1,kind)[:i]+[{k:v for k,v in step.items()if k!='response'}|{'error':error}]
    rows.append(c(f'{kind}-failure-step-{i}-{error}',[call('OscilloscopeMeasure'+kind,channel=1)],steps,error=error))
-for op,args,steps in[('OscilloscopeSetTimebaseScale',{'seconds_per_div':1e-3},prefix()+[q(':HOR:VIEW?','MAIN'),w(':HOR:MAIN:SCA 1.00000000000E-03')]+end()),('OscilloscopeSetChannelScale',{'channel':1,'volts_per_div':1},prefix()+[q(':CH1:PRO?','10'),w(':CH1:SCA 1.00000000000E+00')]+end()),('OscilloscopeSetChannelDisplay',{'channel':1,'enabled':False},prefix()+[w(':SEL:CH1 OFF')]+end()),('OscilloscopeSetChannelCoupling',{'channel':1,'coupling':'AC'},prefix()+[w(':CH1:COUP AC')]+end()),('OscilloscopeRun',{},prefix()+[w(':ACQ:STOPA RUNSTOP'),w(':ACQ:STATE RUN')]+end()),('OscilloscopeStop',{},prefix()+[w(':ACQ:STATE STOP')]+end()),('OscilloscopeSingle',{},prefix()+[w(':ACQ:STOPA SEQ'),w(':ACQ:STATE RUN')]+end())]:
+for op,args,steps in[('OscilloscopeSetTimebaseScale',{'seconds_per_div':1e-3},prefix()+[q(':HOR:VIEW?','MAIN'),q(':ACQ:MODE?','SAMPLE'),w(':HOR:MAIN:SCA 1.00000000000E-03')]+end()),('OscilloscopeSetChannelScale',{'channel':1,'volts_per_div':1},prefix()+[q(':CH1:PRO?','10'),w(':CH1:SCA 1.00000000000E+00')]+end()),('OscilloscopeSetChannelDisplay',{'channel':1,'enabled':False},prefix()+[w(':SEL:CH1 OFF')]+end()),('OscilloscopeSetChannelCoupling',{'channel':1,'coupling':'AC'},prefix()+[w(':CH1:COUP AC')]+end()),('OscilloscopeRun',{},prefix()+[w(':ACQ:STOPA RUNSTOP'),w(':ACQ:STATE RUN')]+end()),('OscilloscopeStop',{},prefix()+[w(':ACQ:STATE STOP')]+end()),('OscilloscopeSingle',{},prefix()+single_actions()+end())]:
  for i in range(4,len(steps)):
   step=steps[i];failed={k:v for k,v in step.items()if k!='response'}|{'error':'Transport'}
   rows.append(c(op+f'-action-failure-{i}',[call(op,**args)],steps[:i]+[failed],error='Transport'))
