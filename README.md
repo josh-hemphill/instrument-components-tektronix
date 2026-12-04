@@ -1,18 +1,20 @@
 # Instrument Components Tektronix drivers
 
-## Unreleased development capabilities
+Preview release candidate **0.4.0-alpha.2** targets the exact matching SDK. The implementation is unchanged from0.4.0-alpha.1; this candidate refreshes SDK dependency pins. Check the versioned prerelease for actual public availability; hardware remains unvalidated.
 
-This branch targets unpublished `0.4.0-alpha.1` with the exact matching SDK. Use verified CI development feeds before publication; registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
+## Published baseline and SDK refresh
 
-The 0.4 candidate admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty; the original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing. This is documented compatibility, not hardware validation.
+Published `0.4.0-alpha.1` provides the capabilities below. The `0.4.0-alpha.2` candidate refreshes the exact matching SDK dependency; use verified CI feeds until its publication. Historical registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
 
-The current source expands the earlier 0.3 subsets. These additions require a new preview version and matching SDK; publication and hardware validation are separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
+The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty; the original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing. This is documented compatibility, not hardware validation.
+
+The published0.4baseline expands the earlier0.3subsets. The alpha2candidate preserves those implementations and updates the exact matching SDK dependency; publication and hardware validation remain separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
 
 The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode,500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
 
 Independently packaged Rust (`instrument-driver-tektronix`) and .NET (`InstrumentComponents.Drivers.Tektronix`)
-Historical published 0.3 source-derived profiles (the current 0.4.0-alpha.1 candidate is unpublished). Check registries and the matching release for availability;
+Historical published 0.3 source-derived profiles (0.4.0-alpha.1 is published; alpha2 is the current SDK-refresh candidate). Check registries and the matching release for availability;
 no devices in this library have physical bench validation yet.
 
 ## Install the published 0.3 baseline (historical API)
