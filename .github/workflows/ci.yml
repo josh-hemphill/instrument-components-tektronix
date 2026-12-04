@@ -21,10 +21,10 @@ jobs:
       - run: python spec/acceptance/reproduce-tds1002.py
   # Keep workflow and SDK source pins on the same reviewed candidate commit; publication remains separate.
   sdk:
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@96229979d4ce8578f4ceef47da0950acb7676016
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@1ea75e7e8c668b8b056655b768794391fa1cd16c
     with:
       source_repository: josh-hemphill/instrument-components
-      source_ref: 96229979d4ce8578f4ceef47da0950acb7676016
+      source_ref: 1ea75e7e8c668b8b056655b768794391fa1cd16c
   package:
     needs: [acceptance, sdk]
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@96229979d4ce8578f4ceef47da0950acb7676016
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@1ea75e7e8c668b8b056655b768794391fa1cd16c

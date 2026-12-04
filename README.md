@@ -2,6 +2,8 @@
 
 Preview release candidate **0.4.0-alpha.2** targets the exact matching SDK. The implementation is unchanged from0.4.0-alpha.1; this candidate refreshes SDK dependency pins. Check the versioned prerelease for actual public availability; hardware remains unvalidated.
 
+Use the [0.4.0-alpha.2 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.2/docs/releases/0.4.0-alpha.2/INTEGRATION.md) and its public cohort manifest after release gates finish.
+
 ## Published baseline and SDK refresh
 
 Published `0.4.0-alpha.1` provides the capabilities below. The `0.4.0-alpha.2` candidate refreshes the exact matching SDK dependency; use verified CI feeds until its publication. Historical registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
