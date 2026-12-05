@@ -5,6 +5,7 @@ using InstrumentComponents.Scpi;
 using InstrumentComponents.TestKit;
 using Vendor=InstrumentComponents.Drivers.Tektronix.Drivers;
 using Identity=InstrumentComponents.Drivers.DeviceIdentity;
+await ProcedureProof.RunAsync();
 await Proof.Run();
 await ExtendedProof.RunAsync();
 internal static class Proof {

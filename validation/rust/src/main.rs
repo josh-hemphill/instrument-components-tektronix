@@ -1,5 +1,7 @@
 #[cfg(feature = "async")]
 mod extended_proof;
+#[cfg(feature = "async")]
+mod procedure_proof;
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix as driver;
 use instrument_runtime::*;
@@ -284,6 +286,7 @@ fn proof() -> Result<()> {
         .unwrap()
         .block_on(async {
             asynchronous().await?;
+            procedure_proof::run().await?;
             extended_proof::run().await
         })?;
     println!("PASS Tektronix package: {} independent cases; exact traffic, values, units, errors and resource lifetime",generated_cases::cases().len());

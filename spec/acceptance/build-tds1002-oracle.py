@@ -7,6 +7,7 @@ all control scripts and negative/error cases are synthetic software evidence.
 """
 import json
 from pathlib import Path
+from migrate import migrate_cases, migrate_fixture, verify_migration
 root=Path(__file__).parent
 
 def call(op,**args):return {'operation':op,'arguments':args}
@@ -94,6 +95,11 @@ for op,args,steps in[('OscilloscopeSetTimebaseScale',{'seconds_per_div':1e-3},pr
   step=steps[i];failed={k:v for k,v in step.items()if k!='response'}|{'error':'Transport'}
   rows.append(c(op+f'-action-failure-{i}',[call(op,**args)],steps[:i]+[failed],error='Transport'))
 assert len({x['id']for x in rows})==len(rows)
-(root/'tds1002.catalog-cases.json').write_text(json.dumps({'schemaVersion':1,'contractMajor':1,'description':'Independent own-model TDS1002 manual/spec oracle; control scripts and parser/failure cases are synthetic software evidence, not bench observations.','cases':rows},indent=2)+'\n')
-(root/'tds1002-fixture.json').write_text(json.dumps({'driverId':'tektronix.tds1002','endpointScheme':'scpi','endpointAddress':'fixture','communicationModule':'Tds2Cma','channel1Probe':'X10','channel2Probe':'X1','commissioning':'QualifiedGpibNormalModeConfirmed','readbackDefaults':{'DESE':255,'ESR':0,'mainView':'MAIN','displayFormat':'YT','triggerMode':'NORMAL'}},indent=2)+'\n')
+# The replay retains legacy IDs while updating query scope and malformed-token checks.
+legacy = {'schemaVersion':1,'contractMajor':1,'description':'Independent own-model TDS1002 manual/spec oracle; control scripts and parser/failure cases are synthetic software evidence, not bench observations.','cases':rows}
+current = migrate_cases(legacy, base=True)
+verify_migration(legacy, current)
+(root/'tds1002.catalog-cases.json').write_text(json.dumps(current, indent=2)+'\n')
+fixture = migrate_fixture({'driverId':'tektronix.tds1002','endpointScheme':'scpi','endpointAddress':'fixture','communicationModule':'Tds2Cma','channel1Probe':'X10','channel2Probe':'X1','commissioning':'QualifiedGpibNormalModeConfirmed','readbackDefaults':{'DESE':255,'ESR':0,'mainView':'MAIN','displayFormat':'YT','triggerMode':'NORMAL'}})
+(root/'tds1002-fixture.json').write_text(json.dumps(fixture, indent=2)+'\n')
 print('PASS TDS1002',len(rows),'independent cases')

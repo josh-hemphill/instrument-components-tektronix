@@ -89,6 +89,14 @@ fn operations() -> BTreeSet<Operation> {
     [
         DeviceClear,
         ClearStatus,
+        Reset,
+        OscilloscopeSetHorizontalView,
+        OscilloscopeSetDelayedTimebaseScale,
+        OscilloscopeReadDelayedTimebaseScale,
+        OscilloscopeSetHorizontalPosition,
+        OscilloscopeReadHorizontalPosition,
+        OscilloscopeSetProbeFactor,
+        OscilloscopeReadProbeFactor,
         OscilloscopeSetTimebaseScale,
         OscilloscopeReadTimebaseScale,
         OscilloscopeSetChannelScale,
@@ -323,6 +331,8 @@ fn nr3(body: &str, measurement: bool) -> Result<f64> {
 }
 #[derive(Clone)]
 enum Check {
+    Header(String, Box<Check>),
+    Horizontal(horizontal::Check),
     Extra(acquisition::Check),
     Mask,
     Esr,
@@ -338,19 +348,15 @@ fn token(expected: &str, known: &'static [&'static str]) -> Check {
     Check::Token(expected.into(), known)
 }
 fn query(message: &str, check: Check) -> Step<Check> {
-    Step::Query(message.into(), check)
+    Step::Query(
+        message.into(),
+        Check::Header(message.into(), Box::new(check)),
+    )
 }
 fn write(message: &str) -> Step<Check> {
     Step::Write(message.into())
 }
-fn prefix() -> Vec<Step<Check>> {
-    vec![
-        write(":HEAD OFF"),
-        write(":VERB ON"),
-        query(":DESE?", Check::Mask),
-        query("*ESR?", Check::Esr),
-    ]
-}
+
 impl Core {
     fn probe(&self, channel: u32) -> Result<u32> {
         if !(1..=2).contains(&channel) {
@@ -423,6 +429,14 @@ impl Engine for Core {
     }
     fn prepare(&self, request: &CatalogRequest) -> Result<Vec<Step<Check>>> {
         use CatalogRequest::*;
+        if self.state.lock().unwrap().pending.is_some()
+            && !matches!(request, OscilloscopeWaitSingle | DeviceClear | Reset)
+        {
+            return Err(bad());
+        }
+        if let Some(plan) = self.horizontal(request)? {
+            return Ok(plan);
+        }
         if matches!(request, CatalogRequest::DeviceClear) {
             return Ok(vec![Step::DeviceClear]);
         }
@@ -488,16 +502,22 @@ impl Engine for Core {
                 ))
             }
         };
-        let mut steps = prefix();
-        steps.extend(actions);
-        steps.push(query("*ESR?", Check::Esr));
-        Ok(steps)
+        Ok(acquisition::checked(actions, true))
     }
-    fn begin(&mut self, request: &CatalogRequest) {
+    fn first_mutation(&mut self, request: &CatalogRequest) {
         self.begin_extended(request);
     }
     fn commit(&mut self, request: &CatalogRequest) {
         self.commit_extended(request);
+        if matches!(request, CatalogRequest::Reset | CatalogRequest::DeviceClear) {
+            self.invalidate();
+        }
+        if matches!(
+            request,
+            CatalogRequest::OscilloscopeSetDelayedTimebaseScale { .. }
+        ) {
+            self.state.lock().unwrap().delayed_owned = true;
+        }
     }
     fn invalidate(&mut self) {
         *self.state.lock().unwrap() = acquisition::State::default();
@@ -520,16 +540,14 @@ impl Engine for Core {
                     256
                 },
                 addressed_clear: op == CatalogOperation::DeviceClear,
-                exclusive_session: matches!(
-                    op,
-                    CatalogOperation::OscilloscopeSingle | CatalogOperation::OscilloscopeWaitSingle
-                ),
+                exclusive_session: true,
                 ..Default::default()
             }
         }
     }
     fn should_run(&self, c: &Check) -> Result<bool> {
         match c {
+            Check::Horizontal(c) => self.horizontal_condition(c),
             Check::Extra(c) => self.conditional(c),
             _ => Err(error(
                 ErrorKind::DriverContractViolation,
@@ -552,6 +570,10 @@ impl Engine for Core {
     }
     fn decode(&self, check: Check, body: &str) -> Result<Option<CatalogReply>> {
         match check {
+            Check::Header(path, check) => {
+                return self.decode(*check, &horizontal::scalar(&path, body)?)
+            }
+            Check::Horizontal(c) => return self.decode_horizontal(c, body),
             Check::Extra(extra) => return self.decode_extended(extra, body),
             Check::Mask | Check::Esr => {
                 let expected = if matches!(check, Check::Mask) { 255 } else { 0 };
@@ -618,3 +640,6 @@ impl Engine for Core {
         Ok(None)
     }
 }
+
+#[path = "tds1002_horizontal.rs"]
+mod horizontal;

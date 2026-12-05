@@ -1,0 +1,4437 @@
+{
+  "schemaVersion": 1,
+  "contractMajor": 1,
+  "description": "Independent S4 TDS1002 wire proposals. Synthetic manufacturer-derived replies and state sequences. Requires exclusive CM/CMA/CMAX GPIB fixture with commissioned CH1 10X and CH2 1X.",
+  "cases": [
+    {
+      "id": "tektronix.tds1002|P|ch2-shifted-exact-decimal-lower-bound",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": ":TRIG:MAIN:TYP EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": ":TRIG:MAIN:EDGE:SOU CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCA 1.2E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": ":CH2:POS 1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": ":CH2:INV OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-9.72E0"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-shifted-just-below-decimal-lower-bound",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": ":TRIG:MAIN:TYP EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": ":TRIG:MAIN:EDGE:SOU CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCA 1.2E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": ":CH2:POS 1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": ":CH2:INV OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-shifted-zero-upper-bound",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "8.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 0.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-shifted-zero-upper-bound-tiny-positive",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1e-30
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": ":TRIG:MAIN:TYP EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": ":TRIG:MAIN:EDGE:SOU CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCA 1.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": ":CH2:POS 8.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": ":CH2:INV OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-guard-wrong-channel-header",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": ":TRIG:MAIN:TYP EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": ":TRIG:MAIN:EDGE:SOU CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH1:SCA 1.2E0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-guard-compound-response",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": ":TRIG:MAIN:TYP EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": ":TRIG:MAIN:EDGE:SOU CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCA 1.2E0;POS 1.0E-1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|ieee-common-prefixed-response",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "*ESR 0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|geometry-malformed-repeated-colon-header",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadHorizontalPosition",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "::HOR:VIEW MAIN"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-accepted-trigger-postread-different",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.2E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-9.71E0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-vertical-200mv-endpoints",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 2,
+            "divisions": -10
+          }
+        },
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 2,
+            "divisions": 10
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCALE 2.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":CH2:POS -1.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.0E1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCALE 2.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":CH2:POS 1.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.0E1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-vertical-200mv-just-outside",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 2,
+            "divisions": 10.000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCA 2.0E-1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-vertical-500mv-high-tier",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetChannelPosition",
+          "arguments": {
+            "channel": 2,
+            "divisions": 100
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": ":CH2:SCALE 5.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":CH2:POS 1.00000000000E+02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.0E2"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|ch2-vertical-read-fine-scale",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadChannelPosition",
+          "arguments": {
+            "channel": 2
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.001E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "2.498E2"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 249.8,
+        "unit": "Division"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-legacy-passive-del-fast-main",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        },
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-09
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "129"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:SCA 5.00000000000E-09"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-retires-owned-del-before-fast-main",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-05
+          }
+        },
+        {
+          "operation": "Reset",
+          "arguments": {}
+        },
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-09
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:SCA 5.00000000000E-05"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:SCA 5.00000000000E-09"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|owned-del-even-at-factory-scale-blocks-fast-main",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-05
+          }
+        },
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-09
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:SCA 5.00000000000E-05"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|owned-del-not-silently-altered-by-main",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-05
+          }
+        },
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 0.00025
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:SCA 5.00000000000E-05"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:SCA 2.50000000000E-04"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "2.5E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-5"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|main-mode-abbreviations-success",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 0.0005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": ":DESE 255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": ":HOR:VIEW MAI"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": ":HOR:MAIN:SCA 1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": ":HOR:DEL:SCA 5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": ":ACQ:MOD SAM"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:SCA 5.00000000000E-04"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|delayed-scale-at-main-equality",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 0.0005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:SCA 5.00000000000E-04"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0.0005,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|delayed-scale-slower-than-main-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 0.001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|delayed-scale-read-full-header",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadDelayedTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": ":HORIZONTAL:DELAY:SCALE 5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 5e-06,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|delayed-scale-read-impossible-grid",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadDelayedTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "6.0E-6"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|delayed-scale-wrong-collateral-main",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 5e-06
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:SCA 5.00000000000E-06"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|main-and-zone-peak-floor-main-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 2.5e-06
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": ":HOR:VIEW MAI"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": ":ACQ:MOD PEAK"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|zone-peak-floor-main-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 2.5e-06
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|window-peak-floor-delayed-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetDelayedTimebaseScale",
+          "arguments": {
+            "seconds_per_div": 2.5e-06
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-window-view-no-write-below-active-floor",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Window"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-window-view-at-active-floor",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Window"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:VIEW WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-zone-view-uses-main-active-scale",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Zone"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:VIEW ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-window-view-unexpected-realized-fallback",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Window"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:VIEW WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|window-view-unexpected-collateral-main",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Window"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:VIEW WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-4"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-window-mode-positive-at-boundary",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetAcquisitionMode",
+          "arguments": {
+            "mode": "PeakDetect"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:MODE PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|peak-window-mode-refuses-fast-delayed",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetAcquisitionMode",
+          "arguments": {
+            "mode": "PeakDetect"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|main-position-lower-limit-fastest-band",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": -4e-08
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": ":TRIG:MAIN:MOD NORM"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:POS -4.00000000000E-08"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "-4.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": -4e-08,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|main-position-first-band-positive-limit",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0.02
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:POS 2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "2.0E-2"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0.02,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|main-position-first-band-just-outside",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0.020000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-9"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": ":TRIG:MAIN:MOD NORM"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|window-position-second-band-positive-limit",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0.05
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-8"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:POS 5.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "5.0E-2"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-8"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0.05,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|main-position-third-band-positive-limit",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 50
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "2.5E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:POS 5.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "5.0E1"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "2.5E-4"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 50,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|zone-position-observed-quantization",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0.001234567
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:POS 1.23456700000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "1.2345E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0.0012345,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|zone-position-auto-roll-uses-main-and-refuses-zero",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "AUTO"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|window-position-auto-under-roll-at-del-zero-allowed",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "AUTO"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:POS 0.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|zone-position-read-uses-del-scale",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadHorizontalPosition",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": ":HORIZONTAL:DELAY:POSITION -2.0E-5"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": -2e-05,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|window-position-out-of-range-after-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:POS 0.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "-2.1E-5"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|zone-position-set-rejects-postwrite-target-change",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "ZONE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:DEL:POS 0.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-probe-observation-may-differ-from-binding",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        },
+        {
+          "operation": "OscilloscopeReadProbeFactor",
+          "arguments": {
+            "channel": 2
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "129"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": ":CH2:PROBE 10"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "count",
+        "value": 10
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-caller-probe-restoration-and-normal-trigger",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        },
+        {
+          "operation": "OscilloscopeReadProbeFactor",
+          "arguments": {
+            "channel": 2
+          }
+        },
+        {
+          "operation": "OscilloscopeSetProbeFactor",
+          "arguments": {
+            "channel": 2,
+            "factor": 1
+          }
+        },
+        {
+          "operation": "OscilloscopeSetTriggerMode",
+          "arguments": {
+            "mode": "Normal"
+          }
+        },
+        {
+          "operation": "OscilloscopeReadProbeFactor",
+          "arguments": {
+            "channel": 2
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:TYPE EDGE"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:MODE NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "count",
+        "value": 1
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|probe-set-refuses-factor-other-than-commissioned",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetProbeFactor",
+          "arguments": {
+            "channel": 2,
+            "factor": 10
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|probe-read-refuses-invalid-instrument-factor",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadProbeFactor",
+          "arguments": {
+            "channel": 2
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "20"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|probe-set-readback-factor-mismatch",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetProbeFactor",
+          "arguments": {
+            "channel": 2,
+            "factor": 1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":CH2:PRO 1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-esr-query-error",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "133"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-esr-device-error",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "137"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-esr-execution-error",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "145"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-esr-command-error",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "161"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-rejects-noncompletion",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|reset-opc-timeout-no-status-followup",
+      "calls": [
+        {
+          "operation": "Reset",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*RST"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "error": "Timeout"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Timeout"
+    },
+    {
+      "id": "tektronix.tds1002|P|clear-status-is-distinct-from-reset",
+      "calls": [
+        {
+          "operation": "ClearStatus",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "write",
+          "message": "*CLS"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|addressed-device-clear-is-distinct-from-reset",
+      "calls": [
+        {
+          "operation": "DeviceClear",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|window-read-main-scale",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalView",
+          "arguments": {
+            "view": "Window"
+          }
+        },
+        {
+          "operation": "OscilloscopeReadTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:VIEW WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "WINDOW"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "1.0E-3"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0.001,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|single-short-stop-after-reply",
+      "calls": [
+        {
+          "operation": "OscilloscopeSingle",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMAVG?",
+          "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE RUN"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|fresh-vpp-short-measurement-type-reply",
+      "calls": [
+        {
+          "operation": "OscilloscopeMeasureVpp",
+          "arguments": {
+            "channel": 1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":DISP:FORM?",
+          "response": "YT"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE STOP"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:MODE SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STOPA SEQ"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STOPA?",
+          "response": "SEQUENCE"
+        },
+        {
+          "kind": "write",
+          "message": ":ACQ:STATE RUN"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:STATE?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":MEASU:IMM:SOU CH1"
+        },
+        {
+          "kind": "write",
+          "message": ":MEASU:IMM:TYP PK2PK"
+        },
+        {
+          "kind": "query",
+          "message": ":MEASU:IMM:SOU?",
+          "response": "CH1"
+        },
+        {
+          "kind": "query",
+          "message": ":MEASU:IMM:TYP?",
+          "response": ":MEASUREMENT:IMMEDIATE:TYPE PK2"
+        },
+        {
+          "kind": "query",
+          "message": ":MEASU:IMM:UNI?",
+          "response": "\"V\""
+        },
+        {
+          "kind": "query",
+          "message": ":MEASU:IMM:VAL?",
+          "response": "5.16E0"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 5.16,
+        "unit": "Volt"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|main-scale-minimum-length-header",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": ":HOR:MAI:SCA 5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 5e-06,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|horizontal-position-minimum-length-main-header",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": ":HOR:VIEW MAI"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": ":HOR:MAI:SCA 5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": ":HOR:DEL:SCA 2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": ":TRIG:MAI:MOD NORM"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":HOR:MAIN:POS 0.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "quantity",
+        "value": 0,
+        "unit": "Second"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|P|main-scale-response-header-query-mark",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": ":HOR:MAI:SCA? 5.0E-6"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|main-scale-response-header-repeated-query-marks",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadTimebaseScale",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": ":HOR:MAI:SCA?? 5.0E-6"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Parse"
+    },
+    {
+      "id": "tektronix.tds1002|P|horizontal-position-huge-positive-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": 1e+29
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|horizontal-position-huge-negative-no-write",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetHorizontalPosition",
+          "arguments": {
+            "seconds": -1e+29
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:MODE?",
+          "response": "NORMAL"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|P|horizontal-position-huge-readback",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadHorizontalPosition",
+          "arguments": {}
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "1.0E29"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|vertical-ch2-position-huge-readback",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadChannelPosition",
+          "arguments": {
+            "channel": 2
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.0E29"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|vertical-ch1-position-huge-product-readback",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadChannelPosition",
+          "arguments": {
+            "channel": 1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "10"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:SCA?",
+          "response": "5.0E1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:POS?",
+          "response": "1.0E28"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    }
+  ]
+}

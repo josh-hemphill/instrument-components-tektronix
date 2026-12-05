@@ -7,47 +7,54 @@ public sealed partial class Tds1002Factory
 {
     private sealed partial class Core
     {
-        private sealed class Epoch {internal AcquisitionMode Mode;internal uint Average,Visible;internal double Timebase;internal uint Count=>Mode==AcquisitionMode.Average?Average:1;}
+        private sealed class Epoch {internal AcquisitionMode Mode;internal uint Average,Visible;internal double Timebase;internal HorizontalView View;internal readonly Dictionary<string,double> Geometry=[];internal uint Count=>Mode==AcquisitionMode.Average?Average:1;}
         private Epoch? _draft,_pending,_completed;
         internal Core Clone()=>new(channel1,channel2);
-        public MessageCapabilities Requirements(CatalogOperation operation)=>new(operation==CatalogOperation.OscilloscopeCaptureWaveform?12500:operation==CatalogOperation.DeviceClear?0:256,EndOfMessage:operation==CatalogOperation.OscilloscopeCaptureWaveform,RawMessages:operation==CatalogOperation.OscilloscopeCaptureWaveform,BoundedQueries:operation==CatalogOperation.OscilloscopeCaptureWaveform,AddressedClear:operation==CatalogOperation.DeviceClear,ExclusiveSession:operation is CatalogOperation.OscilloscopeSingle or CatalogOperation.OscilloscopeWaitSingle or CatalogOperation.OscilloscopeCaptureWaveform);
-        public void Invalidate(){_draft=_pending=_completed=null;}
-        public void Begin(CatalogRequest request)
+        public MessageCapabilities Requirements(CatalogOperation operation)=>new(operation==CatalogOperation.OscilloscopeCaptureWaveform?12500:operation==CatalogOperation.DeviceClear?0:256,EndOfMessage:operation==CatalogOperation.OscilloscopeCaptureWaveform,RawMessages:operation==CatalogOperation.OscilloscopeCaptureWaveform,BoundedQueries:operation==CatalogOperation.OscilloscopeCaptureWaveform,AddressedClear:operation==CatalogOperation.DeviceClear,ExclusiveSession:true);
+        public void Invalidate(){_draft=_pending=_completed=null;_delayedOwned=false;_view=null;}
+        public void FirstMutation(CatalogRequest request)
         {
             if(request is OscilloscopeWaitSingleRequest or OscilloscopeCaptureWaveformRequest or OscilloscopeReadTimebaseScaleRequest or OscilloscopeReadChannelPositionRequest or OscilloscopeReadTriggerHoldoffRequest)return;
             _pending=_completed=null;
         }
         public void Commit(CatalogRequest request)
         {
-            if(request is OscilloscopeSingleRequest){_pending=_draft??throw Parse();_draft=null;}
+            if(request is OscilloscopeSingleRequest){_pending=_draft??throw Parse();_pending.View=_view??throw Parse();_draft=null;}
+            if(request is ResetRequest or DeviceClearRequest)Invalidate();
+            if(request is OscilloscopeSetDelayedTimebaseScaleRequest)_delayedOwned=true;
             if(request is OscilloscopeWaitSingleRequest){_completed=_pending??throw Parse();_pending=null;}
         }
         private static AcquisitionMode Acquisition(string body)=>body switch {"SAMPLE"=>AcquisitionMode.Sample,"PEAKDETECT"=>AcquisitionMode.PeakDetect,"AVERAGE"=>AcquisitionMode.Average,_=>throw Parse()};
         private static string AcquisitionToken(AcquisitionMode mode)=>mode switch {AcquisitionMode.Sample=>"SAMPLE",AcquisitionMode.PeakDetect=>"PEAKDETECT",AcquisitionMode.Average=>"AVERAGE",_=>throw Bad()};
         private static List<MessageStep> Checked(IEnumerable<MessageStep> actions,bool headers=true)
         {
-            List<MessageStep> result=[];if(headers)result.AddRange([Write(":HEAD OFF"),Write(":VERB ON")]);
-            result.AddRange([Query(":DESE?",b=>ExpectedInteger(b,255,255)),Query("*ESR?",b=>ExpectedInteger(b,255,0))]);
-            result.AddRange(actions);result.Add(Query("*ESR?",b=>ExpectedInteger(b,255,0)));return result;
+            List<MessageStep> result=[Query(":DESE?",b=>ExpectedInteger(b,255,255)),Query("*ESR?",b=>ExpectedInteger(b,255,0))];var normalized=!headers;
+            foreach(var step in actions){var changes=step.MutatesState||step.Action==MessageAction.DeviceClear||step.Action==MessageAction.Message&&step.Decode is null&&step.DecodeBytes is null;if(changes&&!normalized){result.AddRange([Write(":HEAD OFF"),Write(":VERB ON")]);normalized=true;}result.Add(step);}
+            result.Add(Query("*ESR?",b=>ExpectedInteger(b,255,0)));return result;
         }
         private static double ActualScale(string body,uint probe)
-        {var scale=Nr3(body,false);var bnc=scale/probe;if(bnc<.002||bnc>5)throw Device();return scale;}
+        {var scale=Nr3(body,false);if(!CompareProduct(.002,probe,scale,1)||!CompareProduct(scale,1,5,probe))throw Device();return scale;}
         private static void Position(double divisions,double scale,uint probe)
-        {var bnc=scale/probe;var limit=bnc<=.2?2:50;if(!double.IsFinite(divisions)||Math.Abs(divisions)>limit/bnc)throw Bad();}
+        {var limit=CompareProduct(scale,1,.2,probe)?2:50;if(!double.IsFinite(divisions)||!CompareProduct(Math.Abs(divisions),scale,limit,probe))throw Bad();}
         private List<MessageStep> StartSingle()
         {
             var epoch=new Epoch();_draft=epoch;
-            List<MessageStep> steps=[Main(),Query(":DISP:FORM?",b=>Token(b,"YT","YT","XY")),Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:MODE?",b=>Token(b,"NORMAL","NORMAL","AUTO")),
-                Query(":HOR:MAIN:SCA?",b=>{epoch.Timebase=Nr3(b,false);if(!Timebases.Contains(epoch.Timebase))throw Device();return null;}),
+            List<MessageStep> steps=[ViewRead(),Query(":DISP:FORM?",b=>Token(b,"YT","YT","XY")),Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:MODE?",b=>Token(b,"NORMAL","NORMAL","AUTO")),
+                DraftGeometry(epoch,"MAIN:SCA"),DraftGeometry(epoch,"DEL:SCA"),DraftGeometry(epoch,"MAIN:POS"),DraftGeometry(epoch,"DEL:POS"),
                 Query(":ACQ:MODE?",b=>{epoch.Mode=Acquisition(b);if(epoch.Mode==AcquisitionMode.PeakDetect&&epoch.Timebase<5e-6)throw Device();return null;}),
                 Query(":ACQ:NUMAVG?",b=>{epoch.Average=Integer(b,128);if(!new uint[]{4,16,64,128}.Contains(epoch.Average))throw Device();return null;})];
             foreach(uint channel in new uint[]{1,2})steps.Add(Query($":SEL:CH{channel}?",b=>{if(Integer(b,1)==1)epoch.Visible|=1u<<(int)(channel-1);if(channel==2&&epoch.Visible==0)throw Device();return null;}));
+            foreach(var channel in new uint[]{1,2}){var ch=channel;steps.Add(Query($":CH{ch}:PRO?",b=>ProbeValue(b,Probe(ch))) with {When=()=> (epoch.Visible&(1u<<(int)(ch-1)))!=0});}
             steps.AddRange([Write(":ACQ:STATE STOP"),Write(":ACQ:STOPA SEQ"),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Write(":ACQ:STATE RUN")]);return Checked(steps);
         }
+        private MessageStep DraftGeometry(Epoch epoch,string key)=>Query(":HOR:"+key+"?",body=>{var n=Nr3(body,false);if(key.EndsWith(":SCA",StringComparison.Ordinal)&&!Timebases.Contains(n))throw Device();epoch.Geometry.Add(key,n);if(key=="MAIN:SCA"&&_view!=HorizontalView.Window||key=="DEL:SCA"&&_view==HorizontalView.Window)epoch.Timebase=n;return null;});
+        private static MessageStep OwnedGeometryField(Epoch epoch,string key)=>Query(":HOR:"+key+"?",b=>Nr3(b,false)==epoch.Geometry[key]?null:throw Device());
+        private List<MessageStep> OwnedGeometry(Epoch epoch,bool includeView){List<MessageStep> steps=[];if(includeView)steps.Add(ViewRead(epoch.View));steps.AddRange(new[]{"MAIN:SCA","DEL:SCA","MAIN:POS","DEL:POS"}.Select(k=>OwnedGeometryField(epoch,k)));return steps;}
+        private List<MessageStep> OwnedVisibility(Epoch epoch){List<MessageStep> steps=[];foreach(var ch in new uint[]{1,2})steps.Add(Query($":SEL:CH{ch}?",b=>ExpectedInteger(b,1,(epoch.Visible>>(int)(ch-1))&1)));foreach(var ch in new uint[]{1,2})if((epoch.Visible&(1u<<(int)(ch-1)))!=0)steps.Add(Query($":CH{ch}:PRO?",b=>ProbeValue(b,Probe(ch))));return steps;}
         private List<MessageStep> WaitSingle()
         {
             var epoch=_pending??throw Bad();
-            return Checked([Query("*OPC?",b=>b=="1"?null:throw Parse()),Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Query(":ACQ:MODE?",b=>Acquisition(b)==epoch.Mode?null:throw Device()),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count))],false);
+            List<MessageStep> steps=[Query("*OPC?",b=>b=="1"?null:throw Parse()),Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Query(":ACQ:MODE?",b=>Acquisition(b)==epoch.Mode?null:throw Device()),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count))];steps.AddRange(OwnedGeometry(epoch,true));steps.AddRange(OwnedVisibility(epoch));return Checked(steps,false);
         }
         private IReadOnlyList<MessageStep>? Extended(CatalogRequest request)
         {
@@ -95,11 +102,12 @@ public sealed partial class Tds1002Factory
         // noninverted channels; EXT/EXT5 retain their documented absolute limits.
         private List<MessageStep> TriggerLevel(double volts)
         {
-            if(!double.IsFinite(volts)||Math.Abs(volts)>40000)throw Bad();var wire=ExactReal12(volts);string? source=null;var scale=new double[2];var position=new double[2];var inverted=new bool[2];
+            if(!double.IsFinite(volts)||Math.Abs(volts)>90000)throw Bad();var wire=ExactReal12(volts);string? source=null;var scale=new double[2];var position=new double[2];var inverted=new bool[2];
             List<MessageStep> steps=[Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:EDGE:SOU?",b=>{source=b switch{"CH1"=>"CH1","CH2"=>"CH2","EXT"=>"EXT","EXT5"=>"EXT5","ACLINE" or "AC LINE"=>throw Bad(),_=>throw Parse()};return null;})];
             foreach(uint channel in new uint[]{1,2}){var i=(int)channel-1;var probe=Probe(channel);bool Active()=>source=="CH"+channel.ToString(CultureInfo.InvariantCulture);steps.AddRange([Query($":CH{channel}:PRO?",b=>ProbeValue(b,probe)) with{When=Active},Query($":CH{channel}:SCA?",b=>{scale[i]=ActualScale(b,probe);return null;}) with{When=Active},Query($":CH{channel}:POS?",b=>{position[i]=Nr3(b,false);Position(position[i],scale[i],probe);return null;}) with{When=Active},Query($":CH{channel}:INV?",b=>{inverted[i]=b switch{"OFF"=>false,"ON"=>true,_=>throw Parse()};return null;}) with{When=Active}]);}
-            double Limit(){switch(source){case "CH1":case "CH2":var i=source=="CH1"?0:1;if(position[i]!=0||inverted[i])throw new DriverException(DriverErrorKind.UnsupportedOperation,"Internal trigger level requires centered noninverted source");return 8*scale[i];case "EXT":return 1.6;case "EXT5":return 8;default:throw Parse();}}
-            steps.Add(Write(":TRIG:MAIN:LEV "+wire) with{When=()=>Math.Abs(volts)<=Limit()?true:throw Bad()});steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(actual==0&&b.Split('E','e')[0].Any(c=>c is >= '1' and <= '9'))throw Parse();if(!double.IsFinite(actual)||Math.Abs(actual)>Limit()||actual!=volts)throw Device();return null;}));return Checked(steps);
+            bool Within(double value){switch(source){case "CH1":case "CH2":var i=source=="CH1"?0:1;if(inverted[i])throw new DriverException(DriverErrorKind.UnsupportedOperation,"Inverted trigger not qualified");return LevelWithin(value,scale[i],position[i]);case "EXT":return Math.Abs(value)<=1.6;case "EXT5":return Math.Abs(value)<=8;default:throw Parse();}}
+            steps.Add(Query("*ESR?",b=>{ExpectedInteger(b,255,0);if(!Within(volts))throw Bad();return null;}));
+            steps.Add(Write(":TRIG:MAIN:LEV "+wire));steps.Add(Query(":TRIG:MAIN:LEV?",b=>{if(b.Any(c=>!char.IsAsciiDigit(c)&&c is not('+' or '-' or '.' or 'E' or 'e'))||!double.TryParse(b,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint|NumberStyles.AllowExponent,CultureInfo.InvariantCulture,out var actual))throw Parse();if(actual==0&&b.Split('E','e')[0].Any(c=>c is >= '1' and <= '9'))throw Parse();if(!double.IsFinite(actual)||!Within(actual)||actual!=volts)throw Device();return null;}));return Checked(steps);
         }
         private List<MessageStep> Capture(uint channel)
         {
@@ -107,7 +115,7 @@ public sealed partial class Tds1002Factory
             var fields=new Dictionary<string,double>(StringComparer.Ordinal);var expectedFormat=epoch.Mode==AcquisitionMode.PeakDetect?"ENV":"Y";
             CatalogReply? Quoted(string body,string expected){if(body.Length!=expected.Length+2||body[0] is not('"' or '\'')||body[^1]!=body[0]||body[1..^1]!=expected)throw Parse();return null;}
             MessageStep Number(string key,bool positive=false)=>Query(":WFMPRE:"+key+"?",body=>{var n=Nr3(body,false);if(positive&&n<=0||key=="YMULT"&&n==0)throw Parse();fields.Add(key,n);return null;});
-            List<MessageStep> steps=[Main(),Query(":DISP:FORM?",b=>Token(b,"YT","YT","XY")),Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:MODE?",b=>Token(b,"NORMAL","NORMAL","AUTO")),Query(":HOR:MAIN:SCA?",b=>Nr3(b,false)==epoch.Timebase?null:throw Device()),Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Query(":ACQ:MODE?",b=>Acquisition(b)==epoch.Mode?null:throw Device()),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count)),Query($":SEL:CH{channel}?",b=>ExpectedInteger(b,1,1)),Query($":CH{channel}:PRO?",b=>ProbeValue(b,probe)),
+            List<MessageStep> steps=[ViewRead(epoch.View),Query(":DISP:FORM?",b=>Token(b,"YT","YT","XY")),Query(":TRIG:MAIN:TYPE?",b=>Token(b,"EDGE","EDGE","PULSE","VIDEO")),Query(":TRIG:MAIN:MODE?",b=>Token(b,"NORMAL","NORMAL","AUTO")),OwnedGeometryField(epoch,"MAIN:SCA"),OwnedGeometryField(epoch,"DEL:SCA"),OwnedGeometryField(epoch,"MAIN:POS"),OwnedGeometryField(epoch,"DEL:POS"),Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Query(":ACQ:MODE?",b=>Acquisition(b)==epoch.Mode?null:throw Device()),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count)),..OwnedVisibility(epoch),
                 Write($":DATA:SOURCE CH{channel}"),Write(":DATA:ENCDG ASCII"),Write(":DATA:WIDTH 1"),Write(":DATA:START 1"),Write(":DATA:STOP 2500"),Query(":DATA:SOURCE?",b=>Token(b,$"CH{channel}","CH1","CH2")),Query(":DATA:START?",b=>ExpectedInteger(b,2500,1)),Query(":DATA:STOP?",b=>ExpectedInteger(b,2500,2500)),Query(":WFMPRE:BYT_NR?",b=>ExpectedInteger(b,2,1)),Query(":WFMPRE:BIT_NR?",b=>ExpectedInteger(b,16,8)),Query(":WFMPRE:ENCDG?",b=>Token(b,"ASC","ASC","BIN")),Query(":WFMPRE:NR_PT?",b=>ExpectedInteger(b,2500,2500)),Query(":WFMPRE:PT_FMT?",b=>Token(b,expectedFormat,"Y","ENV")),Query(":WFMPRE:PT_OFF?",b=>ExpectedInteger(b,2500,0)),Number("XINCR",true),Number("XZERO"),Query(":WFMPRE:XUNIT?",b=>Quoted(b,"s")),Number("YMULT"),Number("YOFF"),Number("YZERO"),Query(":WFMPRE:YUNIT?",b=>Quoted(b,"Volts")),Query("*ESR?",b=>ExpectedInteger(b,255,0))];
             steps.Add(new(":CURVE?",MaxBytes:12500,EndOfMessage:true,DecodeBytes:bytes=>{
                 if(bytes.Length is <2 or >12500||bytes[^1]!=10||bytes[^2]==13||bytes.Any(b=>b>127))throw Parse();var body=System.Text.Encoding.ASCII.GetString(bytes,0,bytes.Length-1);
@@ -119,7 +127,7 @@ public sealed partial class Tds1002Factory
                 if(envelope)for(var i=0;i<2500;i+=2){if(codes[i]>codes[i+1])throw Parse();if(dy<0)(volts[i],volts[i+1])=(volts[i+1],volts[i]);}
                 var result=new CalibratedWaveform(times,volts,envelope?WaveformRepresentation.MinMaxEnvelope:WaveformRepresentation.Samples,envelope?2*dx:null);if(!result.IsValid())throw Parse();return new CatalogReply.Waveform(result);
             }));
-            steps.AddRange([Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count))]);return Checked(steps,false);
+            steps.AddRange([Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count))]);steps.AddRange(OwnedGeometry(epoch,true));steps.AddRange(OwnedVisibility(epoch));return Checked(steps,false);
         }
     }
 }
