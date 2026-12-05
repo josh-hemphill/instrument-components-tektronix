@@ -11,6 +11,15 @@
     "ESR": 0,
     "mainView": "MAIN",
     "displayFormat": "YT",
-    "triggerMode": "NORMAL"
+    "triggerMode": "NORMAL",
+    "mainSecondsPerDiv": 5e-06,
+    "delayedSecondsPerDiv": 2.5e-06,
+    "mainPositionSeconds": 0,
+    "delayedPositionSeconds": 0,
+    "acquisitionMode": "SAMPLE",
+    "averageCount": 16,
+    "visibleChannels": [
+      1
+    ]
   }
 }

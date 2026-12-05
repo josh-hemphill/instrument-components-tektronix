@@ -1,11 +1,13 @@
 use super::*;
 use std::collections::BTreeMap;
 #[derive(Clone)]
-struct Epoch {
+pub(super) struct Epoch {
     mode: AcquisitionMode,
     average: u32,
     visible: u32,
     timebase: f64,
+    view: Option<HorizontalView>,
+    geometry: BTreeMap<&'static str, f64>,
 }
 impl Default for Epoch {
     fn default() -> Self {
@@ -14,6 +16,8 @@ impl Default for Epoch {
             average: 0,
             visible: 0,
             timebase: 0.0,
+            view: None,
+            geometry: BTreeMap::new(),
         }
     }
 }
@@ -29,17 +33,23 @@ impl Epoch {
 #[derive(Default)]
 pub(super) struct State {
     draft: Option<Epoch>,
-    pending: Option<Epoch>,
+    pub(super) pending: Option<Epoch>,
     completed: Option<Epoch>,
     frame: BTreeMap<&'static str, f64>,
     scale: [f64; 2],
     position: [f64; 2],
     inverted: [bool; 2],
     source: Option<u32>,
+    pub(super) view: Option<HorizontalView>,
+    pub(super) main: f64,
+    pub(super) delay: f64,
+    pub(super) delayed_owned: bool,
+    pub(super) mode_before: Option<AcquisitionMode>,
 }
 #[derive(Clone)]
 pub(super) enum Check {
-    DraftTime,
+    Geometry(&'static str, bool),
+    Visible(u32),
     DraftMode,
     DraftAverage,
     DraftVisible(u32),
@@ -53,6 +63,7 @@ pub(super) enum Check {
     SelectSource,
     WhenSource(u32),
     ValidateLevel(f64),
+    AdmitLevel(f64),
     ReadLevel(f64),
     Holdoff(Option<f64>),
     SourceCoupling(TriggerCoupling),
@@ -66,16 +77,26 @@ pub(super) enum Check {
 fn q(message: &str, check: Check) -> Step<super::Check> {
     query(message, super::Check::Extra(check))
 }
-fn checked(actions: Vec<Step<super::Check>>, headers: bool) -> Vec<Step<super::Check>> {
-    let mut result = if headers {
-        prefix()
-    } else {
-        vec![
-            query(":DESE?", super::Check::Mask),
-            query("*ESR?", super::Check::Esr),
-        ]
-    };
-    result.extend(actions);
+pub(super) fn checked(actions: Vec<Step<super::Check>>, headers: bool) -> Vec<Step<super::Check>> {
+    let mut result = vec![
+        query(":DESE?", super::Check::Mask),
+        query("*ESR?", super::Check::Esr),
+    ];
+    let mut normalized = !headers;
+    for action in actions {
+        let changes = match &action {
+            Step::Write(_) | Step::MutatingQuery(..) => true,
+            Step::When { step, .. } => {
+                matches!(step.as_ref(), Step::Write(_) | Step::MutatingQuery(..))
+            }
+            _ => false,
+        };
+        if changes && !normalized {
+            result.extend([write(":HEAD OFF"), write(":VERB ON")]);
+            normalized = true;
+        }
+        result.push(action);
+    }
     result.push(query("*ESR?", super::Check::Esr));
     result
 }
@@ -89,7 +110,7 @@ fn exact_real12(value: f64) -> Result<String> {
     }
     Ok(text)
 }
-fn mode(body: &str) -> Result<AcquisitionMode> {
+pub(super) fn mode(body: &str) -> Result<AcquisitionMode> {
     match body {
         "SAMPLE" => Ok(AcquisitionMode::Sample),
         "PEAKDETECT" => Ok(AcquisitionMode::PeakDetect),
@@ -106,15 +127,22 @@ fn mode_token(mode: AcquisitionMode) -> &'static str {
 }
 fn actual_scale(body: &str, probe: u32) -> Result<f64> {
     let scale = nr3(body, false)?;
-    if !(0.002..=5.0).contains(&(scale / f64::from(probe))) {
+    if !horizontal::cmp_product(0.002, f64::from(probe), scale, 1.0)?
+        || !horizontal::cmp_product(scale, 1.0, 5.0, f64::from(probe))?
+    {
         return Err(device());
     }
     Ok(scale)
 }
 fn position(divisions: f64, scale: f64, probe: u32) -> Result<()> {
-    let bnc = scale / f64::from(probe);
-    let limit = if bnc <= 0.2 { 2.0 } else { 50.0 };
-    if !divisions.is_finite() || divisions.abs() > limit / bnc {
+    let limit = if horizontal::cmp_product(scale, 1.0, 0.2, f64::from(probe))? {
+        2.0
+    } else {
+        50.0
+    };
+    if !divisions.is_finite()
+        || !horizontal::cmp_product(divisions.abs(), scale, limit, f64::from(probe))?
+    {
         return Err(bad());
     }
     Ok(())
@@ -128,6 +156,9 @@ impl Core {
                 | CatalogRequest::OscilloscopeReadTimebaseScale
                 | CatalogRequest::OscilloscopeReadChannelPosition { .. }
                 | CatalogRequest::OscilloscopeReadTriggerHoldoff
+                | CatalogRequest::OscilloscopeReadDelayedTimebaseScale
+                | CatalogRequest::OscilloscopeReadHorizontalPosition
+                | CatalogRequest::OscilloscopeReadProbeFactor { .. }
         ) {
             let state = self.state.get_mut().unwrap();
             state.pending = None;
@@ -137,7 +168,13 @@ impl Core {
     pub(super) fn commit_extended(&mut self, request: &CatalogRequest) {
         let state = self.state.get_mut().unwrap();
         match request {
-            CatalogRequest::OscilloscopeSingle => state.pending = state.draft.take(),
+            CatalogRequest::OscilloscopeSingle => {
+                let view = state.view;
+                state.pending = state.draft.take().map(|mut e| {
+                    e.view = view;
+                    e
+                });
+            }
             CatalogRequest::OscilloscopeWaitSingle => state.completed = state.pending.take(),
             _ => {}
         }
@@ -146,18 +183,32 @@ impl Core {
         self.state.lock().unwrap().draft = Some(Epoch::default());
         checked(
             vec![
-                query(":HOR:VIEW?", token("MAIN", &["MAIN", "WINDOW", "ZONE"])),
+                query(
+                    ":HOR:VIEW?",
+                    super::Check::Horizontal(horizontal::Check::View(None)),
+                ),
                 query(":DISP:FORM?", token("YT", &["YT", "XY"])),
                 query(
                     ":TRIG:MAIN:TYPE?",
                     token("EDGE", &["EDGE", "PULSE", "VIDEO"]),
                 ),
                 query(":TRIG:MAIN:MODE?", token("NORMAL", &["NORMAL", "AUTO"])),
-                q(":HOR:MAIN:SCA?", Check::DraftTime),
+                q(":HOR:MAIN:SCA?", Check::Geometry("MAIN:SCA", true)),
+                q(":HOR:DEL:SCA?", Check::Geometry("DEL:SCA", true)),
+                q(":HOR:MAIN:POS?", Check::Geometry("MAIN:POS", true)),
+                q(":HOR:DEL:POS?", Check::Geometry("DEL:POS", true)),
                 q(":ACQ:MODE?", Check::DraftMode),
                 q(":ACQ:NUMAVG?", Check::DraftAverage),
                 q(":SEL:CH1?", Check::DraftVisible(1)),
                 q(":SEL:CH2?", Check::DraftVisible(2)),
+                Step::When {
+                    condition: super::Check::Extra(Check::Visible(1)),
+                    step: Box::new(query(":CH1:PRO?", super::Check::Probe(self.probes[0]))),
+                },
+                Step::When {
+                    condition: super::Check::Extra(Check::Visible(2)),
+                    step: Box::new(query(":CH2:PRO?", super::Check::Probe(self.probes[1]))),
+                },
                 write(":ACQ:STATE STOP"),
                 write(":ACQ:STOPA SEQ"),
                 query(":ACQ:STOPA?", token("SEQUENCE", &["SEQUENCE", "RUNSTOP"])),
@@ -166,19 +217,51 @@ impl Core {
             true,
         )
     }
+    fn owned_geometry(&self, epoch: &Epoch, include_view: bool) -> Vec<Step<super::Check>> {
+        let mut s = vec![];
+        if include_view {
+            s.push(query(
+                ":HOR:VIEW?",
+                super::Check::Horizontal(horizontal::Check::View(epoch.view)),
+            ));
+        }
+        for key in ["MAIN:SCA", "DEL:SCA", "MAIN:POS", "DEL:POS"] {
+            s.push(q(&format!(":HOR:{key}?"), Check::Geometry(key, false)));
+        }
+        s
+    }
+    fn owned_visibility(&self, epoch: &Epoch) -> Vec<Step<super::Check>> {
+        let mut s = vec![];
+        for ch in [1, 2] {
+            s.push(q(
+                &format!(":SEL:CH{ch}?"),
+                Check::Integer(1, (epoch.visible >> (ch - 1)) & 1),
+            ));
+        }
+        for ch in [1, 2] {
+            if epoch.visible & (1 << (ch - 1)) != 0 {
+                s.push(query(
+                    &format!(":CH{ch}:PRO?"),
+                    super::Check::Probe(self.probes[(ch - 1) as usize]),
+                ));
+            }
+        }
+        s
+    }
     fn wait_single(&self) -> Result<Vec<Step<super::Check>>> {
         let epoch = self.state.lock().unwrap().pending.clone().ok_or_else(bad)?;
-        Ok(checked(
-            vec![
-                query("*OPC?", super::Check::Opc),
-                q(":ACQ:STATE?", Check::Integer(1, 0)),
-                query(":ACQ:STOPA?", token("SEQUENCE", &["SEQUENCE", "RUNSTOP"])),
-                q(":ACQ:MODE?", Check::Mode(epoch.mode)),
-                q(":ACQ:NUMACQ?", Check::Integer(2147483647, epoch.count())),
-            ],
-            false,
-        ))
+        let mut steps = vec![
+            query("*OPC?", super::Check::Opc),
+            q(":ACQ:STATE?", Check::Integer(1, 0)),
+            query(":ACQ:STOPA?", token("SEQUENCE", &["SEQUENCE", "RUNSTOP"])),
+            q(":ACQ:MODE?", Check::Mode(epoch.mode)),
+            q(":ACQ:NUMACQ?", Check::Integer(2147483647, epoch.count())),
+        ];
+        steps.extend(self.owned_geometry(&epoch, true));
+        steps.extend(self.owned_visibility(&epoch));
+        Ok(checked(steps, false))
     }
+
     pub(super) fn extended(
         &self,
         request: &CatalogRequest,
@@ -232,7 +315,10 @@ impl Core {
                     return Err(bad());
                 }
                 vec![
-                    query(":HOR:VIEW?", token("MAIN", &["MAIN", "WINDOW", "ZONE"])),
+                    query(
+                        ":HOR:VIEW?",
+                        super::Check::Horizontal(horizontal::Check::View(None)),
+                    ),
                     q(":ACQ:MODE?", Check::ModeForTime(*seconds_per_div)),
                     write(&format!(":HOR:MAIN:SCA {}", real12(*seconds_per_div))),
                 ]
@@ -348,7 +434,7 @@ impl Core {
         Ok(Some(checked(actions, true)))
     }
     fn trigger_level(&self, volts: f64) -> Result<Vec<Step<super::Check>>> {
-        if !volts.is_finite() || volts.abs() > 40000.0 {
+        if !volts.is_finite() || volts.abs() > 90000.0 {
             return Err(bad());
         }
         let wire = exact_real12(volts)?;
@@ -375,6 +461,7 @@ impl Core {
             }
         }
         steps.extend([
+            q("*ESR?", Check::AdmitLevel(volts)),
             Step::When {
                 condition: super::Check::Extra(Check::ValidateLevel(volts)),
                 step: Box::new(write(&format!(":TRIG:MAIN:LEV {wire}"))),
@@ -385,6 +472,9 @@ impl Core {
     }
     pub(super) fn conditional(&self, c: &Check) -> Result<bool> {
         let state = self.state.lock().unwrap();
+        if let Check::Visible(ch) = c {
+            return Ok(state.draft.as_ref().ok_or_else(parse)?.visible & (1 << (*ch - 1)) != 0);
+        }
         let source = state.source.ok_or_else(|| {
             error(
                 ErrorKind::DriverContractViolation,
@@ -394,23 +484,22 @@ impl Core {
         match c {
             Check::WhenSource(channel) => Ok(*channel == source),
             Check::ValidateLevel(volts) => {
-                let limit = match source {
+                match source {
                     1 | 2 => {
                         let i = (source - 1) as usize;
-                        if state.position[i] != 0.0 || state.inverted[i] {
+                        if state.inverted[i] {
                             return Err(error(
                                 ErrorKind::UnsupportedOperation,
-                                "Internal trigger level requires centered noninverted source",
+                                "inverted trigger not qualified",
                             ));
                         }
-                        8.0 * state.scale[i]
+                        if !horizontal::level_within(*volts, state.scale[i], state.position[i])? {
+                            return Err(bad());
+                        }
                     }
-                    3 => 1.6,
-                    4 => 8.0,
+                    3 if volts.abs() <= 1.6 => {}
+                    4 if volts.abs() <= 8.0 => {}
                     _ => return Err(bad()),
-                };
-                if volts.abs() > limit {
-                    return Err(bad());
                 }
                 Ok(true)
             }
@@ -421,7 +510,7 @@ impl Core {
         }
     }
     fn capture(&self, channel: u32) -> Result<Vec<Step<super::Check>>> {
-        let probe = self.probe(channel)?;
+        self.probe(channel)?;
         let epoch = self
             .state
             .lock()
@@ -439,20 +528,26 @@ impl Core {
             "Y"
         };
         let mut steps = vec![
-            query(":HOR:VIEW?", token("MAIN", &["MAIN", "WINDOW", "ZONE"])),
+            query(
+                ":HOR:VIEW?",
+                super::Check::Horizontal(horizontal::Check::View(epoch.view)),
+            ),
             query(":DISP:FORM?", token("YT", &["YT", "XY"])),
             query(
                 ":TRIG:MAIN:TYPE?",
                 token("EDGE", &["EDGE", "PULSE", "VIDEO"]),
             ),
             query(":TRIG:MAIN:MODE?", token("NORMAL", &["NORMAL", "AUTO"])),
-            q(":HOR:MAIN:SCA?", Check::Frame("EPOCH_TIMEBASE", false)),
+            q(":HOR:MAIN:SCA?", Check::Geometry("MAIN:SCA", false)),
+            q(":HOR:DEL:SCA?", Check::Geometry("DEL:SCA", false)),
+            q(":HOR:MAIN:POS?", Check::Geometry("MAIN:POS", false)),
+            q(":HOR:DEL:POS?", Check::Geometry("DEL:POS", false)),
             q(":ACQ:STATE?", Check::Integer(1, 0)),
             query(":ACQ:STOPA?", token("SEQUENCE", &["SEQUENCE", "RUNSTOP"])),
             q(":ACQ:MODE?", Check::Mode(epoch.mode)),
             q(":ACQ:NUMACQ?", Check::Integer(2147483647, epoch.count())),
-            q(&format!(":SEL:CH{channel}?"), Check::Integer(1, 1)),
-            query(&format!(":CH{channel}:PRO?"), super::Check::Probe(probe)),
+            q(":SEL:CH1?", Check::Integer(1, epoch.visible & 1)),
+            q(":SEL:CH2?", Check::Integer(1, (epoch.visible >> 1) & 1)),
             write(&format!(":DATA:SOURCE CH{channel}")),
             write(":DATA:ENCDG ASCII"),
             write(":DATA:WIDTH 1"),
@@ -479,6 +574,20 @@ impl Core {
             q(":WFMPRE:YUNIT?", Check::Quoted("Volts")),
             query("*ESR?", super::Check::Esr),
         ];
+        let insertion = steps
+            .iter()
+            .position(|s| matches!(s,Step::Write(m) if m.starts_with(":DATA:SOURCE ")))
+            .ok_or_else(parse)?;
+        let probes = (1..=2)
+            .filter(|ch| epoch.visible & (1 << (ch - 1)) != 0)
+            .map(|ch| {
+                query(
+                    &format!(":CH{ch}:PRO?"),
+                    super::Check::Probe(self.probes[(ch - 1) as usize]),
+                )
+            })
+            .collect::<Vec<_>>();
+        steps.splice(insertion..insertion, probes);
         steps.push(Step::Raw {
             message: ":CURVE?".into(),
             check: super::Check::Extra(Check::Curve(epoch.mode == AcquisitionMode::PeakDetect)),
@@ -487,7 +596,10 @@ impl Core {
         steps.extend([
             q(":ACQ:STATE?", Check::Integer(1, 0)),
             q(":ACQ:NUMACQ?", Check::Integer(2147483647, epoch.count())),
+            q(":ACQ:MODE?", Check::Mode(epoch.mode)),
         ]);
+        steps.extend(self.owned_geometry(&epoch, true));
+        steps.extend(self.owned_visibility(&epoch));
         Ok(checked(steps, false))
     }
     pub(super) fn decode_extended(&self, check: Check, body: &str) -> Result<Option<CatalogReply>> {
@@ -503,7 +615,7 @@ impl Core {
                     _ => return Err(parse()),
                 })
             }
-            Check::WhenSource(_) | Check::ValidateLevel(_) => {
+            Check::WhenSource(_) | Check::ValidateLevel(_) | Check::Visible(_) => {
                 return Err(error(
                     ErrorKind::DriverContractViolation,
                     "Predicate used as response decoder",
@@ -522,13 +634,17 @@ impl Core {
                     return Err(parse());
                 }
                 let source = state.source.ok_or_else(parse)?;
-                let limit = match source {
-                    1 | 2 => 8.0 * state.scale[(source - 1) as usize],
-                    3 => 1.6,
-                    4 => 8.0,
-                    _ => return Err(parse()),
+                let within = match source {
+                    1 | 2 => {
+                        let i = (source - 1) as usize;
+                        !state.inverted[i]
+                            && horizontal::level_within(value, state.scale[i], state.position[i])?
+                    }
+                    3 => value.abs() <= 1.6,
+                    4 => value.abs() <= 8.0,
+                    _ => false,
                 };
-                if !value.is_finite() || value.abs() > limit || value != expected {
+                if !value.is_finite() || !within || value != expected {
                     return Err(device());
                 }
             }
@@ -545,12 +661,48 @@ impl Core {
                     })));
                 }
             }
-            Check::DraftTime => {
+            Check::Geometry(key, draft) => {
                 let value = nr3(body, false)?;
-                if !TIMEBASES.contains(&value) {
+                if key.ends_with(":SCA") && !TIMEBASES.contains(&value) {
                     return Err(device());
                 }
-                state.draft.as_mut().ok_or_else(parse)?.timebase = value;
+                let view = state.view;
+                if draft {
+                    let e = state.draft.as_mut().ok_or_else(parse)?;
+                    if key.ends_with(":POS") {
+                        let scale = e
+                            .geometry
+                            .get(if key == "MAIN:POS" {
+                                "MAIN:SCA"
+                            } else {
+                                "DEL:SCA"
+                            })
+                            .copied()
+                            .ok_or_else(parse)?;
+                        horizontal::valid_position(value, scale).map_err(|_| device())?;
+                    }
+                    if key == "DEL:SCA"
+                        && view == Some(HorizontalView::Window)
+                        && value > *e.geometry.get("MAIN:SCA").ok_or_else(parse)?
+                    {
+                        return Err(device());
+                    }
+                    e.geometry.insert(key, value);
+                    if (key == "MAIN:SCA" && view != Some(HorizontalView::Window))
+                        || (key == "DEL:SCA" && view == Some(HorizontalView::Window))
+                    {
+                        e.timebase = value;
+                    }
+                } else {
+                    let e = state
+                        .pending
+                        .as_ref()
+                        .or(state.completed.as_ref())
+                        .ok_or_else(parse)?;
+                    if e.geometry.get(key) != Some(&value) {
+                        return Err(device());
+                    }
+                }
             }
             Check::DraftMode => {
                 let mode = mode(body)?;
@@ -576,6 +728,14 @@ impl Core {
                 if channel == 2 && epoch.visible == 0 {
                     return Err(device());
                 }
+            }
+            Check::AdmitLevel(volts) => {
+                if integer(body, 255)? != 0 {
+                    return Err(device());
+                }
+                drop(state);
+                self.conditional(&Check::ValidateLevel(volts))?;
+                return Ok(None);
             }
             Check::Integer(max, expected) => {
                 if integer(body, max)? != expected {

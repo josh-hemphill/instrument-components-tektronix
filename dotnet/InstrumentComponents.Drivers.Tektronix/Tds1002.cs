@@ -22,7 +22,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
     {
         if(value is null||value.Scheme is null||value.Scheme.Any(c=>!char.IsAscii(c))||!value.Scheme.Trim().Equals("scpi",StringComparison.OrdinalIgnoreCase)||string.IsNullOrWhiteSpace(value.Address))throw Bad();
     }
-    private static readonly FrozenSet<Operation> Supported=new[]{Operation.CatalogDeviceClear,Operation.CatalogClearStatus,Operation.CatalogOscilloscopeSetTimebaseScale,Operation.CatalogOscilloscopeReadTimebaseScale,
+    private static readonly FrozenSet<Operation> Supported=new[]{Operation.CatalogReset,Operation.CatalogOscilloscopeSetHorizontalView,Operation.CatalogOscilloscopeSetDelayedTimebaseScale,Operation.CatalogOscilloscopeReadDelayedTimebaseScale,Operation.CatalogOscilloscopeSetHorizontalPosition,Operation.CatalogOscilloscopeReadHorizontalPosition,Operation.CatalogOscilloscopeSetProbeFactor,Operation.CatalogOscilloscopeReadProbeFactor,Operation.CatalogDeviceClear,Operation.CatalogClearStatus,Operation.CatalogOscilloscopeSetTimebaseScale,Operation.CatalogOscilloscopeReadTimebaseScale,
         Operation.CatalogOscilloscopeSetChannelScale,Operation.CatalogOscilloscopeSetChannelDisplay,Operation.CatalogOscilloscopeSetChannelCoupling,
         Operation.CatalogOscilloscopeRun,Operation.CatalogOscilloscopeStop,Operation.CatalogOscilloscopeSingle,
         Operation.CatalogOscilloscopeMeasureVpp,Operation.CatalogOscilloscopeMeasureFrequency,
@@ -93,7 +93,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
     {
         public IReadOnlySet<Operation> Operations=>Supported;
         private uint Probe(uint channel)=>channel switch{1=>channel1,2=>channel2,_=>throw Bad()};
-        private static MessageStep Query(string message,Func<string,CatalogReply?> check)=>new(message,check);
+        private static MessageStep Query(string message,Func<string,CatalogReply?> check)=>new(message,b=>check(Scalar(message,b)));
         private static MessageStep Write(string message)=>new(message);
         private static MessageStep Main()=>Query(":HOR:VIEW?",b=>Token(b,"MAIN","MAIN","WINDOW","ZONE"));
         private List<MessageStep> Measure(uint channel,bool frequency)
@@ -111,6 +111,8 @@ public sealed partial class Tds1002Factory:IDriverFactory
         }
         public IReadOnlyList<MessageStep> Prepare(CatalogRequest request)
         {
+            if(_pending is not null&&request is not(OscilloscopeWaitSingleRequest or DeviceClearRequest or ResetRequest))throw Bad();
+            if(Horizontal(request) is {} horizontal)return horizontal;
             if(request is DeviceClearRequest)return[new("",Action:InstrumentComponents.Scpi.Procedural.MessageAction.DeviceClear)];if(request is ClearStatusRequest)return[new("*CLS"),new("*ESR?",b=>{if(Integer(b,255)!=0)throw Device();return null;})];
             if(Extended(request) is {} extended)return extended;
             List<MessageStep> actions;
@@ -134,8 +136,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
                 case OscilloscopeMeasureFrequencyRequest p:actions=Measure(p.Channel,true);break;
                 default:throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
             }
-            List<MessageStep> steps=[Write(":HEAD OFF"),Write(":VERB ON"),Query(":DESE?",b=>ExpectedInteger(b,255,255)),Query("*ESR?",b=>ExpectedInteger(b,255,0))];
-            steps.AddRange(actions);steps.Add(Query("*ESR?",b=>ExpectedInteger(b,255,0)));return steps;
+            return Checked(actions);
         }
     }
 }

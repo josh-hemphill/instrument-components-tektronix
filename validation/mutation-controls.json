@@ -1,0 +1,51 @@
+{
+  "controls": [
+    {
+      "id": "impossible-horizontal-geometry",
+      "file": "src/tds1002_acquisition.rs",
+      "before": "horizontal::valid_position(value, scale).map_err(|_| device())?;",
+      "after": "let _ = horizontal::valid_position(value, scale);",
+      "command": [
+        "cargo",
+        "test",
+        "--test",
+        "procedure_protocols",
+        "default_feature_procedure_scenarios",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "baselineWitnesses": [
+        "test default_feature_procedure_scenarios ... ok"
+      ],
+      "mutantWitnesses": [
+        "single-impossible-main-position-no-write",
+        "left: DriverContractViolation",
+        "right: Device"
+      ]
+    },
+    {
+      "id": "inclusive-trigger-boundary",
+      "file": "src/tds1002_horizontal.rs",
+      "before": "Ok(x >= -&bound && x <= bound)",
+      "after": "Ok(x > -&bound && x <= bound)",
+      "command": [
+        "cargo",
+        "test",
+        "--test",
+        "procedure_protocols",
+        "default_feature_procedure_scenarios",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "baselineWitnesses": [
+        "test default_feature_procedure_scenarios ... ok"
+      ],
+      "mutantWitnesses": [
+        "ch2-shifted-exact-decimal-lower-bound",
+        "InvalidArgument"
+      ]
+    }
+  ]
+}

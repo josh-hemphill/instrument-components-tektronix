@@ -108,7 +108,7 @@ pub fn run() -> Result<()> {
         factory(vec![b], &script)?;
     }
     let f: Arc<dyn DriverFactory> = Arc::new(factory(vec![base.clone()], &script)?);
-    assert_eq!(f.descriptor().operations.len(), 28);
+    assert_eq!(f.descriptor().operations.len(), 36);
     let registry = DriverRegistry::new(vec![f])?;
     for model in ["TDS1002", "TDS 1002"] {
         let mut c = candidate();
@@ -303,19 +303,19 @@ pub fn run() -> Result<()> {
 }
 fn endpoint_probes() -> Result<()> {
     let one = crate::trusted_script([
-        ScriptStep::Write(":HEAD OFF".into()),
-        ScriptStep::Write(":VERB ON".into()),
         ScriptStep::Query(":DESE?".into(), Ok("255".into())),
         ScriptStep::Query("*ESR?".into(), Ok("0".into())),
         ScriptStep::Query(":CH1:PRO?".into(), Ok("10".into())),
+        ScriptStep::Write(":HEAD OFF".into()),
+        ScriptStep::Write(":VERB ON".into()),
         ScriptStep::Write(":CH1:SCA 2.00000000000E-02".into()),
         ScriptStep::Query("*ESR?".into(), Ok("0".into())),
         ScriptStep::Close(Ok(())),
-        ScriptStep::Write(":HEAD OFF".into()),
-        ScriptStep::Write(":VERB ON".into()),
         ScriptStep::Query(":DESE?".into(), Ok("255".into())),
         ScriptStep::Query("*ESR?".into(), Ok("0".into())),
         ScriptStep::Query(":CH1:PRO?".into(), Ok("100".into())),
+        ScriptStep::Write(":HEAD OFF".into()),
+        ScriptStep::Write(":VERB ON".into()),
         ScriptStep::Write(":CH1:SCA 2.00000000000E-01".into()),
         ScriptStep::Query("*ESR?".into(), Ok("0".into())),
         ScriptStep::Close(Ok(())),
@@ -375,11 +375,11 @@ fn probe_grids() -> Result<()> {
                 let raw = format!("{value:.11E}");
                 let (m, e) = raw.split_once('E').unwrap();
                 steps.extend([
-                    ScriptStep::Write(":HEAD OFF".into()),
-                    ScriptStep::Write(":VERB ON".into()),
                     ScriptStep::Query(":DESE?".into(), Ok("255".into())),
                     ScriptStep::Query("*ESR?".into(), Ok("0".into())),
                     ScriptStep::Query(format!(":CH{channel}:PRO?"), Ok(factor.to_string())),
+                    ScriptStep::Write(":HEAD OFF".into()),
+                    ScriptStep::Write(":VERB ON".into()),
                     ScriptStep::Write(format!(
                         ":CH{channel}:SCA {m}E{:+03}",
                         e.parse::<i32>().unwrap()

@@ -1,5 +1,6 @@
 #[cfg(feature = "async")]
 mod extended_proof;
+mod procedure_proof;
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix as driver;
 use instrument_runtime::*;
@@ -277,6 +278,8 @@ fn main() -> Result<()> {
 }
 fn proof() -> Result<()> {
     synchronous()?;
+    #[cfg(not(feature = "async"))]
+    procedure_proof::run_sync()?;
     #[cfg(feature = "async")]
     tokio::runtime::Builder::new_current_thread()
         .enable_time()
@@ -284,6 +287,7 @@ fn proof() -> Result<()> {
         .unwrap()
         .block_on(async {
             asynchronous().await?;
+            procedure_proof::run().await?;
             extended_proof::run().await
         })?;
     println!("PASS Tektronix package: {} independent cases; exact traffic, values, units, errors and resource lifetime",generated_cases::cases().len());

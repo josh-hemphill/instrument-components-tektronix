@@ -23,14 +23,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -67,6 +59,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -84,6 +91,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -144,6 +164,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -184,6 +244,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -206,6 +281,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -331,6 +411,51 @@
         {
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
           "response": "1"
         },
         {
@@ -5372,14 +5497,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -5416,6 +5533,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -5433,6 +5565,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -5493,6 +5638,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -5533,6 +5718,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -5555,6 +5755,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -5698,14 +5903,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -5742,6 +5939,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -5759,6 +5971,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -5819,6 +6044,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -5859,6 +6124,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -5881,6 +6161,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -6024,14 +6309,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -6068,6 +6345,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -6085,6 +6377,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -6145,6 +6450,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -6185,6 +6530,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -6207,6 +6567,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -6350,14 +6715,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -6394,6 +6751,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -6411,6 +6783,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -6471,6 +6856,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -6511,6 +6936,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -6533,6 +6973,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -6665,14 +7110,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -6709,6 +7146,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -6726,6 +7178,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -6786,6 +7251,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -6826,6 +7331,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -6848,6 +7368,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -6945,14 +7470,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -6989,6 +7506,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -7006,6 +7538,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -7066,6 +7611,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -7106,6 +7691,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -7128,6 +7728,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -7220,14 +7825,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -7264,6 +7861,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -7281,6 +7893,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -7341,6 +7966,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -7381,6 +8046,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -7403,6 +8083,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -7485,14 +8170,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -7529,6 +8206,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "AVERAGE"
         },
@@ -7546,6 +8238,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -7606,6 +8311,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -7646,6 +8391,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -7668,6 +8428,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -7794,6 +8559,51 @@
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
           "response": "16"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "AVERAGE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
         },
         {
           "kind": "query",
@@ -12834,14 +13644,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -12878,6 +13680,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "PEAKDETECT"
         },
@@ -12895,6 +13712,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -12955,6 +13785,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -12995,6 +13865,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -13017,6 +13902,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -13142,6 +14032,51 @@
         {
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
           "response": "1"
         },
         {
@@ -16933,14 +17868,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -16977,6 +17904,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "PEAKDETECT"
         },
@@ -16994,6 +17936,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -17054,6 +18009,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -17094,6 +18089,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -17116,6 +18126,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -17241,6 +18256,51 @@
         {
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
           "response": "1"
         },
         {
@@ -21041,14 +22101,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21067,6 +22119,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21102,14 +22167,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21128,6 +22185,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT5"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21163,14 +22233,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21184,6 +22246,14 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21218,14 +22288,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21237,8 +22299,31 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
           "message": ":HOR:MAIN:SCA?",
           "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21274,14 +22359,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21290,6 +22367,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21325,14 +22410,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21341,6 +22418,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21370,14 +22455,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -21419,6 +22496,19 @@
           "response": "OFF"
         },
         {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
           "kind": "write",
           "message": ":TRIG:MAIN:LEV 1.40000000000E+00"
         },
@@ -21451,14 +22541,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -21500,6 +22582,19 @@
           "response": "OFF"
         },
         {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
           "kind": "write",
           "message": ":TRIG:MAIN:LEV 1.40000000000E+00"
         },
@@ -21534,14 +22629,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21560,6 +22647,14 @@
           "kind": "query",
           "message": ":CH1:SCA?",
           "response": "2.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21596,14 +22691,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21622,6 +22709,14 @@
           "kind": "query",
           "message": ":CH1:SCA?",
           "response": "2.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21656,14 +22751,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -21727,14 +22814,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21753,6 +22832,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21782,14 +22874,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21808,6 +22892,14 @@
           "kind": "query",
           "message": ":CH1:SCA?",
           "response": "2.0E-1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21836,14 +22928,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -21862,7 +22946,7 @@
           "kind": "close"
         }
       ],
-      "expectedError": "Device"
+      "expectedError": "InvalidArgument"
     },
     {
       "id": "tektronix.tds1002|X|line-no-noise-ACLINE",
@@ -21875,14 +22959,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -21902,7 +22978,7 @@
           "kind": "close"
         }
       ],
-      "expectedError": "Device"
+      "expectedError": "InvalidArgument"
     },
     {
       "id": "tektronix.tds1002|X|level-zero-0",
@@ -21915,14 +22991,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -21942,6 +23010,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -21977,14 +23058,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22003,6 +23076,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22038,14 +23124,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22064,6 +23142,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22099,14 +23190,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22125,6 +23208,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22153,14 +23249,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22179,6 +23267,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22207,14 +23308,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22233,6 +23326,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22261,14 +23367,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22287,6 +23385,19 @@
           "kind": "query",
           "message": ":TRIG:MAIN:EDGE:SOU?",
           "response": "EXT"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22315,14 +23426,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22331,6 +23434,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22363,14 +23474,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -22413,14 +23516,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22429,6 +23524,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22461,14 +23564,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -22511,14 +23606,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22527,6 +23614,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22559,14 +23654,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -22641,14 +23728,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22678,14 +23757,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -22717,14 +23788,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22754,14 +23817,6 @@
         }
       ],
       "script": [
-        {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
         {
           "kind": "query",
           "message": ":DESE?",
@@ -22795,14 +23850,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22811,6 +23858,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22851,14 +23906,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -22895,6 +23942,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -22912,6 +23974,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -22972,16 +24047,48 @@
         },
         {
           "kind": "query",
-          "message": "*ESR?",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
           "response": "0"
         },
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
         },
         {
-          "kind": "write",
-          "message": ":VERB ON"
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -23040,6 +24147,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -23062,6 +24184,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -23187,6 +24314,51 @@
         {
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
           "response": "1"
         },
         {
@@ -28234,14 +29406,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -28278,6 +29442,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -28295,6 +29474,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -28355,16 +29547,48 @@
         },
         {
           "kind": "query",
-          "message": "*ESR?",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
           "response": "0"
         },
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
         },
         {
-          "kind": "write",
-          "message": ":VERB ON"
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -28375,6 +29599,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -28467,14 +29699,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -28511,6 +29735,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:MODE?",
           "response": "SAMPLE"
         },
@@ -28528,6 +29767,19 @@
           "kind": "query",
           "message": ":SEL:CH2?",
           "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",
@@ -28588,6 +29840,46 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
           "message": "*ESR?",
           "response": "0"
         },
@@ -28628,6 +29920,21 @@
         },
         {
           "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
           "message": ":ACQ:STATE?",
           "response": "0"
         },
@@ -28650,6 +29957,11 @@
           "kind": "query",
           "message": ":SEL:CH1?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
         },
         {
           "kind": "query",
@@ -28775,6 +30087,51 @@
         {
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:VIEW?",
+          "response": "MAIN"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:SCA?",
+          "response": "5.0E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:SCA?",
+          "response": "2.5E-6"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:MAIN:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":HOR:DEL:POS?",
+          "response": "0.0E0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH1?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SEL:CH2?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
           "response": "1"
         },
         {
@@ -33828,14 +35185,6 @@
       ],
       "script": [
         {
-          "kind": "write",
-          "message": ":HEAD OFF"
-        },
-        {
-          "kind": "write",
-          "message": ":VERB ON"
-        },
-        {
           "kind": "query",
           "message": ":DESE?",
           "response": "255"
@@ -33844,6 +35193,14 @@
           "kind": "query",
           "message": "*ESR?",
           "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
         },
         {
           "kind": "write",

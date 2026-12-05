@@ -7,6 +7,7 @@ description = "Source-derived Tektronix device profiles; hardware validation pen
 repository = "https://github.com/josh-hemphill/instrument-components-tektronix"
 include = ["src/**", "generated/profiles.rs", "/LICENSE-*", "/README.md"]
 [dependencies]
+num-bigint = "=0.4.8"
 instrument-api = "=0.4.0-alpha.2"
 instrument-scpi = "=0.4.0-alpha.2"
 [features]

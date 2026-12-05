@@ -1,0 +1,9 @@
+[
+  "tektronix.tds1002|P|ch2-shifted-exact-decimal-lower-bound",
+  "tektronix.tds1002|P|ch2-vertical-200mv-endpoints",
+  "tektronix.tds1002|P|delayed-scale-at-main-equality",
+  "tektronix.tds1002|P|window-position-second-band-positive-limit",
+  "tektronix.tds1002|P|reset-caller-probe-restoration-and-normal-trigger",
+  "tektronix.tds1002|P|window-full-sample-calibrated-origin",
+  "tektronix.tds1002|P|window-full-peak-calibrated-origin"
+]

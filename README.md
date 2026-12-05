@@ -112,3 +112,5 @@ An uncertain IO/parse/Device failure or active cancellation quarantines the whol
 ## Coordinated 0.3 release
 
 The 0.3.0-alpha.1 distribution includes the current merged software implementation and uses exact matching SDK dependencies. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
+
+See [procedure feedback controls](spec/procedure-feedback.md) for delayed timebase/position/reset, exact trigger and channel-position boundaries, owned calibrated capture and required migration. These are source additions requiring a future coordinated release; published alpha.2 packages are unchanged.
