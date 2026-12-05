@@ -1084,4 +1084,14 @@ new ScriptStep("query", ":CH1:POS?", "1.0E28", null),
 new ScriptStep("close", "", "", null),
 },
 null, DriverErrorKind.Device),
+new CatalogCase("tektronix.tds1002|P|probe100-scale-below-minimum-rounded-division", new CatalogRequest[] {
+new OscilloscopeReadChannelPositionRequest(1),
+}, new ScriptStep[] {
+new ScriptStep("query", ":DESE?", "255", null),
+new ScriptStep("query", "*ESR?", "0", null),
+new ScriptStep("query", ":CH1:PRO?", "100", null),
+new ScriptStep("query", ":CH1:SCA?", "1.9999999999999998E-1", null),
+new ScriptStep("close", "", "", null),
+},
+null, DriverErrorKind.Device),
 }; }

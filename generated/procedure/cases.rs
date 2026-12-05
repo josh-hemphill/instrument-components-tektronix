@@ -1081,5 +1081,15 @@ ScriptStep::Query(":CH1:POS?".into(), Ok("1.0E28".into())),
 ScriptStep::Close(Ok(())),
 ],
 expected: None, expected_error: Some(ErrorKind::Device) },
+CatalogCase { id: "tektronix.tds1002|P|probe100-scale-below-minimum-rounded-division", calls: vec![
+CatalogRequest::OscilloscopeReadChannelPosition { channel: 1 },
+], script: vec![
+ScriptStep::Query(":DESE?".into(), Ok("255".into())),
+ScriptStep::Query("*ESR?".into(), Ok("0".into())),
+ScriptStep::Query(":CH1:PRO?".into(), Ok("100".into())),
+ScriptStep::Query(":CH1:SCA?".into(), Ok("1.9999999999999998E-1".into())),
+ScriptStep::Close(Ok(())),
+],
+expected: None, expected_error: Some(ErrorKind::Device) },
 ] }
 }

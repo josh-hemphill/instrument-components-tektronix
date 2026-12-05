@@ -4432,6 +4432,43 @@
         }
       ],
       "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|P|probe100-scale-below-minimum-rounded-division",
+      "calls": [
+        {
+          "operation": "OscilloscopeReadChannelPosition",
+          "arguments": {
+            "channel": 1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:PRO?",
+          "response": "100"
+        },
+        {
+          "kind": "query",
+          "message": ":CH1:SCA?",
+          "response": "1.9999999999999998E-1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
     }
   ]
 }

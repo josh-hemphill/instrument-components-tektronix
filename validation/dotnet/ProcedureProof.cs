@@ -17,5 +17,5 @@ public static async Task RunAsync(){var count=0;foreach(var mode in Enumerable.R
  finally{if(sync is not null)sync.Close();if(native is not null)await native.CloseAsync();if(worker is not null)await worker.CloseAsync();}
  script.AssertComplete();if(mode>=2)script.AssertThreadAffinity();count++;
 }Console.WriteLine("PASS procedure registered scenarios: "+count);}
-static IDriverFactory Factory(string _,Endpoint e,Script script)=>new InstrumentComponents.Drivers.Tektronix.Tds1002Factory([new(e,new(InstrumentComponents.Drivers.Tektronix.Tds1002CommunicationModule.Tds2Cma,InstrumentComponents.Drivers.Tektronix.Tds1002Probe.X10,InstrumentComponents.Drivers.Tektronix.Tds1002Probe.X1,InstrumentComponents.Drivers.Tektronix.Tds1002Commissioning.QualifiedGpibNormalModeConfirmed))],script,script);
+static IDriverFactory Factory(string test,Endpoint e,Script script)=>new InstrumentComponents.Drivers.Tektronix.Tds1002Factory([new(e,new(InstrumentComponents.Drivers.Tektronix.Tds1002CommunicationModule.Tds2Cma,test.Contains("probe100-",StringComparison.Ordinal)?InstrumentComponents.Drivers.Tektronix.Tds1002Probe.X100:InstrumentComponents.Drivers.Tektronix.Tds1002Probe.X10,InstrumentComponents.Drivers.Tektronix.Tds1002Probe.X1,InstrumentComponents.Drivers.Tektronix.Tds1002Commissioning.QualifiedGpibNormalModeConfirmed))],script,script);
 }

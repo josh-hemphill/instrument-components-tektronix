@@ -124,7 +124,7 @@ pub async fn run() -> Result<()> {
     println!("PASS procedure registered scenarios: {count}");
     Ok(())
 }
-fn factory(_: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn DriverFactory>> {
+fn factory(case: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn DriverFactory>> {
     use instrument_driver_tektronix::tds1002::*;
     let host = Arc::new(script.clone());
     Ok(Arc::new(
@@ -133,7 +133,11 @@ fn factory(_: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn Driv
                 endpoint: endpoint.clone(),
                 configuration: Configuration {
                     communication_module: CommunicationModule::Tds2Cma,
-                    channel_1_probe: Probe::X10,
+                    channel_1_probe: if case.contains("probe100-") {
+                        Probe::X100
+                    } else {
+                        Probe::X10
+                    },
                     channel_2_probe: Probe::X1,
                     commissioning: Commissioning::QualifiedGpibNormalModeConfirmed,
                 },
