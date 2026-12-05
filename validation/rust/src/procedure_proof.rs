@@ -144,7 +144,9 @@ pub async fn run() -> Result<()> {
                     });
                 }
             }
-            h.close().await?;
+            h.close()
+                .await
+                .unwrap_or_else(|e| panic!("{} mode{mode} close: {e} {:?}", c.id, script.events()));
             script
                 .assert_complete()
                 .unwrap_or_else(|e| panic!("{} mode{mode}: {e} {:?}", c.id, script.events()));
@@ -250,7 +252,8 @@ pub fn run_sync() -> Result<()> {
                     });
                 }
             }
-            h.close(false)?;
+            h.close(false)
+                .unwrap_or_else(|e| panic!("{} close: {e} {:?}", c.id, script.events()));
             script
                 .assert_complete()
                 .unwrap_or_else(|e| panic!("{} mode{mode}: {e} {:?}", c.id, script.events()));

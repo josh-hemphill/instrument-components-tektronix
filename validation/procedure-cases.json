@@ -16404,6 +16404,6606 @@
         }
       ],
       "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.008
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -8.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-8.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.00800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.008000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.024
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 2.40000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "2.40000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0240000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.024000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0158
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.58000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.58000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0158000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.015800000000000005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0162
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.62000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.62000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0162000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002--0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.016200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0162
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.62000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.62000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0162000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.016200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0158
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.58000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.58000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0158000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.015800000000000005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.024
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -2.40000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-2.40000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0240000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.024000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.008
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 8.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "8.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.00800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-03"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.002-4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.008000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.08
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -8.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-8.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.0800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.08000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.24
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 2.40000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "2.40000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.240000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.24000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.158
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.58000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.58000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.158000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.15800000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.162
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.62000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.62000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.162000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02--0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.16200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.162
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.62000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.62000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.162000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.16200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.158
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.58000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.58000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.158000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.15800000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.24
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -2.40000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-2.40000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.240000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.24000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.08
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 8.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "8.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.0800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-02"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.02-4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.08000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.8
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -8.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-8.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -0.8000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 2.4
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 2.40000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "2.40000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 2.40000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 2.4000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.58
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.58000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.58000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.58000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.5800000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.62
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.62000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.62000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.62000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2--0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.6200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.62
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.62000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.62000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.62000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -1.6200000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.58
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.58000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.58000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.58000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 1.5800000000000003
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -2.4
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -2.40000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-2.40000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -2.40000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -2.4000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.8
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 8.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "8.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.800000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "2.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-0.2-4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 0.8000000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -4.8
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -4.80000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-4.80000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -4.80000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -4.800000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 14.4
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 1.44000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "1.44000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 14.4000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 14.400000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.48
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -9.48000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-9.48000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.48000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.480000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.72000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2--0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.720000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-9.72000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.72000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -9.720000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.48
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 9.48000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "9.48000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.48000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 9.480000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -14.4
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -1.44000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-1.44000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -14.4000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -14.400000000000002
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 4.8
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 4.80000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "4.80000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 4.80000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "1.20000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-1.2-4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 4.800000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -20.0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -2.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-2.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -20.0000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -20.000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 60.0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 6.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "6.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 60.0000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 60.00000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -39.5
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -3.95000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-3.95000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -39.5000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -39.50000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 40.5
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 4.05000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "4.05000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 40.5000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "-1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5--0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 40.50000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -40.5
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -4.05000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-4.05000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -40.5000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -40.50000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 39.5
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 3.95000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "3.95000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 39.5000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "1.00000000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-0.1-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 39.50000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-lower-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -60.0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV -6.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "-6.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-lower-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -60.0000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-lower-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": -60.00000000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-upper-endpoint",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 20.0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "write",
+          "message": ":HEAD OFF"
+        },
+        {
+          "kind": "write",
+          "message": ":VERB ON"
+        },
+        {
+          "kind": "write",
+          "message": ":TRIG:MAIN:LEV 2.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:LEV?",
+          "response": "2.00000000000E+01"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-upper-outside-wire",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 20.0000000001
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": ":DESE?",
+          "response": "255"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:TYPE?",
+          "response": "EDGE"
+        },
+        {
+          "kind": "query",
+          "message": ":TRIG:MAIN:EDGE:SOU?",
+          "response": "CH2"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:PRO?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:SCA?",
+          "response": "5.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:POS?",
+          "response": "4.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": ":CH2:INV?",
+          "response": "OFF"
+        },
+        {
+          "kind": "query",
+          "message": "*ESR?",
+          "response": "0"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
+      "id": "tektronix.tds1002|Q|rational-trigger-5-4-upper-outside-ulp-unencodable",
+      "calls": [
+        {
+          "operation": "OscilloscopeSetTriggerLevel",
+          "arguments": {
+            "volts": 20.000000000000004
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
     }
   ]
 }
