@@ -1,6 +1,5 @@
 #[cfg(feature = "async")]
 mod extended_proof;
-#[cfg(feature = "async")]
 mod procedure_proof;
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix as driver;
@@ -279,6 +278,8 @@ fn main() -> Result<()> {
 }
 fn proof() -> Result<()> {
     synchronous()?;
+    #[cfg(not(feature = "async"))]
+    procedure_proof::run_sync()?;
     #[cfg(feature = "async")]
     tokio::runtime::Builder::new_current_thread()
         .enable_time()

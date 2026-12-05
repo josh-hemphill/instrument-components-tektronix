@@ -167,7 +167,7 @@ pub(super) fn scalar(path: &str, body: &str) -> Result<String> {
     };
     Ok(normalized.into())
 }
-fn valid_position(value: f64, scale: f64) -> Result<()> {
+pub(super) fn valid_position(value: f64, scale: f64) -> Result<()> {
     let maximum = if scale <= 1e-8 {
         0.02
     } else if scale <= 1e-4 {

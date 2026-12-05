@@ -182,7 +182,7 @@ pub async fn run() -> Result<()> {
         }
     }
     println!("PASS extended registered scenarios: {verified}, injected timeouts: {faults}");
-    assert_eq!((cm_runs, cm_faults), (400, 388));
+    assert_eq!((cm_runs, cm_faults), (404, 392));
     println!("PASS original CM subset: {cm_runs} registered runs, {cm_faults} injected timeouts");
     Ok(())
 }

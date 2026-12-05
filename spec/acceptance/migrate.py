@@ -152,7 +152,7 @@ def capture(steps, arm, probes):
     assert steps[first_channel : first_channel + 2] == [channels[0], channels[2]]
     steps = steps[:first_channel] + channels + steps[first_channel + 2 :]
     if commands(steps[-3:]) == [":ACQ:STATE?", ":ACQ:NUMACQ?", ESR]:
-        steps = steps[:-1] + geometry + channels + steps[-1:]
+        steps = steps[:-1] + [query(MODE, arm[index(arm, MODE)]["response"])] + geometry + channels + steps[-1:]
     return steps
 
 

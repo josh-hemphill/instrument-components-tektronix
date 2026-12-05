@@ -596,6 +596,7 @@ impl Core {
         steps.extend([
             q(":ACQ:STATE?", Check::Integer(1, 0)),
             q(":ACQ:NUMACQ?", Check::Integer(2147483647, epoch.count())),
+            q(":ACQ:MODE?", Check::Mode(epoch.mode)),
         ]);
         steps.extend(self.owned_geometry(&epoch, true));
         steps.extend(self.owned_visibility(&epoch));
@@ -668,6 +669,24 @@ impl Core {
                 let view = state.view;
                 if draft {
                     let e = state.draft.as_mut().ok_or_else(parse)?;
+                    if key.ends_with(":POS") {
+                        let scale = e
+                            .geometry
+                            .get(if key == "MAIN:POS" {
+                                "MAIN:SCA"
+                            } else {
+                                "DEL:SCA"
+                            })
+                            .copied()
+                            .ok_or_else(parse)?;
+                        horizontal::valid_position(value, scale).map_err(|_| device())?;
+                    }
+                    if key == "DEL:SCA"
+                        && view == Some(HorizontalView::Window)
+                        && value > *e.geometry.get("MAIN:SCA").ok_or_else(parse)?
+                    {
+                        return Err(device());
+                    }
                     e.geometry.insert(key, value);
                     if (key == "MAIN:SCA" && view != Some(HorizontalView::Window))
                         || (key == "DEL:SCA" && view == Some(HorizontalView::Window))

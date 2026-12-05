@@ -47,7 +47,7 @@ public sealed partial class Tds1002Factory
             foreach(var channel in new uint[]{1,2}){var ch=channel;steps.Add(Query($":CH{ch}:PRO?",b=>ProbeValue(b,Probe(ch))) with {When=()=> (epoch.Visible&(1u<<(int)(ch-1)))!=0});}
             steps.AddRange([Write(":ACQ:STATE STOP"),Write(":ACQ:STOPA SEQ"),Query(":ACQ:STOPA?",b=>Token(b,"SEQUENCE","SEQUENCE","RUNSTOP")),Write(":ACQ:STATE RUN")]);return Checked(steps);
         }
-        private MessageStep DraftGeometry(Epoch epoch,string key)=>Query(":HOR:"+key+"?",body=>{var n=Nr3(body,false);if(key.EndsWith(":SCA",StringComparison.Ordinal)&&!Timebases.Contains(n))throw Device();epoch.Geometry.Add(key,n);if(key=="MAIN:SCA"&&_view!=HorizontalView.Window||key=="DEL:SCA"&&_view==HorizontalView.Window)epoch.Timebase=n;return null;});
+        private MessageStep DraftGeometry(Epoch epoch,string key)=>Query(":HOR:"+key+"?",body=>{var n=Nr3(body,false);if(key.EndsWith(":SCA",StringComparison.Ordinal)&&!Timebases.Contains(n))throw Device();if(key.EndsWith(":POS",StringComparison.Ordinal)){try{ValidPosition(n,epoch.Geometry[key=="MAIN:POS"?"MAIN:SCA":"DEL:SCA"]);}catch(DriverException){throw Device();}}if(key=="DEL:SCA"&&_view==HorizontalView.Window&&n>epoch.Geometry["MAIN:SCA"])throw Device();epoch.Geometry.Add(key,n);if(key=="MAIN:SCA"&&_view!=HorizontalView.Window||key=="DEL:SCA"&&_view==HorizontalView.Window)epoch.Timebase=n;return null;});
         private static MessageStep OwnedGeometryField(Epoch epoch,string key)=>Query(":HOR:"+key+"?",b=>Nr3(b,false)==epoch.Geometry[key]?null:throw Device());
         private List<MessageStep> OwnedGeometry(Epoch epoch,bool includeView){List<MessageStep> steps=[];if(includeView)steps.Add(ViewRead(epoch.View));steps.AddRange(new[]{"MAIN:SCA","DEL:SCA","MAIN:POS","DEL:POS"}.Select(k=>OwnedGeometryField(epoch,k)));return steps;}
         private List<MessageStep> OwnedVisibility(Epoch epoch){List<MessageStep> steps=[];foreach(var ch in new uint[]{1,2})steps.Add(Query($":SEL:CH{ch}?",b=>ExpectedInteger(b,1,(epoch.Visible>>(int)(ch-1))&1)));foreach(var ch in new uint[]{1,2})if((epoch.Visible&(1u<<(int)(ch-1)))!=0)steps.Add(Query($":CH{ch}:PRO?",b=>ProbeValue(b,Probe(ch))));return steps;}
@@ -127,7 +127,7 @@ public sealed partial class Tds1002Factory
                 if(envelope)for(var i=0;i<2500;i+=2){if(codes[i]>codes[i+1])throw Parse();if(dy<0)(volts[i],volts[i+1])=(volts[i+1],volts[i]);}
                 var result=new CalibratedWaveform(times,volts,envelope?WaveformRepresentation.MinMaxEnvelope:WaveformRepresentation.Samples,envelope?2*dx:null);if(!result.IsValid())throw Parse();return new CatalogReply.Waveform(result);
             }));
-            steps.AddRange([Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count))]);steps.AddRange(OwnedGeometry(epoch,true));steps.AddRange(OwnedVisibility(epoch));return Checked(steps,false);
+            steps.AddRange([Query(":ACQ:STATE?",b=>ExpectedInteger(b,1,0)),Query(":ACQ:NUMACQ?",b=>ExpectedInteger(b,2147483647,epoch.Count)),Query(":ACQ:MODE?",b=>Acquisition(b)==epoch.Mode?null:throw Device())]);steps.AddRange(OwnedGeometry(epoch,true));steps.AddRange(OwnedVisibility(epoch));return Checked(steps,false);
         }
     }
 }

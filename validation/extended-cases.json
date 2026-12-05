@@ -415,6 +415,11 @@
         },
         {
           "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
         },
@@ -8557,6 +8562,11 @@
         },
         {
           "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "AVERAGE"
+        },
+        {
+          "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
         },
@@ -14026,6 +14036,11 @@
         },
         {
           "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
+        },
+        {
+          "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
         },
@@ -18242,6 +18257,11 @@
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "PEAKDETECT"
         },
         {
           "kind": "query",
@@ -24298,6 +24318,11 @@
         },
         {
           "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
+        },
+        {
+          "kind": "query",
           "message": ":HOR:VIEW?",
           "response": "MAIN"
         },
@@ -30063,6 +30088,11 @@
           "kind": "query",
           "message": ":ACQ:NUMACQ?",
           "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":ACQ:MODE?",
+          "response": "SAMPLE"
         },
         {
           "kind": "query",
