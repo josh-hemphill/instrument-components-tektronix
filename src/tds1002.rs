@@ -187,9 +187,28 @@ impl Factory {
         Ok(core.clone())
     }
 }
+const INPUT_CHANNELS: [u32; 2] = [1, 2];
+
 impl instrument_scpi::ScpiFactoryInspection for Factory {
-    fn inspect_operations(&self, context: &OpenContext<'_>, declared: instrument_scpi::MessageCapabilities) -> Result<BTreeSet<Operation>> {
-        instrument_scpi::procedural::inspect_operations(&self.selected(context)?, declared, context.required)
+    fn inspect_numeric_channels(
+        &self,
+        context: &OpenContext<'_>,
+        declared: instrument_scpi::MessageCapabilities,
+    ) -> Result<Option<instrument_scpi::NumericChannelInventory>> {
+        self.inspect_operations(context, declared)?;
+        // The same fixed input keys accepted by Core::probe for this non-B model.
+        instrument_scpi::NumericChannelInventory::new(INPUT_CHANNELS).map(Some)
+    }
+    fn inspect_operations(
+        &self,
+        context: &OpenContext<'_>,
+        declared: instrument_scpi::MessageCapabilities,
+    ) -> Result<BTreeSet<Operation>> {
+        instrument_scpi::procedural::inspect_operations(
+            &self.selected(context)?,
+            declared,
+            context.required,
+        )
     }
 }
 impl DriverFactory for Factory {
@@ -364,10 +383,11 @@ fn write(message: &str) -> Step<Check> {
 
 impl Core {
     fn probe(&self, channel: u32) -> Result<u32> {
-        if !(1..=2).contains(&channel) {
-            return Err(bad());
-        }
-        Ok(self.probes[(channel - 1) as usize])
+        INPUT_CHANNELS
+            .iter()
+            .position(|candidate| *candidate == channel)
+            .map(|index| self.probes[index])
+            .ok_or_else(bad)
     }
     fn measure(&self, channel: u32, frequency: bool) -> Result<Vec<Step<Check>>> {
         let probe = self.probe(channel)?;

@@ -20,12 +20,10 @@ jobs:
       - run: python spec/acceptance/compose.py --check
       - run: python spec/acceptance/reproduce-tds1002.py
       - run: python spec/acceptance/trigger-boundaries.py --check
-  # Keep workflow and SDK source pins on the same reviewed candidate commit; publication remains separate.
-  sdk:
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@aad2d22b67907a5d8be9cfcfeee00c2049492b1d
-    with:
-      source_repository: josh-hemphill/instrument-components
-      source_ref: aad2d22b67907a5d8be9cfcfeee00c2049492b1d
+  # Every platform consumes the one locked external SDK producer; publication remains separate.
   package:
-    needs: [acceptance, sdk]
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@aad2d22b67907a5d8be9cfcfeee00c2049492b1d
+    needs: acceptance
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@eedfcd9a4a705cb62a8a76426083e3774034ff86
+    with:
+      validation_ref: eedfcd9a4a705cb62a8a76426083e3774034ff86
+      sdk_cohort: validation/sdk-cohort.json
