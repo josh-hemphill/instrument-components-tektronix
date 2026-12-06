@@ -22,10 +22,10 @@ jobs:
       - run: python spec/acceptance/trigger-boundaries.py --check
   # Keep workflow and SDK source pins on the same reviewed candidate commit; publication remains separate.
   sdk:
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@bca77d6b069c776d14aeb8a9663f6632712d53b8
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@aad2d22b67907a5d8be9cfcfeee00c2049492b1d
     with:
       source_repository: josh-hemphill/instrument-components
-      source_ref: bca77d6b069c776d14aeb8a9663f6632712d53b8
+      source_ref: aad2d22b67907a5d8be9cfcfeee00c2049492b1d
   package:
     needs: [acceptance, sdk]
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@bca77d6b069c776d14aeb8a9663f6632712d53b8
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@aad2d22b67907a5d8be9cfcfeee00c2049492b1d

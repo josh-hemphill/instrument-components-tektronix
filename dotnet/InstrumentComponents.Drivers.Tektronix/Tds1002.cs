@@ -10,7 +10,7 @@ public sealed record Tds1002Configuration(Tds1002CommunicationModule Communicati
 public sealed record Tds1002Binding(Endpoint Endpoint,Tds1002Configuration Configuration);
 /// <summary>Explicit non-B scalar subset. Measurements replace acquisition state
 /// and consume status; close releases resources without restoring device state.</summary>
-public sealed partial class Tds1002Factory:IDriverFactory
+public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspection
 {
     private readonly FrozenDictionary<(string,string),Core> _routes;
     private readonly IScpiConnector _connector;
@@ -53,6 +53,10 @@ public sealed partial class Tds1002Factory:IDriverFactory
         if(!_routes.TryGetValue(NativeMessages.Key(context.Candidate.Endpoint),out var core))throw Bad();
         if(context.RequiredOperations is{} required&&!required.IsSubsetOf(Supported))throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
         return core.Clone();
+    }
+    public IReadOnlySet<Operation> InspectOperations(DriverOpenContext context, MessageCapabilities declared)
+    {
+        return MessageOperationInspection.Inspect(Selected(context), declared, context.RequiredOperations);
     }
     public IDeviceBackend Open(DriverOpenContext context){var core=Selected(context);return new MessageDevice(core,_connector.Open(context),context.Ownership);}
     public async ValueTask<IAsyncDeviceBackend> OpenNativeAsync(DriverOpenContext context,CancellationToken cancellationToken=default)
