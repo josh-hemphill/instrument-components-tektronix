@@ -23,7 +23,7 @@ jobs:
   # Every platform consumes the one locked external SDK producer; publication remains separate.
   package:
     needs: acceptance
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@35e7ce9e959274a6e1298a7298e6b607de9f37f7
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@7d2d6e78b0935955bd066e9608f051cba1997f6d
     with:
-      validation_ref: 35e7ce9e959274a6e1298a7298e6b607de9f37f7
+      validation_ref: 7d2d6e78b0935955bd066e9608f051cba1997f6d
       sdk_cohort: validation/sdk-cohort.json
