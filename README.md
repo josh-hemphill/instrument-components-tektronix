@@ -2,7 +2,7 @@
 
 Preview release candidate **0.4.0-alpha.3** targets the matching Instrument Components SDK and adds passive inspection of the TDS1002's initial operations and configured inputs. Check the versioned prerelease for registry availability. Physical hardware verification is pending.
 
-Use the [0.4.0-alpha.3 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.3/docs/releases/0.4.0-alpha.3/INTEGRATION.md) to compose the driver in a host application. The [development contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
+Use the [C# capability migration guide](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.3/docs-site/docs/csharp/extended-capability-migration.md) to compose the driver in a host application. The [development contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
 
 The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty. The original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing.
 
