@@ -10,7 +10,7 @@ public sealed record Tds1002Configuration(Tds1002CommunicationModule Communicati
 public sealed record Tds1002Binding(Endpoint Endpoint,Tds1002Configuration Configuration);
 /// <summary>Explicit non-B scalar subset. Measurements replace acquisition state
 /// and consume status; close releases resources without restoring device state.</summary>
-public sealed partial class Tds1002Factory:IDriverFactory
+public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspection
 {
     private readonly FrozenDictionary<(string,string),Core> _routes;
     private readonly IScpiConnector _connector;
@@ -54,6 +54,17 @@ public sealed partial class Tds1002Factory:IDriverFactory
         if(context.RequiredOperations is{} required&&!required.IsSubsetOf(Supported))throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
         return core.Clone();
     }
+    public IReadOnlySet<Operation> InspectOperations(DriverOpenContext context, MessageCapabilities declared)
+    {
+        return MessageOperationInspection.Inspect(Selected(context), declared, context.RequiredOperations);
+    }
+    private static readonly uint[] InputChannels = [1, 2];
+    public NumericChannelInventory InspectNumericChannels(DriverOpenContext context, MessageCapabilities declared)
+    {
+        _ = InspectOperations(context, declared);
+        // This non-B model has exactly the two input keys used by Probe().
+        return new(InputChannels);
+    }
     public IDeviceBackend Open(DriverOpenContext context){var core=Selected(context);return new MessageDevice(core,_connector.Open(context),context.Ownership);}
     public async ValueTask<IAsyncDeviceBackend> OpenNativeAsync(DriverOpenContext context,CancellationToken cancellationToken=default)
     {
@@ -92,7 +103,7 @@ public sealed partial class Tds1002Factory:IDriverFactory
     private sealed partial class Core(uint channel1,uint channel2):IMessageEngine
     {
         public IReadOnlySet<Operation> Operations=>Supported;
-        private uint Probe(uint channel)=>channel switch{1=>channel1,2=>channel2,_=>throw Bad()};
+        private uint Probe(uint channel)=>Array.IndexOf(InputChannels,channel) switch{0=>channel1,1=>channel2,_=>throw Bad()};
         private static MessageStep Query(string message,Func<string,CatalogReply?> check)=>new(message,b=>check(Scalar(message,b)));
         private static MessageStep Write(string message)=>new(message);
         private static MessageStep Main()=>Query(":HOR:VIEW?",b=>Token(b,"MAIN","MAIN","WINDOW","ZONE"));

@@ -3,6 +3,7 @@ use crate::{generated_cases, tds_fixture};
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix::tds1002 as t;
 use instrument_runtime::*;
+use instrument_scpi::{MessageCapabilities, ScpiFactoryInspection};
 use instrument_testkit::*;
 use std::{collections::BTreeSet, sync::Arc};
 fn candidate() -> Candidate {
@@ -51,6 +52,7 @@ fn invoke(handle: &DeviceHandle, case: &CatalogCase) -> Result<()> {
     Ok(())
 }
 pub fn run() -> Result<()> {
+    passive_inspection()?;
     let script = crate::trusted_script([]);
     let base = binding();
     invalid(factory(vec![], &script));
@@ -301,6 +303,142 @@ pub fn run() -> Result<()> {
     println!("PASS TDS1002 actual-factory admission,4096 bounds, immutable bindings, all error health follow-ups, nonfinite usable rejection, ownership and all probe grids");
     Ok(())
 }
+fn passive_inspection() -> Result<()> {
+    let waveform = Operation::Catalog(CatalogOperation::OscilloscopeCaptureWaveform);
+    let clear = Operation::Catalog(CatalogOperation::DeviceClear);
+    let full = MessageCapabilities {
+        max_body_bytes: 12500,
+        end_of_message: true,
+        raw_messages: true,
+        addressed_clear: true,
+        bounded_queries: true,
+        exclusive_session: true,
+        ..Default::default()
+    };
+    for (capabilities, can_capture, can_clear, count) in [
+        (MessageCapabilities::default(), false, false, 0),
+        (
+            MessageCapabilities {
+                exclusive_session: true,
+                ..Default::default()
+            },
+            false,
+            false,
+            34,
+        ),
+        (
+            MessageCapabilities {
+                max_body_bytes: 12499,
+                ..full
+            },
+            false,
+            true,
+            35,
+        ),
+        (full, true, true, 36),
+    ] {
+        let script = Script::new([ScriptStep::Close(Ok(()))]).with_capabilities(capabilities);
+        let factory = factory(vec![binding()], &script)?;
+        let candidate = candidate();
+        let no_requirements = BTreeSet::new();
+        let context = OpenContext {
+            candidate: &candidate,
+            ownership: ConnectionOwnership::Owned,
+            required: &no_requirements,
+        };
+        let operations = factory.inspect_operations(&context, capabilities)?;
+        assert_eq!(operations.len(), count);
+        assert_eq!(operations.contains(&waveform), can_capture);
+        assert_eq!(operations.contains(&clear), can_clear);
+        let inventory = factory
+            .inspect_numeric_channels(&context, capabilities)?
+            .expect("TDS1002 input inventory");
+        assert_eq!(inventory.channels(), &BTreeSet::from([1, 2]));
+
+        let waveform_requirement = BTreeSet::from([waveform]);
+        let required = OpenContext {
+            required: &waveform_requirement,
+            ..context
+        };
+        if can_capture {
+            assert_eq!(
+                factory.inspect_operations(&required, capabilities)?,
+                operations
+            );
+        } else {
+            assert!(
+                matches!(factory.inspect_operations(&required, capabilities),
+                Err(e) if e.kind == ErrorKind::UnsupportedOperation)
+            );
+            assert!(
+                matches!(factory.inspect_numeric_channels(&required, capabilities),
+                Err(e) if e.kind == ErrorKind::UnsupportedOperation)
+            );
+        }
+        let unsupported = OpenContext {
+            required: &BTreeSet::from([Operation::Reset]),
+            ..context
+        };
+        assert!(
+            matches!(factory.inspect_operations(&unsupported, capabilities),
+            Err(e) if e.kind == ErrorKind::UnsupportedOperation)
+        );
+        for endpoint in [
+            Endpoint {
+                scheme: "scpi".into(),
+                address: "unbound".into(),
+            },
+            Endpoint {
+                scheme: "\u{a0}scpi".into(),
+                address: "fixture".into(),
+            },
+        ] {
+            let invalid = Candidate {
+                endpoint,
+                identity: Identity::default(),
+            };
+            let invalid = OpenContext {
+                candidate: &invalid,
+                ..context
+            };
+            assert!(
+                matches!(factory.inspect_numeric_channels(&invalid, capabilities),
+                Err(e) if e.kind == ErrorKind::InvalidArgument)
+            );
+        }
+        #[cfg(not(feature = "async"))]
+        assert_eq!(
+            factory.execution_modes(),
+            BTreeSet::from([ExecutionMode::Sync])
+        );
+        #[cfg(feature = "async")]
+        {
+            assert_eq!(
+                factory.execution_modes(),
+                BTreeSet::from([ExecutionMode::Sync, ExecutionMode::WorkerAsync])
+            );
+            assert_eq!(
+                tds_fixture::factory(&script, true)?.execution_modes(),
+                BTreeSet::from([
+                    ExecutionMode::Sync,
+                    ExecutionMode::WorkerAsync,
+                    ExecutionMode::NativeAsync
+                ])
+            );
+        }
+
+        assert_eq!(script.opens(), 0);
+        assert!(script.events().is_empty());
+        let mut actual = factory.open(if can_capture { &required } else { &context })?;
+        assert_eq!(actual.operations(), operations);
+        actual.close()?;
+        assert_eq!((script.opens(), script.closes()), (1, 1));
+        script.assert_complete()?;
+    }
+    println!("PASS TDS1002 passive inspection parity, input inventory, waveform boundary, and zero-I/O refusal");
+    Ok(())
+}
+
 fn endpoint_probes() -> Result<()> {
     let one = crate::trusted_script([
         ScriptStep::Query(":DESE?".into(), Ok("255".into())),

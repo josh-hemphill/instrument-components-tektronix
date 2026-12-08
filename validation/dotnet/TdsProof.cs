@@ -3,6 +3,7 @@ using InstrumentComponents.Drivers;
 using InstrumentComponents.Drivers.Catalog;
 using InstrumentComponents.Drivers.Tektronix;
 using InstrumentComponents.Runtime;
+using InstrumentComponents.Scpi;
 using InstrumentComponents.TestKit;
 internal static class TdsProof
 {
@@ -19,6 +20,7 @@ internal static class TdsProof
     }
     private static void Synchronous()
     {
+        PassiveInspection();
         var script=FixtureScripts.Create([]);
         Tds1002Factory Build(IEnumerable<Tds1002Binding> bindings)=>new(bindings,script);
         Error(DriverErrorKind.InvalidArgument,()=>Build([]));
@@ -84,6 +86,60 @@ internal static class TdsProof
             handle.Close();script.AssertComplete();
         }
     }
+    private static void PassiveInspection()
+    {
+        const Operation waveform = Operation.CatalogOscilloscopeCaptureWaveform;
+        const Operation clear = Operation.CatalogDeviceClear;
+        var full = new MessageCapabilities(12500, EndOfMessage: true, RawMessages: true,
+            AddressedClear: true, BoundedQueries: true, ExclusiveSession: true);
+        var limits = new[]
+        {
+            (new MessageCapabilities(), false, false, 0),
+            (new MessageCapabilities(ExclusiveSession: true), false, false, 34),
+            (full with { MaxBodyBytes = 12499 }, false, true, 35),
+            (full, true, true, 36)
+        };
+        foreach (var (capabilities, canCapture, canClear, count) in limits)
+        {
+            var script = new Script([ScriptStep.Close()], capabilities);
+            var factory = new Tds1002Factory([Binding], script);
+            var context = new DriverOpenContext(Candidate, ConnectionOwnership.Owned);
+            var operations = factory.InspectOperations(context, capabilities);
+            Require(operations.Count == count && operations.Contains(waveform) == canCapture &&
+                operations.Contains(clear) == canClear, "Initial operation availability");
+            Require(factory.InspectNumericChannels(context, capabilities).Channels.SetEquals([1U, 2U]),
+                "TDS1002 input inventory");
+
+            var required = context with { RequiredOperations = new HashSet<Operation> { waveform } };
+            if (canCapture)
+                Require(factory.InspectOperations(required, capabilities).SetEquals(operations), "Required waveform available");
+            else
+            {
+                Error(DriverErrorKind.UnsupportedOperation, () => factory.InspectOperations(required, capabilities));
+                Error(DriverErrorKind.UnsupportedOperation, () => factory.InspectNumericChannels(required, capabilities));
+            }
+
+            Error(DriverErrorKind.UnsupportedOperation, () => factory.InspectOperations(
+                context with { RequiredOperations = new HashSet<Operation> { Operation.Reset } }, capabilities));
+            Error(DriverErrorKind.InvalidArgument, () => factory.InspectOperations(context with
+            {
+                Candidate = Candidate with { Endpoint = new("scpi", "unbound") }
+            }, capabilities));
+            Error(DriverErrorKind.InvalidArgument, () => factory.InspectNumericChannels(context with
+            {
+                Candidate = Candidate with { Endpoint = new("\u00a0scpi", "fixture") }
+            }, capabilities));
+            Require(factory.ExecutionModes.SetEquals([ExecutionMode.Sync, ExecutionMode.WorkerAsync]) &&
+                TdsFixture.Factory(script, true).ExecutionModes.Contains(ExecutionMode.NativeAsync), "Configured execution modes");
+            Require(script.Opens == 0 && script.Events.Count == 0, "Passive inspection used the connector");
+            using (var actual = factory.Open(canCapture ? required : context))
+                Require(actual.Operations.SetEquals(operations), "Passive inspection differed from fresh backend");
+            script.AssertComplete();
+            Require(script.Opens == 1 && script.Closes == 1, "Comparison backend lifetime");
+        }
+        Console.WriteLine("PASS TDS1002 passive inspection parity, input inventory, waveform boundary, and zero-I/O refusal");
+    }
+
     internal static async Task AdmissionAsync()
     {
         var script=FixtureScripts.Create([]);var registry=new DriverRegistry([TdsFixture.Factory(script,false)]);

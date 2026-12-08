@@ -1,29 +1,19 @@
 # Instrument Components Tektronix drivers
 
-Preview release candidate **0.4.0-alpha.2** targets the exact matching SDK. The implementation is unchanged from0.4.0-alpha.1; this candidate refreshes SDK dependency pins. Check the versioned prerelease for actual public availability; hardware remains unvalidated.
+Preview release candidate **0.4.0-alpha.3** targets the matching Instrument Components SDK and adds passive inspection of the TDS1002's initial operations and configured inputs. Check the versioned prerelease for registry availability. Physical hardware verification is pending.
 
-Use the [0.4.0-alpha.2 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.2/docs/releases/0.4.0-alpha.2/INTEGRATION.md) and its public cohort manifest after release gates finish.
+Use the [C# capability migration guide](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.3/docs-site/docs/csharp/extended-capability-migration.md) to compose the driver in a host application. The [development contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
 
-## Published baseline and SDK refresh
-
-Published `0.4.0-alpha.1` provides the capabilities below. The `0.4.0-alpha.2` candidate refreshes the exact matching SDK dependency; use verified CI feeds until its publication. Historical registry installation commands below are explicitly for the historical published0.3 baseline. The [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) describes host composition.
-
-The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty; the original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing. This is documented compatibility, not hardware validation.
-
-The published0.4baseline expands the earlier0.3subsets. The alpha2candidate preserves those implementations and updates the exact matching SDK dependency; publication and hardware validation remain separate gates. The older release tables below describe the baseline, not the expanded development API. See the [development contracts](spec/extended-capabilities.md) for model/option applicability, native commands, recovery and deliberate exclusions.
+The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty. The original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing.
 
 The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode,500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
 
-Independently packaged Rust (`instrument-driver-tektronix`) and .NET (`InstrumentComponents.Drivers.Tektronix`)
-Historical published 0.3 source-derived profiles (0.4.0-alpha.1 is published; alpha2 is the current SDK-refresh candidate). Check registries and the matching release for availability;
-no devices in this library have physical bench validation yet.
-
-## Install the published 0.3 baseline (historical API)
+## Install the alpha.3 candidate once published
 
 ```sh
-cargo add instrument-driver-tektronix@=0.3.0-alpha.1
-dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.3.0-alpha.1]"
+cargo add instrument-driver-tektronix@=0.4.0-alpha.3
+dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.4.0-alpha.3]"
 ```
 
 Use the [complete hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) before connecting equipment. It uses exact public package versions and an in-memory development connector. Select this family's factories explicitly; adding a package never probes or opens hardware. The [release source tag](https://github.com/josh-hemphill/instrument-components-tektronix/tree/driver-v0.3.0-alpha.1) selects the coordinated release once published; the latest branch contains ongoing development.
@@ -113,4 +103,4 @@ An uncertain IO/parse/Device failure or active cancellation quarantines the whol
 
 The 0.3.0-alpha.1 distribution includes the current merged software implementation and uses exact matching SDK dependencies. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
 
-See [procedure feedback controls](spec/procedure-feedback.md) for delayed timebase/position/reset, exact trigger and channel-position boundaries, owned calibrated capture and required migration. These are source additions requiring a future coordinated release; published alpha.2 packages are unchanged.
+See [procedure feedback controls](spec/procedure-feedback.md) for delayed timebase/position/reset, exact trigger and channel-position boundaries, owned calibrated capture and required migration. Check the versioned release for package availability.
