@@ -1,6 +1,6 @@
 # TDS1002 procedure controls
 
-These unreleased changes target the original non-B TDS1002 with commissioned TDS2CM/CMA/CMAX GPIB normal mode and physical probe declarations. Published alpha.2 artifacts remain immutable and do not include them. Software fixtures and manufacturer manuals are the evidence; hardware validation remains pending.
+The published `0.4.0-alpha.3` driver includes these additions for the original TDS1002 with commissioned TDS2CM, TDS2CMA or TDS2CMAX GPIB normal mode and declared physical probe factors. The evidence consists of manufacturer manuals and executable software fixtures. Hardware validation remains pending.
 
 Trigger-level validation uses exact canonical decimal arithmetic against `(-8-position)*scale <= volts <= (8-position)*scale`, selected channel, actual scale/probe/position and non-inverted triggering. It admits exact documented endpoints, including shifted high-probe envelopes, and refuses the immediately outside representable request. Vertical-position bounds use actual BNC scale and exact products; both channels have independent position. Impossible/malformed live replies are typed failures, including very large NR3 values in .NET.
 
