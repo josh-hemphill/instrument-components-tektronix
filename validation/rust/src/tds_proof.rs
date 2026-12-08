@@ -406,14 +406,26 @@ fn passive_inspection() -> Result<()> {
                 Err(e) if e.kind == ErrorKind::InvalidArgument)
             );
         }
+        #[cfg(not(feature = "async"))]
         assert_eq!(
             factory.execution_modes(),
-            BTreeSet::from([ExecutionMode::Sync, ExecutionMode::WorkerAsync])
+            BTreeSet::from([ExecutionMode::Sync])
         );
         #[cfg(feature = "async")]
-        assert!(tds_fixture::factory(&script, true)?
-            .execution_modes()
-            .contains(&ExecutionMode::NativeAsync));
+        {
+            assert_eq!(
+                factory.execution_modes(),
+                BTreeSet::from([ExecutionMode::Sync, ExecutionMode::WorkerAsync])
+            );
+            assert_eq!(
+                tds_fixture::factory(&script, true)?.execution_modes(),
+                BTreeSet::from([
+                    ExecutionMode::Sync,
+                    ExecutionMode::WorkerAsync,
+                    ExecutionMode::NativeAsync
+                ])
+            );
+        }
 
         assert_eq!(script.opens(), 0);
         assert!(script.events().is_empty());
