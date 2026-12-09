@@ -260,6 +260,13 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
                         body => Require(!Bit(body), "Concurrent channel updates are active"));
         }
 
+        private void PeerOff(List<MessageStep> plan)
+        {
+            var peer = channel == AfgChannel.Ch1 ? 2 : 1;
+            Guard(plan, FormattableString.Invariant($":OUTP{peer}:STAT?"), body =>
+                Require(!Bit(body), "Disable the peer output before changing waveform or frequency"));
+        }
+
         private void Vpp(List<MessageStep> plan) => Guard(plan, Source("VOLT:UNIT?"),
             body => Require(ReadUnit(body) == AmplitudeUnit.Vpp, "Select Vpp before programming the voltage envelope"));
 
@@ -345,6 +352,7 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
                         _ => throw Unsupported("Qualified waveforms are sine, square and ramp")
                     };
                     Setup(plan);
+                    PeerOff(plan);
                     Vpp(plan);
                     Guard(plan, shape, body => _ = ReadShape(body));
                     double previous = 0;
@@ -355,12 +363,17 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
                             "Current frequency is outside the requested AFG waveform range");
                     });
                     Complete(plan, $"{Source("FUNC:SHAP")} {ShapeToken(desired)}");
-                    Guard(plan, shape, body => Confirm(ReadShape(body) == desired));
+                    Guard(plan, shape, body =>
+                    {
+                        try { Confirm(ReadShape(body) == desired); }
+                        catch (DriverException error) when (error.Kind == DriverErrorKind.UnsupportedOperation) { Confirm(false); }
+                    });
                     Guard(plan, frequency, body => Confirm(Number(body) == previous));
                     break;
                 case FunctionGeneratorSetFrequencyRequest freq:
                     Range(freq.Hz, 1e-6, MaxFrequency(Shape.Sine));
                     Setup(plan);
+                    PeerOff(plan);
                     Guard(plan, shape, body => Require(freq.Hz <= MaxFrequency(ReadShape(body)),
                         "Frequency exceeds the selected AFG waveform range"));
                     SetNumber(plan, Source("FREQ:FIX"), freq.Hz, Math.Max(5e-7, freq.Hz * 5e-12));
@@ -446,6 +459,8 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
         private void SetAmplitude(List<MessageStep> plan, double value, double tolerance, bool reply)
         {
             Range(value, 0.02, 20);
+            if (reply && Math.Abs(Number(Real(value)) - value) > tolerance)
+                throw Invalid("AFG wire precision exceeds the requested amplitude error");
             Setup(plan);
             Guard(plan, Source("FUNC:SHAP?"), body => _ = ReadShape(body));
             Envelope(plan, value, null);

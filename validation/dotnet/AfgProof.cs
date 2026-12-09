@@ -9,6 +9,9 @@ using Identity = InstrumentComponents.Drivers.DeviceIdentity;
 internal static class AfgProof
 {
     private const string LegacyIdentity = "TEKTRONIX,AFG3022B,C010203,SCPI:99.0 FV:3.2.4";
+    private const string OtherIdentity = "TEKTRONIX,AFG3022B,C040506,SCPI:99.0 FV:3.2.4";
+    private static readonly BusDeviceAddress Physical = new(7);
+    private static readonly BusDeviceAddress NeighborAddress = new(8);
     private const Operation Enable = Operation.CatalogFunctionGeneratorOutputEnable;
     private static readonly DriverSelection LegacySelection = new(DriverId: "tektronix.afg3022b");
     private static readonly MessageCapabilities Qualified = new(BoundedQueries: true, ExclusiveSession: true);
@@ -189,11 +192,135 @@ internal static class AfgProof
         }
     }
 
+    private static DeviceCandidate Neighbor() =>
+        Candidate("gpib-neighbor") with { Identity = new Identity("tektronix", "AFG3022B", "C040506") };
+
+    private static (BusCoordinator Coordinator, BusKey Board, DriverRegistry Registry) Coordinated(Script script, bool native)
+    {
+        var coordinator = new BusCoordinator();
+        var board = new BusKey("afg-proof-gpib", 0);
+        coordinator.RegisterBus(board);
+        AfgBinding[] bindings = [
+            Binding("gpib-primary"),
+            Binding("gpib-alias"),
+            Binding("gpib-neighbor", AfgChannel.Ch1)
+        ];
+        BusBinding[] routes = [
+            new(bindings[0].Endpoint, board, Physical),
+            new(bindings[1].Endpoint, board, Physical),
+            new(bindings[2].Endpoint, board, NeighborAddress)
+        ];
+        var sync = new CoordinatedConnector(script, coordinator, routes);
+        var async = native ? new CoordinatedAsyncConnector(script, coordinator, routes) : null;
+        var factory = new AfgFactory(AfgModel.Afg3022B, bindings, sync, async);
+        return (coordinator, board, new DriverRegistry([factory]));
+    }
+
+    private static void CoordinatedReopen()
+    {
+        var script = new Script([
+            ScriptStep.Query("*IDN?", LegacyIdentity),
+            ScriptStep.Close(),
+            ScriptStep.Query("*IDN?", LegacyIdentity),
+            ScriptStep.Write(":OUTP2:STAT OFF") with { Failure = DriverErrorKind.Timeout },
+            ScriptStep.Close(),
+            ScriptStep.Query("*IDN?", OtherIdentity),
+            ScriptStep.Close(),
+            ScriptStep.Close()
+        ], new(BoundedQueries: true));
+        var (coordinator, board, registry) = Coordinated(script, false);
+        DeviceHandle Open(DeviceCandidate candidate) => registry.Open(candidate, LegacySelection, [Enable]);
+        var primary = Candidate("gpib-primary");
+        var alias = Candidate("gpib-alias");
+        using var first = Open(primary);
+        Error(DriverErrorKind.InvalidArgument, () => Open(alias));
+        Require(script.Opens == 1, "Physical alias reached the host");
+        Require(new FunctionGenerator(first).QueryIdentity().Serial == "C010203", "Physical identity changed");
+        first.Close();
+
+        using var reopened = Open(alias);
+        Error(DriverErrorKind.Timeout, () => reopened.Invoke(Disable));
+        Require(coordinator.NeedsRecovery(board, Physical) && !coordinator.NeedsRecovery(board, NeighborAddress),
+            "Ambiguous write did not isolate physical-device quarantine");
+        reopened.Close();
+
+        using var fenced = Open(primary);
+        var events = script.Events.Count;
+        Error(DriverErrorKind.SessionNeedsRecovery, () => fenced.Invoke(new QueryIdentityRequest()));
+        Require(script.Events.Count == events, "Reopening bypassed the physical-device fence");
+        using var other = Open(Neighbor());
+        Require(new FunctionGenerator(other).QueryIdentity().Serial == "C040506", "Neighboring bus device was blocked");
+        other.Close();
+        fenced.Close();
+        script.AssertComplete();
+        Require(script.Opens == 4 && script.Closes == 4, "Coordinated resource ownership was not released");
+        Console.WriteLine("PASS AFG coordinated physical aliases, resource release, and per-device quarantine across reopen");
+    }
+
+    private static async Task CoordinatedSerialization()
+    {
+        var limit = TimeSpan.FromSeconds(5);
+        var checkpoint = new ScriptCheckpoint();
+        var script = new Script([
+            ScriptStep.Query("*IDN?", LegacyIdentity),
+            ScriptStep.Write(":OUTP2:STAT OFF"),
+            ScriptStep.Query("*OPC?", "1") with { Checkpoint = checkpoint },
+            ScriptStep.Query(":OUTP2:STAT?", "0"),
+            ScriptStep.Query("*IDN?", OtherIdentity),
+            ScriptStep.Close(),
+            ScriptStep.Query("*IDN?", LegacyIdentity),
+            ScriptStep.Close(),
+            ScriptStep.Close()
+        ], new(BoundedQueries: true));
+        var (coordinator, board, registry) = Coordinated(script, true);
+        var primary = Candidate("gpib-primary");
+        var alias = Candidate("gpib-alias");
+        await using var first = await registry.OpenNativeAsync(primary, LegacySelection, [Enable]);
+        await using var second = await registry.OpenNativeAsync(Neighbor(), LegacySelection, [Enable]);
+        var mutation = first.InvokeAsync(Disable);
+        Task<CatalogReply> queued;
+        try
+        {
+            await checkpoint.Entered.WaitAsync(limit);
+            Require(coordinator.Snapshot(board).Active && !mutation.IsCompleted,
+                "AFG was not pending inside a held board transaction");
+            Error(DriverErrorKind.InvalidArgument, () => registry.Open(alias, LegacySelection, [Enable]));
+            queued = second.InvokeAsync(new QueryIdentityRequest());
+            Require(SpinWait.SpinUntil(() => coordinator.Snapshot(board).Pending == 1, limit),
+                "Neighbor did not queue at the shared board");
+            Require(!queued.IsCompleted && script.Events.SequenceEqual(["query:*IDN?", "write::OUTP2:STAT OFF", "query:*OPC?"]),
+                "Neighbor interleaved before AFG readback");
+            Require(script.Opens == 2, "Alias opened its underlying resource during active IO");
+        }
+        finally
+        {
+            checkpoint.Release();
+        }
+
+        await mutation.WaitAsync(limit);
+        var report = await queued.WaitAsync(limit);
+        Require(report.IntoIdentity().Serial == "C040506", "Neighbor returned the wrong physical identity");
+        Require(script.Events.Skip(3).SequenceEqual(["query::OUTP2:STAT?", "query:*IDN?"])
+            && coordinator.Snapshot(board).Pending == 0, "Neighbor did not follow the complete AFG readback");
+        Error(DriverErrorKind.InvalidArgument, () => registry.Open(alias, LegacySelection, [Enable]));
+        await first.CloseAsync();
+        Require(first.ResourceReleaseSnapshot.ResourceTerminal, "Alias test did not wait for actual resource release");
+        using var reopened = registry.Open(alias, LegacySelection, [Enable]);
+        Require(new FunctionGenerator(reopened).QueryIdentity().Serial == "C010203",
+            "Reopened alias did not reach the same physical instrument");
+        reopened.Close();
+        await second.CloseAsync();
+        script.AssertComplete();
+        Require(script.Opens == 3 && script.Closes == 3, "Coordinated native ownership did not release");
+        Console.WriteLine("PASS AFG coordinated native transaction keeps the same-board neighbor behind its complete readback");
+    }
+
     public static void Run()
     {
         FactoryAdmission();
         SafeRefusals();
         AmbiguousMutation();
+        CoordinatedReopen();
         Console.WriteLine("PASS AFG factory admission, passive channel inspection, identity refusals, quarantine and ownership");
     }
 
@@ -254,6 +381,7 @@ internal static class AfgProof
             script.AssertComplete();
             Require(script.Closes == (owns ? 1 : 0), "Native AFG closed the wrong resource");
         }
+        await CoordinatedSerialization();
         Console.WriteLine("PASS AFG native and worker admission, pending post-write cancellation and resource ownership");
     }
 }

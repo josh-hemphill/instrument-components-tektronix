@@ -4,6 +4,13 @@
 
 Tektronix lists **AFG3022B** in Table i of the *AFG3000 Series Arbitrary Function Generators Programmer Manual*, part **077-0743-02**, released August 11, 2015. This audit uses PDF SHA-256 `3437d1422ba673d3c26f6529815d71085308f9b00666f14e1bcd076344e6b8a1`. Page references use the manual’s printed labels. Within the command chapter, the PDF viewer page is the printed page number plus 20. The `*IDN?` description gives the four comma-separated identification fields and an illustrative AFG3021 response. Table i supplies the exact AFG3022B spelling. [Tektronix manual listing](https://www.tek.com/en/function-generator/afg3000-function-generator-manual/afg3000-series) · [Pinned programmer manual](https://download.tek.com/manual/AFG3000-Arbitrary-FunctionGenerator-Programmer-Manual-077074302.pdf)
 
+| Additional Tektronix source | SHA-256 of the cited PDF |
+| --- | --- |
+| [Programmer manual revision -01](https://download.tek.com/manual/AFG3000-Series-Arbitrary-Function-Generator-Programmer-EN_077074301.pdf) | `d4db75caea011f12f19119b362498e41a0e9f6e8d27f1cbd403e5a7711854fcf` |
+| [Specifications and performance verification 077-0691-03](https://download.tek.com/manual/077069103_July_2019.pdf) | `1081ccc19373a1ab4bdf6683af5eefc1e8b86e288e79c7cf5c414a776f1152e6` |
+| [Quick start manual 077-0957-02](https://download.tek.com/manual/077095702_July_2019.pdf) | `3fbe06f8f8a59d5e9f7d58050651f30ffa90c490036ea6882e07deffd6393d44` |
+| [Earlier datasheet 76W-18656-5](https://download.tek.com/datasheet/AFG3000_Series_Arbitrary-Function_Generators_Datasheet_76W-18656-5.pdf) | `f94988267e49e1c760b39220a3aa1e8085d40cd2942dc579c2a1f792d369cebc` |
+
 The [command inventory](afg3022b-commands.csv) indexes every named heading in the detailed Command Descriptions, printed pp. 2-19–2-105. The last heading starts on 2-104. Count one heading for a mnemonic with aliases and optional nodes. Count its set and query forms separately. The family denominator is **144 headings and 241 forms** (97 headings with both forms, 31 set-only, 16 query-only). The two model exclusions give the AFG3022B **142 headings and 238 forms** (96 with both forms, 30 set-only, 16 query-only). The exact-model denominator still includes deferred forms and commands with arguments excluded on this model. This is documentation coverage. Firmware execution remains subject to commissioning. [Command descriptions](https://download.tek.com/manual/AFG3000-Arbitrary-FunctionGenerator-Programmer-Manual-077074302.pdf#page=39)
 
 | Manual list | Count | Reconciliation |

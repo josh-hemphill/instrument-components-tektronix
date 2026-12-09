@@ -41,11 +41,21 @@ internal static class Proof {
         TdsProof.Run();
         await TdsProof.AdmissionAsync();
         await TdsPendingProof.Run();
-        var empty=FixtureScripts.Create([]);var registration=Vendor.Factories(empty);var passive=new DriverRegistry(registration);
+        var empty=FixtureScripts.Create([]);
+        IDriverFactory[] registration = [.. Vendor.Factories(empty),
+            QualifiedAfg("tektronix.afg3022b|C1", empty, false)!,
+            QualifiedAfg("tektronix.afg31022|C2", empty, false)!];
+        var passive=new DriverRegistry(registration);
         foreach(var factory in registration)foreach(var rule in factory.Descriptor.Rules){
             var identity=rule switch {ExactIdentityRule r=>new Identity(r.Manufacturer,r.Model),ExactProductRule r=>new Identity(VendorId:r.VendorId,ProductId:r.ProductId),_=>throw new InvalidOperationException("Expected exact migrated hint")};
             if(passive.Select(Candidate with{Identity=identity}).DriverId!=factory.Descriptor.Id)throw new InvalidOperationException("Identity ambiguity");
         }
+        try
+        {
+            _ = passive.Select(Candidate with { Identity = new Identity("TEKTRONIX", "AFG31022B") });
+            throw new InvalidOperationException("Unverified Tektronix suffix matched a registered factory");
+        }
+        catch (DriverException error) when (error.Kind == DriverErrorKind.DriverNotFound) {}
         if(empty.Opens!=0)throw new InvalidOperationException("Passive selection opened IO");
         for(var mode=0;mode<4;mode++)foreach(var test in GeneratedDrivers.GeneratedCases.Create()){
             var bounded = test.Id.StartsWith("tektronix.afg3022b|", StringComparison.Ordinal)

@@ -2,11 +2,23 @@
 use instrument_api::{catalog::*, *};
 use instrument_driver_tektronix::afg::{Binding, Channel, Commissioning, Factory, Model};
 use instrument_runtime::{DeviceHandle, DriverRegistry, Selection};
-use instrument_scpi::{MessageCapabilities, ScpiFactoryInspection};
+use instrument_scpi::{
+    coordination::{BusBinding, BusCoordinator, BusKey, CoordinatedConnector, DeviceAddress},
+    MessageCapabilities, ScpiFactoryInspection,
+};
 use instrument_testkit::{Script, ScriptStep};
 use std::{collections::BTreeSet, sync::Arc};
 
 const LEGACY_ID: &str = "TEKTRONIX,AFG3022B,C010203,SCPI:99.0 FV:3.2.4";
+const OTHER_ID: &str = "TEKTRONIX,AFG3022B,C040506,SCPI:99.0 FV:3.2.4";
+const PHYSICAL: DeviceAddress = DeviceAddress {
+    primary: 7,
+    secondary: None,
+};
+const NEIGHBOR: DeviceAddress = DeviceAddress {
+    primary: 8,
+    secondary: None,
+};
 const ENABLE: Operation = Operation::Catalog(CatalogOperation::FunctionGeneratorOutputEnable);
 const CLOSE: ScriptStep = ScriptStep::Close(Ok(()));
 
@@ -351,10 +363,240 @@ fn ambiguous_mutation() -> Result<()> {
     Ok(())
 }
 
+fn coordinated() -> Result<(BusCoordinator, BusKey, Vec<Binding>, Vec<BusBinding>)> {
+    let coordinator = BusCoordinator::default();
+    let board = BusKey {
+        provider: "afg-proof-gpib".into(),
+        board: 0,
+    };
+    coordinator.register_bus(board.clone(), None)?;
+    let afg_bindings = vec![
+        binding("gpib-primary", Channel::Ch2),
+        binding("gpib-alias", Channel::Ch2),
+        binding("gpib-neighbor", Channel::Ch1),
+    ];
+    let bus_bindings = afg_bindings
+        .iter()
+        .zip([PHYSICAL, PHYSICAL, NEIGHBOR])
+        .map(|(binding, device)| BusBinding {
+            endpoint: binding.endpoint.clone(),
+            bus: board.clone(),
+            device,
+        })
+        .collect();
+    Ok((coordinator, board, afg_bindings, bus_bindings))
+}
+
+fn neighbor() -> Candidate {
+    let mut selected = candidate("gpib-neighbor", "AFG3022B");
+    selected.identity.serial = Some("C040506".into());
+    selected
+}
+
+fn coordinated_reopen() -> Result<()> {
+    let (coordinator, board, bindings, routes) = coordinated()?;
+    let fixture = Script::new([
+        query("*IDN?", LEGACY_ID),
+        CLOSE,
+        query("*IDN?", LEGACY_ID),
+        ScriptStep::WriteFailure(
+            ":OUTP2:STAT OFF".into(),
+            DriverError::new(ErrorKind::Timeout, "Physical write may have arrived"),
+        ),
+        CLOSE,
+        query("*IDN?", OTHER_ID),
+        CLOSE,
+        CLOSE,
+    ])
+    .with_capabilities(MessageCapabilities {
+        bounded_queries: true,
+        ..MessageCapabilities::default()
+    });
+    let connector =
+        CoordinatedConnector::new(Arc::new(fixture.clone()), coordinator.clone(), routes)?;
+    let factory = Factory::new(Model::Afg3022B, bindings, Arc::new(connector))?;
+    let registry = DriverRegistry::new(vec![Arc::new(factory) as Arc<dyn DriverFactory>])?;
+    let explicit = selection("tektronix.afg3022b");
+    let required = BTreeSet::from([ENABLE]);
+    let open = |candidate: &Candidate| {
+        registry.open(
+            candidate,
+            &explicit,
+            &required,
+            ExecutionMode::Sync,
+            ConnectionOwnership::Owned,
+        )
+    };
+    let primary = candidate("gpib-primary", "AFG3022B");
+    let alias = candidate("gpib-alias", "AFG3022B");
+
+    let first = open(&primary)?;
+    expect_error(open(&alias), ErrorKind::InvalidArgument);
+    assert_eq!(fixture.opens(), 1, "physical alias reached the host");
+    assert_eq!(
+        FunctionGenerator(&first).query_identity()?.serial,
+        "C010203"
+    );
+    first.close(false)?;
+
+    let reopened = open(&alias)?;
+    expect_error(
+        FunctionGenerator(&reopened).output_enable(false),
+        ErrorKind::Timeout,
+    );
+    assert!(coordinator.needs_recovery(&board, PHYSICAL)?);
+    assert!(!coordinator.needs_recovery(&board, NEIGHBOR)?);
+    reopened.close(false)?;
+
+    let fenced = open(&primary)?;
+    let events = fixture.events().len();
+    expect_error(
+        FunctionGenerator(&fenced).query_identity(),
+        ErrorKind::SessionNeedsRecovery,
+    );
+    assert_eq!(
+        fixture.events().len(),
+        events,
+        "reopening bypassed the physical-device fence"
+    );
+    let other = open(&neighbor())?;
+    assert_eq!(
+        FunctionGenerator(&other).query_identity()?.serial,
+        "C040506"
+    );
+    other.close(false)?;
+    fenced.close(false)?;
+    fixture.assert_complete()?;
+    assert_eq!((fixture.opens(), fixture.closes()), (4, 4));
+    println!("PASS AFG coordinated physical aliases, resource release, and per-device quarantine across reopen");
+    Ok(())
+}
+
+#[cfg(feature = "async")]
+async fn coordinated_serialization() -> Result<()> {
+    use instrument_scpi::coordination::CoordinatedAsyncConnector;
+    use instrument_testkit::ScriptCheckpoint;
+    use std::{
+        future::{poll_fn, Future},
+        task::Poll,
+        time::Duration,
+    };
+
+    let (coordinator, board, bindings, routes) = coordinated()?;
+    let checkpoint = ScriptCheckpoint::default();
+    let fixture = Script::new([
+        query("*IDN?", LEGACY_ID),
+        ScriptStep::Write(":OUTP2:STAT OFF".into()),
+        query("*OPC?", "1"),
+        query(":OUTP2:STAT?", "0"),
+        query("*IDN?", OTHER_ID),
+        CLOSE,
+        query("*IDN?", LEGACY_ID),
+        CLOSE,
+        CLOSE,
+    ])
+    .with_capabilities(MessageCapabilities {
+        bounded_queries: true,
+        ..MessageCapabilities::default()
+    })
+    .with_checkpoint(2, checkpoint.clone())?;
+    let sync = CoordinatedConnector::new(
+        Arc::new(fixture.clone()),
+        coordinator.clone(),
+        routes.clone(),
+    )?;
+    let native =
+        CoordinatedAsyncConnector::new(Arc::new(fixture.clone()), coordinator.clone(), routes)?;
+    let factory = Factory::new(Model::Afg3022B, bindings, Arc::new(sync))?
+        .with_native_connector(Arc::new(native));
+    let registry = DriverRegistry::new(vec![Arc::new(factory) as Arc<dyn DriverFactory>])?;
+    let explicit = selection("tektronix.afg3022b");
+    let required = BTreeSet::from([ENABLE]);
+    let owned = ConnectionOwnership::Owned;
+    let primary = candidate("gpib-primary", "AFG3022B");
+    let alias = candidate("gpib-alias", "AFG3022B");
+    let other = neighbor();
+    let first = registry
+        .open_native(&primary, &explicit, &required, owned)
+        .await?;
+    let second = registry
+        .open_native(&other, &explicit, &required, owned)
+        .await?;
+
+    let mut mutation = Box::pin(
+        first.invoke_async(CatalogRequest::FunctionGeneratorOutputEnable { enabled: false }),
+    );
+    tokio::time::timeout(
+        Duration::from_secs(5),
+        poll_fn(|cx| {
+            assert!(mutation.as_mut().poll(cx).is_pending());
+            if checkpoint.entered() {
+                Poll::Ready(())
+            } else {
+                Poll::Pending
+            }
+        }),
+    )
+    .await
+    .expect("AFG did not reach the completion checkpoint");
+    assert!(coordinator.snapshot(&board)?.active);
+
+    expect_error(
+        registry.open(&alias, &explicit, &required, ExecutionMode::Sync, owned),
+        ErrorKind::InvalidArgument,
+    );
+    let mut queued = Box::pin(second.invoke_async(CatalogRequest::QueryIdentity));
+    poll_fn(|cx| {
+        assert!(queued.as_mut().poll(cx).is_pending());
+        Poll::Ready(())
+    })
+    .await;
+    assert_eq!(coordinator.snapshot(&board)?.pending, 1);
+    assert_eq!(
+        fixture.events(),
+        ["query:*IDN?", "write::OUTP2:STAT OFF", "query:*OPC?"]
+    );
+    assert_eq!(
+        fixture.opens(),
+        2,
+        "alias opened the underlying resource during active IO"
+    );
+
+    checkpoint.release();
+    tokio::time::timeout(Duration::from_secs(5), mutation)
+        .await
+        .expect("AFG mutation did not complete")?;
+    let report = tokio::time::timeout(Duration::from_secs(5), queued)
+        .await
+        .expect("neighbor was not admitted")?;
+    assert_eq!(report.into_identity()?.serial, "C040506");
+    assert_eq!(fixture.events()[3..], ["query::OUTP2:STAT?", "query:*IDN?"]);
+    assert_eq!(coordinator.snapshot(&board)?.pending, 0);
+    expect_error(
+        registry.open(&alias, &explicit, &required, ExecutionMode::Sync, owned),
+        ErrorKind::InvalidArgument,
+    );
+
+    first.close(false).await?;
+    assert!(first.resource_release_snapshot().resource_terminal);
+    let reopened = registry.open(&alias, &explicit, &required, ExecutionMode::Sync, owned)?;
+    assert_eq!(
+        FunctionGenerator(&reopened).query_identity()?.serial,
+        "C010203"
+    );
+    reopened.close(false)?;
+    second.close(false).await?;
+    fixture.assert_complete()?;
+    assert_eq!((fixture.opens(), fixture.closes()), (3, 3));
+    println!("PASS AFG coordinated native transaction keeps the same-board neighbor behind its complete readback");
+    Ok(())
+}
+
 pub fn run() -> Result<()> {
     factory_admission()?;
     safe_refusals()?;
     ambiguous_mutation()?;
+    coordinated_reopen()?;
     println!("PASS AFG factory admission, passive channel inspection, identity refusals, quarantine and ownership");
     Ok(())
 }
@@ -451,6 +693,7 @@ pub async fn admission_async() -> Result<()> {
         fixture.assert_complete()?;
         assert_eq!(fixture.closes(), closes);
     }
+    coordinated_serialization().await?;
     println!("PASS AFG native and worker admission, pending post-write cancellation and resource ownership");
     Ok(())
 }

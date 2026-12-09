@@ -474,6 +474,19 @@ impl Core {
         }
     }
 
+    fn peer_off(&self, plan: &mut Plan) {
+        let peer = match self.channel {
+            Channel::Ch1 => 2,
+            Channel::Ch2 => 1,
+        };
+        guard(plan, format!(":OUTP{peer}:STAT?"), |body| {
+            required(
+                !bit(body)?,
+                "Disable the peer output before changing waveform or frequency",
+            )
+        });
+    }
+
     fn vpp(&self, plan: &mut Plan) {
         guard(plan, self.source("VOLT:UNIT?"), |body| {
             required(
@@ -638,6 +651,7 @@ impl Engine for Core {
                     _ => return Err(unsupported("Qualified waveforms are sine, square and ramp")),
                 };
                 self.setup(&mut plan);
+                self.peer_off(&mut plan);
                 self.vpp(&mut plan);
                 guard(&mut plan, shape.clone(), |body| {
                     Shape::read(body)?;
@@ -658,8 +672,10 @@ impl Engine for Core {
                     &mut plan,
                     format!("{} {}", self.source("FUNC:SHAP"), desired.wire()),
                 );
-                guard(&mut plan, shape, move |body| {
-                    confirm(Shape::read(body)? == desired)
+                guard(&mut plan, shape, move |body| match Shape::read(body) {
+                    Ok(observed) => confirm(observed == desired),
+                    Err(error) if error.kind == ErrorKind::UnsupportedOperation => Err(mismatch()),
+                    Err(error) => Err(error),
                 });
                 guard(&mut plan, frequency, move |body| {
                     confirm(number(body)? == *previous.lock().unwrap())
@@ -668,6 +684,7 @@ impl Engine for Core {
             FunctionGeneratorSetFrequency { hz } => {
                 in_range(hz, 1e-6, model.max_frequency(Shape::Sine))?;
                 self.setup(&mut plan);
+                self.peer_off(&mut plan);
                 guard(&mut plan, shape, move |body| {
                     required(
                         hz <= model.max_frequency(Shape::read(body)?),
@@ -696,6 +713,11 @@ impl Engine for Core {
                             "Qualified programming uses Vpp",
                         )?;
                         in_range(maximum_error, 0., 20.)?;
+                        if (number(&real(vpp))? - vpp).abs() > maximum_error {
+                            return Err(invalid(
+                                "AFG wire precision exceeds the requested amplitude error",
+                            ));
+                        }
                         (maximum_error, true)
                     }
                     _ => (0.00005_f64.max(vpp * 0.0005), false),

@@ -136,11 +136,12 @@ fn afg_factory(id: &str, script: &Script, native: bool) -> Result<Option<Arc<dyn
 }
 fn identities() -> Result<()> {
     let script = crate::trusted_script([]);
-    let registry = DriverRegistry::new(driver::sync_factories(
-        Arc::new(script.clone()),
-        &BTreeMap::new(),
-    )?)?;
-    for factory in driver::sync_factories(Arc::new(script.clone()), &BTreeMap::new())? {
+    let mut composed = driver::sync_factories(Arc::new(script.clone()), &BTreeMap::new())?;
+    for id in ["tektronix.afg3022b|C1", "tektronix.afg31022|C2"] {
+        composed.push(afg_factory(id, &script, false)?.unwrap());
+    }
+    let registry = DriverRegistry::new(composed.clone())?;
+    for factory in composed {
         let descriptor = factory.descriptor();
         for rule in &descriptor.rules {
             let identity = match rule {
@@ -172,6 +173,16 @@ fn identities() -> Result<()> {
             );
         }
     }
+    let mut unverified = candidate();
+    unverified.identity.manufacturer = Some("TEKTRONIX".into());
+    unverified.identity.model = Some("AFG31022B".into());
+    assert_eq!(
+        registry
+            .select(&unverified, &Selection::default())
+            .unwrap_err()
+            .kind,
+        ErrorKind::DriverNotFound
+    );
     assert_eq!(script.opens(), 0);
     Ok(())
 }

@@ -38,6 +38,8 @@ def fixture(model, channel):
         q(':SOUR1:FREQ:CONC:STAT?', '0'), q(':SOUR1:VOLT:CONC:STAT?', '0'),
         q(':SOUR2:FREQ:CONC:STAT?', '0'), q(':SOUR2:VOLT:CONC:STAT?', '0'),
     ]
+    peer = f':OUTP{3 - channel}:STAT?'
+    frequency_configure = configure + [q(peer, '0')]
     vpp = q(source + 'VOLT:UNIT?', 'VPP')
     sine = q(source + 'FUNC:SHAP?', 'SIN')
     ramp = q(source + 'FUNC:SHAP?', 'RAMP')
@@ -61,18 +63,26 @@ def fixture(model, channel):
         'kind': 'identity', 'manufacturer': 'TEKTRONIX', 'model': model,
         'serial': 'C012345', 'revision': '1.0',
     })
-    add('SetWaveform', configure + [vpp, sine, oscillator] +
+    add('SetWaveform', frequency_configure + [vpp, sine, oscillator] +
         confirmed(source + 'FUNC:SHAP RAMP', source + 'FUNC:SHAP?', 'RAMP') + [oscillator],
         {'waveform': 'Ramp'})
+    add('SetWaveform', frequency_configure + [vpp, sine, oscillator] +
+        confirmed(source + 'FUNC:SHAP RAMP', source + 'FUNC:SHAP?', 'RAMP') +
+        [q(source + 'FREQ:FIX?', '1001')], {'waveform': 'Ramp'},
+        error='Device', label='ShapeChangedFrequency')
     add('ReadFrequency', continuous + [oscillator], result=quantity(1000, 'Hertz'))
     square_limit = 20_000_000 if modern else 12_500_000
     square_limit_text = '2.00000000000E+07' if modern else '1.25000000000E+07'
     square = q(source + 'FUNC:SHAP?', 'SQU')
-    add('SetFrequency', configure + [square] +
+    add('SetFrequency', frequency_configure + [square] +
         confirmed(source + 'FREQ:FIX ' + square_limit_text, source + 'FREQ:FIX?', str(square_limit)),
         {'hz': square_limit})
-    add('SetFrequency', configure + [square], {'hz': square_limit + 1},
+    add('SetFrequency', frequency_configure + [square], {'hz': square_limit + 1},
         error='UnsupportedOperation', label='SquareFrequencyOutsideModelLimit')
+    add('SetFrequency', configure + [q(peer, '1')], {'hz': 1000},
+        error='UnsupportedOperation', label='PeerOutputPreventsFrequencyChange')
+    add('SetFrequency', frequency_configure + [q(source + 'FUNC:SHAP?', 'HARV')], {'hz': 1000},
+        error='UnsupportedOperation', label='DocumentedHaversineReply')
     add('ReadAmplitude', begin + [q(source + 'VOLT:UNIT?', 'VRMS'), q(source + 'VOLT:AMPL?', '1.25')],
         result=amplitude(1.25, 'Vrms'))
     add('ReadAmplitude', begin + [q(source + 'VOLT:UNIT?', 'DBM'), q(source + 'VOLT:AMPL?', '-4.25')],
@@ -83,6 +93,16 @@ def fixture(model, channel):
     add('ProgramAmplitude', configure + [sine, vpp, live_load, live_offset] + limits +
         confirmed(source + 'VOLT:AMPL 2.00000000000E+00', source + 'VOLT:AMPL?', '2.0'),
         {'value': 2, 'amplitude_unit': 'Vpp', 'maximum_error': 0}, result=amplitude(2, 'Vpp'))
+    add('ProgramAmplitude', [], {'value': 2.000000000000001, 'amplitude_unit': 'Vpp', 'maximum_error': 0},
+        error='InvalidArgument', label='ProgramAmplitudeWireCannotMeetTolerance')
+    add('ProgramAmplitude', configure + [sine, vpp, live_load, live_offset] + limits +
+        confirmed(source + 'VOLT:AMPL 2.00000000000E+00', source + 'VOLT:AMPL?', '2.125'),
+        {'value': 2, 'amplitude_unit': 'Vpp', 'maximum_error': 0.125},
+        result=amplitude(2.125, 'Vpp'), label='ProgramAmplitudeInclusiveReadbackTolerance')
+    add('ProgramAmplitude', configure + [sine, vpp, live_load, live_offset] + limits +
+        confirmed(source + 'VOLT:AMPL 2.00000000000E+00', source + 'VOLT:AMPL?', '2.126'),
+        {'value': 2, 'amplitude_unit': 'Vpp', 'maximum_error': 0.125},
+        error='Device', label='ProgramAmplitudeReadbackOutsideTolerance')
     add('SetAmplitudeUnit', configure +
         confirmed(source + 'VOLT:UNIT VPP', source + 'VOLT:UNIT?', 'VPP'), {'amplitude_unit': 'Vpp'})
     add('ReadOffset', begin + [live_offset], result=quantity(0.5, 'Volt'))
@@ -99,6 +119,8 @@ def fixture(model, channel):
         confirmed(output + 'POL NORM', output + 'POL?', 'NORM'), {'inverted': False}, label='SetNormalPolarity')
     add('ReadRampSymmetry', continuous + [ramp, q(source + 'FUNC:RAMP:SYMM?', '42.3')],
         result=quantity(42.3, 'Percent'))
+    add('ReadRampSymmetry', continuous + [sine],
+        error='UnsupportedOperation', label='SymmetryRequiresRamp')
     add('SetRampSymmetry', configure + [ramp] +
         confirmed(source + 'FUNC:RAMP:SYMM 4.23000000000E+01', source + 'FUNC:RAMP:SYMM?', '42.3'),
         {'percent': 42.3})
@@ -111,6 +133,13 @@ def fixture(model, channel):
         {'enabled': True}, error='UnsupportedOperation', label='AddedSignalPreventsEnable')
     add('OutputEnable', enable_check + [vpp, live_load, q(source + 'VOLT:AMPL?', '10.0'), live_offset] +
         limits, {'enabled': True}, error='UnsupportedOperation', label='PeakEnvelopePreventsEnable')
+    add('OutputEnable', enable_check + [vpp, live_load, live_amplitude, live_offset,
+        q(source + 'VOLT:LIM:LOW?', '-0.4'), q(source + 'VOLT:LIM:HIGH?', '+1.4')],
+        {'enabled': True}, error='UnsupportedOperation', label='TighterLiveLimitsPreventEnable')
+    add('OutputEnable', enable_check + [q(source + 'VOLT:UNIT?', 'VRMS')],
+        {'enabled': True}, error='UnsupportedOperation', label='ExplicitVppRequiredBeforeEnable')
+    add('OutputEnable', enable_check + [vpp, q(output + 'IMP?', '75')],
+        {'enabled': True}, error='UnsupportedOperation', label='UnsupportedLiveLoadPreventsEnable')
     add('SetLoad', [], {'ohms': 75}, error='InvalidArgument', label='UnsupportedOhmsNoTraffic')
     add('SetRampSymmetry', [], {'percent': 42.32},
         error='InvalidArgument', label='InvalidRampGridNoTraffic')
@@ -125,11 +154,30 @@ def fixture(model, channel):
         error='Parse', label='MalformedIdentityPreventsConfiguration')
     add('OutputEnable', begin + confirmed(output + 'STAT OFF', output + 'STAT?', '1'),
         {'enabled': False}, error='Device', label='UnexpectedStateAfterDisable')
+    add('OutputEnable', begin + confirmed(output + 'STAT OFF', output + 'STAT?', 'garbled'),
+        {'enabled': False}, error='Parse', label='MalformedStateAfterDisable')
     add('OutputEnable', begin + [w(output + 'STAT OFF'), q('*OPC?', '0')],
         {'enabled': False}, error='Device', label='CompletionRefusalDoesNotReadBack')
+    cases.append({
+        'id': f'tektronix.{model.lower()}|C{channel}|ApplicationExample',
+        'calls': [
+            {'operation': 'QueryIdentity', 'arguments': {}},
+            {'operation': 'FunctionGeneratorOutputEnable', 'arguments': {'enabled': False}},
+            {'operation': 'FunctionGeneratorSetFrequency', 'arguments': {'hz': 1000}},
+        ],
+        'script': [
+            identity, *begin, *confirmed(output + 'STAT OFF', output + 'STAT?', '0'),
+            *frequency_configure, sine, *confirmed(source + 'FREQ:FIX 1.00000000000E+03',
+                                                   source + 'FREQ:FIX?', '1000'),
+            {'kind': 'close'},
+        ],
+        'expected': {'kind': 'unit'},
+    })
     if modern:
         add('SetFrequency', [identity, q(':SEQC:STAT?', '1')], {'hz': 1000},
             error='UnsupportedOperation', label='AdvancedModePreventsBasicConfiguration')
+        add('SetFrequency', begin + [q(source + 'RMOD?', 'MOD')], {'hz': 1000},
+            error='UnsupportedOperation', label='BasicModulationPreventsContinuousConfiguration')
     else:
         add('SetFrequency', [identity, q(source + 'FREQ:MODE?', 'CW'), q(source + 'BURS:STAT?', '1')],
             {'hz': 1000}, error='UnsupportedOperation', label='BurstPreventsContinuousConfiguration')
