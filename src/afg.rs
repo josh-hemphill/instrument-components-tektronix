@@ -590,7 +590,9 @@ impl Core {
             if reply {
                 confirm((received - value).abs() <= tolerance)?;
             } else {
-                confirm((value - tolerance..=value + tolerance).contains(&received))?;
+                let lower = (value - tolerance).next_down();
+                let upper = (value + tolerance).next_up();
+                confirm((lower..=upper).contains(&received))?;
             }
             Ok(reply.then_some(CatalogReply::Amplitude(AmplitudeReading {
                 value: received,

@@ -97,8 +97,10 @@ and unit behavior is pending.
 Numeric setters emit 12 significant decimal digits in scientific
 notation. These are software comparison limits for instrument-reported
 settings. Electrical tolerance and calibration require measurements.
-Ordinary checked settings use an inclusive interval computed around the
-requested value. `ProgramAmplitude` uses the pinned SDK's binary64
+Ordinary checked settings use an inclusive interval around the requested
+value. Expand each binary64 endpoint outward by one adjacent
+representable value to accommodate arithmetic rounding at that endpoint.
+`ProgramAmplitude` uses the pinned SDK's binary64
 absolute-difference rule and returns the actual reported value. A decimal
 difference that appears equal to the requested tolerance can exceed it in
 binary64. For example, a reported 2.1 Vpp does not satisfy a 0.1 Vpp

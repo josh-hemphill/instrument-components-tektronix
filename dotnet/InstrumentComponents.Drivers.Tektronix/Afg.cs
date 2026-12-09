@@ -329,7 +329,7 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
             {
                 var read = Number(body.Trim());
                 Confirm(reply ? Math.Abs(read - value) <= tolerance
-                    : read >= value - tolerance && read <= value + tolerance);
+                    : read >= Math.BitDecrement(value - tolerance) && read <= Math.BitIncrement(value + tolerance));
                 return reply ? new CatalogReply.Amplitude(new(read, AmplitudeUnit.Vpp)) : null;
             }));
         }

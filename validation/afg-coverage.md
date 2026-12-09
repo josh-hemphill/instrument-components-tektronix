@@ -1,6 +1,6 @@
 # Qualified AFG acceptance
 
-The shared oracle contains 226 scenarios across both models and both
+The shared oracle contains 238 scenarios across both models and both
 commissioned channels. Its expected traffic derives from the two Tektronix
 manuals and the commissioned subset in [the AFG guide](../spec/afg/README.md).
 The following suffixes follow `tektronix.afg3022b|C1|`, `...|C2|`,
@@ -10,7 +10,7 @@ The following suffixes follow `tektronix.afg3022b|C1|`, `...|C2|`,
 | --- | --- |
 | Exact identity and passive admission | `QueryIdentity`, `UnverifiedIdentityPreventsConfiguration`, `MalformedIdentityPreventsConfiguration`; direct proofs for supplied serial, explicit selection, known conflicting metadata, duplicate endpoint, wrong/undefined binding, ownership, undeclared capabilities, max-body capacity, and usable sessions after complete guards. Both qualified models register alongside the legacy family in each runner's passive identity proof. |
 | Basic and continuous | Modern `AdvancedModePreventsBasicConfiguration` and `BasicModulationPreventsContinuousConfiguration`. Legacy `BurstPreventsContinuousConfiguration`; all positive legacy transcripts exercise fixed frequency and the six modulation/burst checks. |
-| Waveform and frequency | `SetWaveform`, `SetSineWaveform`, `SetSquareWaveform`, `CurrentFrequencyPreventsTargetWaveform`, `ShapeChangedFrequency`, `ReadFrequency`, `SetFrequency`, `SquareFrequencyOutsideModelLimit`, `DocumentedHaversineReply`, `InvalidFrequencyNoTraffic`. Shape-change or readback failures send no recovery command. |
+| Waveform and frequency | `SetWaveform`, `SetSineWaveform`, `SetSquareWaveform`, `CurrentFrequencyPreventsTargetWaveform`, `ShapeChangedFrequency`, `ReadFrequency`, `SetFrequency`, `SquareFrequencyOutsideModelLimit`, `FrequencyAllowsLowerQuantizationBoundary`, `FrequencyAllowsUpperQuantizationBoundary`, `FrequencyRejectsBeyondQuantizationBoundary`, `DocumentedHaversineReply`, `InvalidFrequencyNoTraffic`. Shape-change or readback failures send no recovery command. |
 | Output gating and channel independence | `LiveOutputPreventsConfiguration`, `PeerOutputPreventsFrequencyChange`, `PeerCouplingPreventsConfiguration`; the shared setup checks both channels' voltage and frequency concurrency. |
 | Units, amplitude, offset | `ReadAmplitude`, `ReadDbm`, `SetAmplitude`, `ProgramAmplitude`, `ProgramAmplitudeWireCannotMeetTolerance`, `ProgramAmplitudeValuePrecedesUnitValidation`, `ProgramAmplitudeInclusiveReadbackTolerance`, `ProgramAmplitudeReadbackOutsideTolerance`, `ProgramAmplitudeUsesSdkBinaryTolerance`, `SetAmplitudeUnit`, `ReadOffset`, `SetOffset`, `OffsetIncludesRoundedReadbackBoundary`. |
 | Load, polarity and ramp | `SetLoad`, `Set50Ohms`, `LoadRequiresVpp`, `UnsupportedOhmsNoTraffic`, `SetOutputInverted`, `SetNormalPolarity`, `ReadRampSymmetry`, `SymmetryRequiresRamp`, `SetRampSymmetry`, `InvalidRampGridNoTraffic`. |

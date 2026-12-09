@@ -85,6 +85,14 @@ def fixture(model, channel):
     add('SetFrequency', frequency_configure + [square] +
         confirmed(source + 'FREQ:FIX ' + square_limit_text, source + 'FREQ:FIX?', str(square_limit)),
         {'hz': square_limit})
+    for label, response, error in [
+        ('FrequencyAllowsLowerQuantizationBoundary', '1E-6', None),
+        ('FrequencyAllowsUpperQuantizationBoundary', '2E-6', None),
+        ('FrequencyRejectsBeyondQuantizationBoundary', '2.001E-6', 'Device'),
+    ]:
+        add('SetFrequency', frequency_configure + [sine] +
+            confirmed(source + 'FREQ:FIX 1.50000000000E-06', source + 'FREQ:FIX?', response),
+            {'hz': 0.0000015}, label=label, error=error)
     add('SetFrequency', frequency_configure + [square], {'hz': square_limit + 1},
         error='UnsupportedOperation', label='SquareFrequencyOutsideModelLimit')
     add('SetFrequency', configure + [q(peer, '1')], {'hz': 1000},
