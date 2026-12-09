@@ -1,0 +1,145 @@
+command,manual_page,pdf_page,functional_group,write_disposition,query_disposition,query_side_effect,manual_syntax,interpretation_or_applicability
+ABORt,2-19,39,Trigger,Deferred — Disruptive administration,,,ABORt,Initializes current trigger-system parameters and resets all trigger sequences.
+AFGControl:CSCopy,2-19,39,AFG Control,Deferred — Channel transfer and coupling,,,"AFGControl:CSCopy{CH1|CH2},{CH1|CH2}","Requires two channels, supported by AFG3022B (2-19)."
+*CAL?,2-20,40,Calibration and Diagnostic,,Deferred — Service operation,Performs internal calibration.,*CAL?,Query runs internal calibration (2-20).
+CALibration[:ALL],2-20,40,Calibration and Diagnostic,Deferred — Service operation,Deferred — Service operation,Performs internal calibration.,CALibration[:ALL] / CALibration[:ALL]?,Both forms run internal calibration (2-20–2-21).
+*CLS,2-21,41,Status,Deferred — Status and event handling,,,*CLS,
+DIAGnostic[:ALL],2-22,42,Calibration and Diagnostic,Deferred — Service operation,Deferred — Service operation,Performs and reports self-test.,DIAGnostic[:ALL] / DIAGnostic[:ALL]?,Both forms run a self-test (2-22).
+DISPlay:BRIGHtness,2-22,42,Display,Excluded by model,Excluded by model,,DISPlay:BRIGHtness {|MINimum|MAXimum} / DISPlay:BRIGHtness? [MINimum|MAXimum],AFG3000C series only (2-23)
+DISPlay:CONTrast,2-23,43,Display,Deferred — Front panel administration,Deferred — Front panel administration,,DISPlay:CONTrast {<contrast>|MINimum|MAXimum} / DISPlay:CONTrast?,Documented for the AFG3000 and AFG3000B series (2-23).
+DISPlay:SAVer:IMMediate,2-24,44,Display,Deferred — Front panel administration,,,DISPlay:SAVer:IMMediate,
+DISPlay:SAVer[:STATe],2-24,44,Display,Deferred — Front panel administration,Deferred — Front panel administration,,DISPlay:SAVer[:STATe] {ON|OFF|<NR1>} / DISPlay:SAVer[:STATe]?,
+DISPlay[:WINDow]:TEXT[:DATA],2-25,45,Display,Deferred — Front panel administration,Deferred — Front panel administration,,DISPlay[:WINDow]:TEXT[:DATA] <string> / DISPlay[:WINDow]:TEXT[:DATA]?,
+DISPlay[:WINDow]:TEXT:CLEar,2-25,45,Display,Deferred — Front panel administration,,,DISPlay[:WINDow]:TEXT:CLEar,
+*ESE,2-26,46,Status,Deferred — Status and event handling,Deferred — Status and event handling,,*ESE <bit_value> / *ESE?,
+*ESR?,2-27,47,Status,,Deferred — Status and event handling,Reads and clears event register.,*ESR?,Reading clears the standard event status register (2-27).
+HCOPy:SDUMp[:IMMediate],2-27,47,Screen copy,Deferred — Instrument storage and front panel,,,HCOPy:SDUMp[:IMMediate],
+*IDN?,2-28,48,System,,Catalog or internal verification,,*IDN?,
+MEMory:STATe:DELete,2-28,48,Memory,Deferred — Instrument settings memory,,,MEMory:STATe:DELete {0|1|2|3|4},
+MEMory:STATe:LOCK,2-29,49,Memory,Deferred — Instrument settings memory,Deferred — Instrument settings memory,,"MEMory:STATe:LOCK {1|2|3|4},{ON|OFF|<NR1>} / MEMory:STATe:LOCK? {1|2|3|4}",
+MEMory:STATe:RECall:AUTo,2-29,49,Memory,Deferred — Instrument settings memory,Deferred — Instrument settings memory,,MEMory:STATe:RECall:AUTo {ON|OFF|<NR1>} / MEMory:STATe:RECall:AUTo?,
+MEMory:STATe:VALid?,2-30,50,Memory,,Deferred — Instrument settings memory,,MEMory:STATe:VALid?          {0|1|2|3|4},
+MMEMory:CATalog?,2-30,50,Mass Memory,,Deferred — Instrument filesystem,,MMEMory:CATalog?,
+MMEMory:CDIRectory,2-31,51,Mass Memory,Deferred — Instrument filesystem,Deferred — Instrument filesystem,,MMEMory:CDIRectory [<directory_name>] / MMEMory:CDIRectory?,
+MMEMory:DELete,2-32,52,Mass Memory,Deferred — Instrument filesystem,,,MMEMory:DELete <file_name>,
+MMEMory:LOAD:STATe,2-32,52,Mass Memory,Deferred — Instrument filesystem,,,"MMEMory:LOAD:STATe {0|1|2|3|4},<file_name>",
+MMEMory:LOAD:TRACe,2-33,53,Mass Memory,Deferred — Instrument filesystem,,,"MMEMory:LOAD:TRACe EMEMory|EMEMory[1]|EMEMory2,<file_name>",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+MMEMory:LOCK[:STATe],2-33,53,Mass Memory,Deferred — Instrument filesystem,Deferred — Instrument filesystem,,"MMEMory:LOCK[:STATe] <file_name>,{ON|OFF|<NR1>} / MMEMory:LOCK[:STATe]<file_name>?",
+MMEMory:MDIRectory,2-34,54,Mass Memory,Deferred — Instrument filesystem,,,MMEMory:MDIRectory <directory_name>,
+MMEMory:STORe:STATe,2-34,54,Mass Memory,Deferred — Instrument filesystem,,,"MMEMory:STORe:STATe {0|1|2|3|4},<file_name>",
+MMEMory:STORe:TRACe,2-35,55,Mass Memory,Deferred — Instrument filesystem,,,"MMEMory:STORe:TRACe EMEMory[1]|EMEMory2,<file_name>",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+*OPC,2-35,55,Synchronization,Deferred — Synchronization and event handling,Internal guard or completion only,Waits for pending OPC operations.,*OPC / *OPC?,
+*OPT?,2-36,56,System,,Deferred — Instrument administration,,*OPT?,
+OUTPut[1|2]:IMPedance,2-36,56,Output,Catalog or internal verification,Catalog or internal verification,,OUTPut[1|2]:IMPedance {<ohms>|INFinity|MINimum|MAXimum} / OUTPut[1|2]:IMPedance?,Catalog uses the commissioned subset; see README.
+OUTPut[1|2]:POLarity,2-37,57,Output,Catalog or internal verification,Catalog or internal verification,,OUTPut[1|2]:POLarity {NORMal|INVerted} / OUTPut[1|2]:POLarity?,Catalog uses the commissioned subset; see README.
+OUTPut[1|2][:STATe],2-37,57,Output,Catalog or internal verification,Catalog or internal verification,,OUTPut[1|2][:STATe] {ON|OFF|<NR1>} / OUTPut[1|2][:STATe]?,Catalog uses the commissioned subset; see README.
+OUTPut:TRIGger:MODE,2-38,58,Output,Deferred — Output and trigger routing,Deferred — Output and trigger routing,,OUTPut:TRIGger:MODE {TRIGger|SYNC} / OUTPut:TRIGger:MODE?,
+*PSC,2-39,59,Status,Deferred — Status and event handling,Deferred — Status and event handling,,*PSC <NR1> / *PSC?,
+*RCL,2-39,59,Memory,Deferred — Instrument settings memory,,,*RCL {0|1|2|3|4},
+*RST,2-40,60,System,Deferred — Instrument administration,,,*RST,
+*SAV,2-40,60,Memory,Deferred — Instrument settings memory,,,*SAV {0|1|2|3|4},
+[SOURce[1|2]]:AM[:DEPTh],2-41,61,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:AM[:DEPTh] {<depth>|MINimum|MAXimum} / [SOURce[1|2]]:AM[:DEPTh]?,
+[SOURce[1|2]]:AM:INTernal:FREQuency,2-41,61,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:AM:INTernal:FREQuency / {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:AM:INTernal:FREQuency?,
+[SOURce[1|2]]:AM:INTernal:FUNCtion,2-42,62,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:AM:INTernal:FUNCtion / {SINusoid|SQUare|TRIangle|RAMP |NRAMp|PRNoise| / USER[1]|USER2|USER3|USER4|EMEMory[1]|EMEMory2|EFILe} / [SOURce[1|2]]:AM:INTernal:FUNCtion?,AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+[SOURce[1|2]]:AM:INTernal:FUNCtion:EFILe,2-43,63,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:AM:INTernal:FUNCtion:EFILe <file_name> / [SOURce[1|2]]:AM:INTernal:FUNCtion:EFILe?,
+[SOURce[1|2]]:AM:SOURce,2-43,63,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:AM:SOURce [INTernal|EXTernal] / [SOURce[1|2]]:AM:SOURce?,
+[SOURce[1|2]]:AM:STATe,2-44,64,Source,Deferred — Modulation programming,Internal guard or completion only,,[SOURce[1|2]]:AM:STATe {ON|OFF|<NR1>} / [SOURce[1|2]]:AM:STATe?,
+[SOURce[1|2]]:BURSt:MODE,2-44,64,Source,Deferred — Burst programming,Deferred — Burst programming,,[SOURce[1|2]]:BURSt:MODE {TRIGgered|GATed} / [SOURce[1|2]]:BURSt:MODE?,
+[SOURce[1|2]]:BURSt:NCYCles,2-45,65,Source,Deferred — Burst programming,Deferred — Burst programming,,[SOURce[1|2]]:BURSt:NCYCles {<cycles>|INFinity|MINimum| MAXimum} / [SOURce[1|2]]:BURSt:NCYCles?,
+[SOURce[1|2]]:BURSt[:STATe],2-46,66,Source,Deferred — Burst programming,Internal guard or completion only,,[SOURce[1|2]]:BURSt[:STATe] {ON|OFF|<NR1>} / [SOURce[1|2]]:BURSt[:STATe]?,
+[SOURce[1|2]]:BURSt:TDELay,2-46,66,Source,Deferred — Burst programming,Deferred — Burst programming,,[SOURce[1|2]]:BURSt:TDELay {<delay>|MINimum|MAXimum} / [SOURce[1|2]]:BURSt:TDELay?,
+[SOURce[1|2]]:COMBine:FEED,2-47,67,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:COMBine:FEED [“NOISe”|“EXTernal”|“BOTH”|“”] / [SOURce[1|2]]:COMBine:FEED?,AFG3022B accepts internal noise or disabled; external/BOTH restricted to AFG3100/3200 CH1 (2-47).
+[SOURce[1|2]]:FM[:DEViation],2-48,68,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FM[:DEViation] {<deviation>|MINimum|MAXimum} / [SOURce[1|2]]:FM[:DEViation]?,
+[SOURce[1|2]]:FM:INTernal:FREQuency,2-48,68,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FM:INTernal:FREQuency / {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FM:INTernal:FREQuency?,
+[SOURce[1|2]]:FM:INTernal:FUNCtion,2-49,69,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FM:INTernal:FUNCtion / {SINusoid|SQUare|TRIangle| RAMP| NRAMp| PRNoise| USER[1]| / USER2|USER3|USER4|EMEMory[1]|EMEMory2|EFILe} / [SOURce[1|2]]:FM:INTernal:FUNCtion?,AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+[SOURce[1|2]]:FM:INTernal:FUNCtion:EFILe,2-50,70,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FM:INTernal:FUNCtion:EFILe <file_name> / [SOURce[1|2]]:FM:INTernal:FUNCtion:EFILe?,
+[SOURce[1|2]]:FM:SOURce,2-50,70,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FM:SOURce [INTernal|EXTernal] / [SOURce[1|2]]:FM:SOURce?,
+[SOURce[1|2]]:FM:STATe,2-51,71,Source,Deferred — Modulation programming,Internal guard or completion only,,[SOURce[1|2]]:FM:STATe {ON|OFF|<NR1>} / [SOURce[1|2]]:FM:STATe?,
+[SOURce[1|2]]:FREQuency:CENTer,2-51,71,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:FREQuency:CENTer {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FREQuency:CENTer?,
+[SOURce[1|2]]:FREQuency:CONCurrent[:STATe],2-52,72,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:FREQuency:CONCurrent[:STATe] {ON|OFF|<NR1>} / [SOURce[1|2]]:FREQuency:CONCurrent[:STATe]?,"Requires two channels, can mirror writes across channels (2-52)."
+[SOURce[1|2]]:FREQuency[:CW|:FIXed],2-53,73,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:FREQuency[:CW|:FIXed] / {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FREQuency[:CW|:FIXed]?,Catalog uses the commissioned subset; see README. Valid outside Sweep; range depends on waveform and mode (2-53).
+[SOURce[1|2]]:FREQuency:MODE,2-53,73,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:FREQuency:MODE {CW|FIXed|SWEep} / [SOURce[1|2]]:FREQuency:MODE?,
+[SOURce[1|2]]:FREQuency:SPAN,2-54,74,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:FREQuency:SPAN {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FREQuency:SPAN,Query syntax line omits the question mark; command prose and Appendix A explicitly document a query.
+[SOURce[1|2]]:FREQuency:STARt,2-55,75,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:FREQuency:STARt {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FREQuency:STARt?,
+[SOURce[1|2]]:FREQuency:STOP,2-55,75,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:FREQuency:STOP {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FREQuency:STOP?,
+[SOURce[1|2]]:FSKey[:FREQuency],2-56,76,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FSKey[:FREQuency] {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:FSKey[:FREQuency]?,
+[SOURce[1|2]]:FSKey:INTernal:RATE,2-57,77,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FSKey:INTernal:RATE {<rate>|MINimum|MAXimum} / [SOURce[1|2]]:FSKey:INTernal:RATE?,
+[SOURce[1|2]]:FSKey:SOURce,2-57,77,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:FSKey:SOURce [INTernal|EXTernal] / [SOURce[1|2]]:FSKey:SOURce?,
+[SOURce[1|2]]:FSKey:STATe,2-58,78,Source,Deferred — Modulation programming,Internal guard or completion only,,[SOURce[1|2]]:FSKey:STATe {ON|OFF|<NR1>} / [SOURce[1|2]]:FSKey:STATe?,
+[SOURce[1|2]]:FUNCtion:EFILe,2-58,78,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:FUNCtion:EFILe <file_name> / [SOURce[1|2]]:FUNCtion:EFILe?,
+[SOURce[1|2]]:FUNCtion:RAMP:SYMMetry,2-59,79,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:FUNCtion:RAMP:SYMMetry / {<symmetry>|MINimum|MAXimum} / [SOURce[1|2]]:FUNCtion:RAMP:SYMMetry?,Catalog uses the commissioned subset; see README.
+[SOURce[1|2]]:FUNCtion[:SHAPe],2-59,79,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:FUNCtion[:SHAPe] {SINusoid|SQUare|PULSe|RAMP / |PRNoise|DC|SINC|GAUSsian|LORentz|ERISe|EDECay| / HAVersine|USER[1]|USER2|USER3|USER4|EMEMory[1]|EMEMory2|EFILe} / [SOURce[1|2]]:FUNCtion[:SHAPe]?,Catalog uses the commissioned subset; see README. AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+[SOURce[1|2]]:PHASe[:ADJust],2-60,80,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:PHASe[:ADJust] {<phase>|MINimum|MAXimum} / [SOURce[1|2]]:PHASe[:ADJust]?,Unavailable for DC/noise/pulse (2-61).
+[SOURce[1|2]]:PHASe:INITiate,2-61,81,Source,Deferred — Generator state extension,,,[SOURce[1|2]]:PHASe:INITiate,Requires two channels; channel suffix selects same global operation (2-61).
+[SOURce[1|2]]:PM[:DEViation],2-62,82,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PM[:DEViation] {<deviation>|MINimum|MAXimum} / [SOURce[1|2]]:PM[:DEViation]?,
+[SOURce[1|2]]:PM:INTernal:FREQuency,2-62,82,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PM:INTernal:FREQuency / {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:PM:INTernal:FREQuency?,
+[SOURce[1|2]]:PM:INTernal:FUNCtion,2-63,83,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PM:INTernal:FUNCtion / {SINusoid|SQUare|TRIangle| RAMP|NRAMp|PRNoise| / USER[1]|USER2|USER3|USER4|EMEMory[1]|EMEMory2|EFILe} / [SOURce[1|2]]:PM:INTernal:FUNCtion?,AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+[SOURce[1|2]]:PM:INTernal:FUNCtion:EFILe,2-64,84,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PM:INTernal:FUNCtion:EFILe <file_name> / [SOURce[1|2]]:PM:INTernal:FUNCtion:EFILe?,
+[SOURce[1|2]]:PM:SOURce,2-64,84,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PM:SOURce [INTernal|EXTernal] / [SOURce[1|2]]:PM:SOURce?,
+[SOURce[1|2]]:PM:STATe,2-65,85,Source,Deferred — Modulation programming,Internal guard or completion only,,[SOURce[1|2]]:PM:STATe {ON|OFF|<NR1>} / [SOURce[1|2]]:PM:STATe?,
+SOURce<3|4>:POWer[:LEVel][:IMMediate][:AMPLitude],2-65,85,Source,Deferred — Generator state extension,Deferred — Generator state extension,,SOURce<3|4>:POWer[:LEVel][:IMMediate][:AMPLitude] / {<percent>|MINimum|MAXimum} / SOURce<3|4>:POWer[:LEVel][:IMMediate][:AMPLitude]?,SOURce3/4 address noise add on CH1/CH2; these are not output channels (2-65).
+[SOURce[1|2]]:PULSe:DCYCle,2-66,86,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:DCYCle {<percent>|MINimum|MAXimum} / [SOURce[1|2]]:PULSe:DCYCle?,
+[SOURce[1|2]]:PULSe:DELay,2-67,87,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:DELay {<delay>|MINimum|MAXimum} / [SOURce[1|2]]:PULSe:DELay?,
+[SOURce[1|2]]:PULSe:HOLD,2-68,88,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:HOLD {WIDTh|DUTY} / [SOURce[1|2]]:PULSe:HOLD?,
+[SOURce[1|2]]:PULSe:PERiod,2-68,88,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:PERiod {<period>|MINimum|MAXimum} / [SOURce[1|2]]:PULSe:PERiod?,
+[SOURce[1|2]]:PULSe:TRANsition[:LEADing],2-69,89,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:TRANsition[:LEADing] {<seconds>|MINimum| / MAXimum} / [SOURce[1|2]]:PULSe:TRANsition[:LEADing]?,
+[SOURce[1|2]]:PULSe:TRANsition:TRAiling,2-69,89,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:TRANsition:TRAiling {<seconds>|MINimum| / MAXimum} / [SOURce[1|2]]:PULSe:TRANsition:TRAiling?,
+[SOURce[1|2]]:PULSe:WIDTh,2-70,90,Source,Deferred — Pulse geometry,Deferred — Pulse geometry,,[SOURce[1|2]]:PULSe:WIDTh {<seconds>|MINimum|MAXimum} / [SOURce[1|2]]:PULSe:WIDTh?,Programmer and 077-0691-03 technical reference p.13 specify 16 ns; older 76W-18656-5 datasheet p.2 says 30 ns. Duty and transition coupling also apply.
+[SOURce[1|2]]:PWM:INTernal:FREQuency,2-71,91,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PWM:INTernal:FREQuency / {<frequency>|MINimum|MAXimum} / [SOURce[1|2]]:PWM:INTernal:FREQuency?,
+[SOURce[1|2]]:PWM:INTernal:FUNCtion,2-71,91,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PWM:INTernal:FUNCtion {SINusoid|SQUare|TRIangle / |RAMP|NRAMp|PRNoise|USER[1]|USER2|USER3|USER4|EMEMory[1]|EMEMory2|EFILe} / [SOURce[1|2]]:PWM:INTernal:FUNCtion?,AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+[SOURce[1|2]]:PWM:INTernal:FUNCtion:EFILe,2-72,92,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PWM:INTernal:FUNCtion:EFILe <file_name> / [SOURce[1|2]]:PWM:INTernal:FUNCtion:EFILe?,
+[SOURce[1|2]]:PWM:SOURce,2-73,93,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PWM:SOURce [INTernal|EXTernal] / [SOURce[1|2]]:PWM:SOURce?,
+[SOURce[1|2]]:PWM:STATe,2-73,93,Source,Deferred — Modulation programming,Internal guard or completion only,,[SOURce[1|2]]:PWM:STATe {ON|OFF|<NR1>} / [SOURce[1|2]]:PWM:STATe?,
+[SOURce[1|2]]:PWM[:DEViation]:DCYCle,2-74,94,Source,Deferred — Modulation programming,Deferred — Modulation programming,,[SOURce[1|2]]:PWM[:DEViation]:DCYCle / {<percent>|MINimum|MAXimum} / [SOURce[1|2]]:PWM[:DEViation]:DCYCle?,
+[SOURce]:ROSCillator:SOURce,2-75,95,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce]:ROSCillator:SOURce {INTernal|EXTernal} / [SOURce]:ROSCillator:SOURce?,
+[SOURce[1|2]]:SWEep:HTIMe,2-75,95,Source,Deferred — Sweep programming,Deferred — Sweep programming,,[SOURce[1|2]]:SWEep:HTIMe {<seconds>|MINimum|MAXimum} / [SOURce[1|2]]:SWEep:HTIMe?,
+[SOURce[1|2]]:SWEep:MODE,2-76,96,Source,Deferred — Sweep programming,Deferred — Sweep programming,,[SOURce[1|2]]:SWEep:MODE {AUTO|MANual} / [SOURce[1|2]]:SWEep:MODE?,
+[SOURce[1|2]]:SWEep:RTIMe,2-76,96,Source,Deferred — Sweep programming,Deferred — Sweep programming,,[SOURce[1|2]]:SWEep:RTIMe {<seconds>|MINimum|MAXimum} / [SOURce[1|2]]:SWEep:RTIMe?,
+[SOURce[1|2]]:SWEep:SPACing,2-77,97,Source,Deferred — Sweep programming,Deferred — Sweep programming,,[SOURce[1|2]]:SWEep:SPACing {LINear|LOGarithmic} / [SOURce[1|2]]:SWEep:SPACing?,
+[SOURce[1|2]]:SWEep:TIME,2-78,98,Source,Deferred — Sweep programming,Deferred — Sweep programming,,[SOURce[1|2]]:SWEep:TIME {<seconds>|MINimum|MAXimum} / [SOURce[1|2]]:SWEep:TIME?,
+[SOURce[1|2]]:VOLTage:CONCurrent[:STATe],2-78,98,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:VOLTage:CONCurrent[:STATe] {ON|OFF|<NR1>} / [SOURce[1|2]]:VOLTage:CONCurrent[:STATe]?,"Requires two channels, can mirror writes across channels (2-78)."
+[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:HIGH,2-79,99,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:HIGH / {<voltage>|MINimum|MAXimum} / [SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:HIGH?,
+[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:LOW,2-80,100,Source,Deferred — Generator state extension,Deferred — Generator state extension,,[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:LOW / {<voltage>|MINimum| MAXimum} / [SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:LOW?,
+[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:OFFSet,2-80,100,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:OFFSet / {<voltage>|MINimum|MAXimum} / [SOURce[1|2]]:VOLTage[:LEVel][:IMMediate]:OFFSet?,Catalog uses the commissioned subset; see README.
+[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate][:AMPLitude],2-81,101,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:VOLTage[:LEVel][:IMMediate][:AMPLitude] / {<amplitude>|MINimum|MAXimum} / [SOURce[1|2]]:VOLTage[:LEVel][:IMMediate][:AMPLitude]?,Catalog uses the commissioned subset; see README.
+[SOURce[1|2]]:VOLTage:LIMit:HIGH,2-82,102,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:VOLTage:LIMit:HIGH {<voltage>|MINimum|MAXimum} / [SOURce[1|2]]:VOLTage:LIMit:HIGH?,
+[SOURce[1|2]]:VOLTage:LIMit:LOW,2-82,102,Source,Deferred — Generator state extension,Internal guard or completion only,,[SOURce[1|2]]:VOLTage:LIMit:LOW {<voltage>|MINimum|MAXimum} / [SOURce[1|2]]:VOLTage:LIMit:LOW?,
+[SOURce[1|2]]:VOLTage:UNIT,2-83,103,Source,Catalog or internal verification,Catalog or internal verification,,[SOURce[1|2]]:VOLTage:UNIT {VPP|VRMS|DBM} / [SOURce[1|2]]:VOLTage:UNIT?,Catalog uses the commissioned subset; see README.
+*SRE,2-84,104,Status,Deferred — Status and event handling,Deferred — Status and event handling,,*SRE <bit_value> / *SRE?,
+STATus:OPERation:CONDition?,2-85,105,Status,,Deferred — Status and event handling,,STATus:OPERation:CONDition?,
+STATus:OPERation:ENABle,2-85,105,Status,Deferred — Status and event handling,Deferred — Status and event handling,,STATus:OPERation:ENABle <bit_value> / STATus:OPERation:ENABle?,
+STATus:OPERation[:EVENt]?,2-86,106,Status,,Deferred — Status and event handling,Reads and clears event register.,STATus:OPERation[:EVENt]?,Reading clears the operation event register.
+STATus:PRESet,2-86,106,Status,Deferred — Status and event handling,,,STATus:PRESet,
+STATus:QUEStionable:CONDition?,2-86,106,Status,,Deferred — Status and event handling,,STATus:QUEStionable:CONDition?,
+STATus:QUEStionable:ENABle,2-87,107,Status,Deferred — Status and event handling,Deferred — Status and event handling,,STATus:QUEStionable:ENABle <bit_value> / STATus:QUEStionable:ENABle?,
+STATus:QUEStionable[:EVENt]?,2-87,107,Status,,Deferred — Status and event handling,Reads and clears event register.,STATus:QUEStionable[:EVENt]?,Reading clears the questionable event register.
+*STB?,2-88,108,Status,,Deferred — Status and event handling,,*STB?,
+SYSTem:BEEPer[:IMMediate],2-88,108,System,Deferred — Instrument administration,,,SYSTem:BEEPer[:IMMediate],
+SYSTem:BEEPer:STATe,2-89,109,System,Deferred — Instrument administration,Deferred — Instrument administration,,SYSTem:BEEPer:STATe {ON|OFF|<NR1>} / SYSTem:BEEPer:STATe?,
+SYSTem:ERRor[:NEXT]?,2-89,109,System,,Deferred — Instrument administration,Removes oldest queued entry.,SYSTem:ERRor[:NEXT]?,"Reading consumes an error/event queue entry (2-89, 3-12)."
+SYSTem:KCLick[:STATe],2-90,110,System,Deferred — Instrument administration,Deferred — Instrument administration,,SYSTem:KCLick[:STATe] {ON|OFF|<NR1>} / SYSTem:KCLick[:STATe]?,
+SYSTem:KLOCk[:STATe],2-90,110,System,Deferred — Instrument administration,Deferred — Instrument administration,,SYSTem:KLOCk[:STATe] {ON|OFF|<NR1>} / SYSTem:KLOCk[:STATe]?,
+SYSTem:PASSword:CDISable,2-91,111,System,Deferred — Instrument administration,,,SYSTem:PASSword:CDISable <password>,
+SYSTem:PASSword[:CENable],2-91,111,System,Deferred — Instrument administration,,,SYSTem:PASSword[:CENable] <password>,
+SYSTem:PASSword[:CENable]:STATe?,2-92,112,System,,Deferred — Instrument administration,,SYSTem:PASSword[:CENable]:STATe?,
+SYSTem:PASSword:NEW,2-93,113,System,Deferred — Instrument administration,,,"SYSTem:PASSword:NEW <current_password>,<new_password>",
+SYSTem:SECurity:IMMediate,2-93,113,System,Deferred — Instrument administration,,,SYSTem:SECurity:IMMediate,
+SYSTem:ULANguage,2-94,114,System,Deferred — Instrument administration,Deferred — Instrument administration,,SYSTem:ULANguage {ENGLish|FRENch|GERMan|JAPanese|KORean|SCHinese| / TCHinese|RUSSian} / SYSTem:ULANguage?,
+SYSTem:VERSion?,2-94,114,System,,Deferred — Instrument administration,,SYSTem:VERSion?,
+TRACe|DATA:CATalog?,2-95,115,Trace,,Deferred — Arbitrary memory and binary transfer,,TRACe|DATA:CATalog?,AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA:COPY,2-95,115,Trace,Deferred — Arbitrary memory and binary transfer,,,"TRACe|DATA:COPY <trace_name>,{EMEMory[1]|EMEMory2} / TRACe|DATA:COPY {EMEMory[1]|EMEMory2},{USER[1]|USER2|USER3|USER4}",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA[:DATA],2-96,116,Trace,Deferred — Arbitrary memory and binary transfer,Deferred — Arbitrary memory and binary transfer,,"TRACe|DATA[:DATA] {EMEMory|EMEMory1|EMEMory2},<binary_block_data> / TRACe|DATA[:DATA]? {EMEMory[1]|EMEMory2}",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA[:DATA]:LINE,2-97,117,Trace,Deferred — Arbitrary memory and binary transfer,,,"TRACe|DATA[:DATA]:LINE / {EMEMory|EMEMory1|EMEMory2},<start_point>,<point_data1>, / <end_point>,<point_data2>",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA[:DATA]:VALue,2-97,117,Trace,Deferred — Arbitrary memory and binary transfer,Deferred — Arbitrary memory and binary transfer,,"TRACe|DATA[:DATA]:VALue / {EMEMory|EMEMory1|EMEMory2},<point>,<data> / TRACe|DATA[:DATA]:VALue? {EMEMory[1]|EMEMory2},<points>",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA:DEFine,2-98,118,Trace,Deferred — Arbitrary memory and binary transfer,,,"TRACe|DATA:DEFine / {EMEMory|EMEMory1|EMEMory2}[,{<points>|<trace_name>}]",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+TRACe|DATA:DELete[:NAME],2-99,119,Trace,Deferred — Arbitrary memory and binary transfer,,,TRACe|DATA:DELete[:NAME] <trace_name>,
+TRACe|DATA:EMEMCOPY,2-100,120,Trace,Excluded by model,,,"TRACe|DATA:EMEMCOPY / TRACe|DATA:EMEMCOPY {EMEMory[1]|EMEMory2}, / {EMEMory[1]|EMEMory2}",Dual-channel AFG3000C firmware >= 1.0.4 only (Appendix B).
+TRACe|DATA:LOCK[:STATe],2-100,120,Trace,Deferred — Arbitrary memory and binary transfer,Deferred — Arbitrary memory and binary transfer,,"TRACe|DATA:LOCK[:STATe] / {USER[1]|USER2|USER3|USER4},{ON|OFF|<NR1>} / TRACe|DATA:LOCK[:STATe]? {USER[1]|USER2|USER3|USER4}",
+TRACe|DATA:POINts,2-101,121,Trace,Deferred — Arbitrary memory and binary transfer,Deferred — Arbitrary memory and binary transfer,,"TRACe|DATA:POINts / {EMEMory|EMEMory1|EMEMory2}[,<points>|MINimum|MAXimum] / TRACe|DATA:POINts? {EMEMory[1]|EMEMory2}{,MIN|MAX}",AFG3022B only accepts shared EMEMory where the command takes edit memory arguments (Appendix B).
+*TRG,2-101,121,Trigger,Deferred — Trigger routing and timing,,,*TRG,
+TRIGger[:SEQuence]:SLOPe,2-102,122,Trigger,Deferred — Trigger routing and timing,Deferred — Trigger routing and timing,,TRIGger[:SEQuence]:SLOPe {POSitive|NEGative} / TRIGger[:SEQuence]:SLOPe?,
+TRIGger[:SEQuence]:SOURce,2-102,122,Trigger,Deferred — Trigger routing and timing,Deferred — Trigger routing and timing,,TRIGger[:SEQuence]:SOURce {TIMer|EXTernal} / TRIGger[:SEQuence]:SOURce?,
+TRIGger[:SEQuence]:TIMer,2-103,123,Trigger,Deferred — Trigger routing and timing,Deferred — Trigger routing and timing,,TRIGger[:SEQuence]:TIMer <seconds> / TRIGger[:SEQuence]:TIMer,Query syntax line omits the question mark; command prose and Appendix A explicitly document a query.
+TRIGger[:SEQuence][:IMMediate],2-103,123,Trigger,Deferred — Trigger routing and timing,,,TRIGger[:SEQuence][:IMMediate],
+*TST?,2-104,124,Calibration and Diagnostic,,Deferred — Service operation,Performs self-test.,*TST?,Query runs the self-test.
+*WAI,2-104,124,Synchronization,Deferred — Synchronization and event handling,,,*WAI,
