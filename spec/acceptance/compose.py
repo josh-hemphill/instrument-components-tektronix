@@ -15,7 +15,7 @@ baseline = [case for case in original['cases'] if not case['id'].startswith(pref
 assert len(baseline) == 118
 
 shards = [baseline]
-for name, size in [('tds1002', 346), ('afg', 178)]:
+for name, size in [('tds1002', 346), ('afg', 226)]:
     shard = root / 'spec/acceptance' / f'{name}.catalog-cases.json'
     cases = json.loads(shard.read_text())['cases']
     assert len(cases) == size

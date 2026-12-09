@@ -28203,6 +28203,354 @@
       }
     },
     {
+      "id": "tektronix.afg3022b|C1|SetSineWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Sine"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:FUNC:SHAP SIN"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|SetSquareWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Square"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:FUNC:SHAP SQU"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SQU"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|CurrentFrequencyPreventsTargetWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Ramp"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
       "id": "tektronix.afg3022b|C1|ShapeChangedFrequency",
       "calls": [
         {
@@ -29114,6 +29462,25 @@
       "expectedError": "InvalidArgument"
     },
     {
+      "id": "tektronix.afg3022b|C1|ProgramAmplitudeValuePrecedesUnitValidation",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 0,
+            "amplitude_unit": "Vrms",
+            "maximum_error": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
       "id": "tektronix.afg3022b|C1|ProgramAmplitudeInclusiveReadbackTolerance",
       "calls": [
         {
@@ -29366,6 +29733,134 @@
           "kind": "query",
           "message": ":SOUR1:VOLT:AMPL?",
           "response": "2.126"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.afg3022b|C1|ProgramAmplitudeUsesSdkBinaryTolerance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 2,
+            "amplitude_unit": "Vpp",
+            "maximum_error": 0.1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.5"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:VOLT:AMPL 2.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "2.1"
         },
         {
           "kind": "close"
@@ -29629,6 +30124,134 @@
       }
     },
     {
+      "id": "tektronix.afg3022b|C1|OffsetIncludesRoundedReadbackBoundary",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetOffset",
+          "arguments": {
+            "volts": 0.1005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "2.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:VOLT:OFFS 1.00500000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.101"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
       "id": "tektronix.afg3022b|C1|SetLoad",
       "calls": [
         {
@@ -29833,6 +30456,93 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|LoadRequiresVpp",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetLoad",
+          "arguments": {
+            "ohms": 50
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "DBM"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg3022b|C1|SetOutputInverted",
@@ -30379,6 +31089,513 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|EnableQualifiedHighImpedance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "15"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "2"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP1:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|HighImpedancePeakPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "20"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg3022b|C1|EnableExactDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "0.1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP1:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C1|EnableRefusesOutsideDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "0.10000000000000001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg3022b|C1|CurrentFrequencyPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg3022b|C1|DisableOutput",
@@ -31519,6 +32736,354 @@
       }
     },
     {
+      "id": "tektronix.afg3022b|C2|SetSineWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Sine"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:FUNC:SHAP SIN"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|SetSquareWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Square"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:FUNC:SHAP SQU"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SQU"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|CurrentFrequencyPreventsTargetWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Ramp"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
       "id": "tektronix.afg3022b|C2|ShapeChangedFrequency",
       "calls": [
         {
@@ -32430,6 +33995,25 @@
       "expectedError": "InvalidArgument"
     },
     {
+      "id": "tektronix.afg3022b|C2|ProgramAmplitudeValuePrecedesUnitValidation",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 0,
+            "amplitude_unit": "Vrms",
+            "maximum_error": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
       "id": "tektronix.afg3022b|C2|ProgramAmplitudeInclusiveReadbackTolerance",
       "calls": [
         {
@@ -32682,6 +34266,134 @@
           "kind": "query",
           "message": ":SOUR2:VOLT:AMPL?",
           "response": "2.126"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.afg3022b|C2|ProgramAmplitudeUsesSdkBinaryTolerance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 2,
+            "amplitude_unit": "Vpp",
+            "maximum_error": 0.1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.5"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:VOLT:AMPL 2.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "2.1"
         },
         {
           "kind": "close"
@@ -32945,6 +34657,134 @@
       }
     },
     {
+      "id": "tektronix.afg3022b|C2|OffsetIncludesRoundedReadbackBoundary",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetOffset",
+          "arguments": {
+            "volts": 0.1005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "2.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:VOLT:OFFS 1.00500000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.101"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
       "id": "tektronix.afg3022b|C2|SetLoad",
       "calls": [
         {
@@ -33149,6 +34989,93 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|LoadRequiresVpp",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetLoad",
+          "arguments": {
+            "ohms": 50
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "DBM"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg3022b|C2|SetOutputInverted",
@@ -33695,6 +35622,513 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|EnableQualifiedHighImpedance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "15"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "2"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP2:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|HighImpedancePeakPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "20"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg3022b|C2|EnableExactDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "0.1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP2:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg3022b|C2|EnableRefusesOutsideDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "0.10000000000000001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg3022b|C2|CurrentFrequencyPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG3022B,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:MODE?",
+          "response": "CW"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:BURS:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:AM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FSK:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:PWM:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg3022b|C2|DisableOutput",
@@ -34810,6 +37244,279 @@
       }
     },
     {
+      "id": "tektronix.afg31022|C1|SetSineWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Sine"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:FUNC:SHAP SIN"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C1|SetSquareWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Square"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:FUNC:SHAP SQU"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SQU"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C1|CurrentFrequencyPreventsTargetWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Ramp"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
       "id": "tektronix.afg31022|C1|ShapeChangedFrequency",
       "calls": [
         {
@@ -35531,6 +38238,25 @@
       "expectedError": "InvalidArgument"
     },
     {
+      "id": "tektronix.afg31022|C1|ProgramAmplitudeValuePrecedesUnitValidation",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 0,
+            "amplitude_unit": "Vrms",
+            "maximum_error": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
       "id": "tektronix.afg31022|C1|ProgramAmplitudeInclusiveReadbackTolerance",
       "calls": [
         {
@@ -35733,6 +38459,109 @@
           "kind": "query",
           "message": ":SOUR1:VOLT:AMPL?",
           "response": "2.126"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.afg31022|C1|ProgramAmplitudeUsesSdkBinaryTolerance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 2,
+            "amplitude_unit": "Vpp",
+            "maximum_error": 0.1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.5"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:VOLT:AMPL 2.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "2.1"
         },
         {
           "kind": "close"
@@ -35951,6 +38780,109 @@
       }
     },
     {
+      "id": "tektronix.afg31022|C1|OffsetIncludesRoundedReadbackBoundary",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetOffset",
+          "arguments": {
+            "volts": 0.1005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "2.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR1:VOLT:OFFS 1.00500000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.101"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
       "id": "tektronix.afg31022|C1|SetLoad",
       "calls": [
         {
@@ -36105,6 +39037,68 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg31022|C1|LoadRequiresVpp",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetLoad",
+          "arguments": {
+            "ohms": 50
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "DBM"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg31022|C1|SetOutputInverted",
@@ -36501,6 +39495,388 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg31022|C1|EnableQualifiedHighImpedance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "15"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "2"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP1:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C1|HighImpedancePeakPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "20"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": "0.001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg31022|C1|EnableExactDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "0.1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP1:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C1|EnableRefusesOutsideDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:LOW?",
+          "response": "0.10000000000000001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg31022|C1|CurrentFrequencyPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg31022|C1|DisableOutput",
@@ -37468,6 +40844,279 @@
       }
     },
     {
+      "id": "tektronix.afg31022|C2|SetSineWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Sine"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:FUNC:SHAP SIN"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C2|SetSquareWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Square"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:FUNC:SHAP SQU"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SQU"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C2|CurrentFrequencyPreventsTargetWaveform",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetWaveform",
+          "arguments": {
+            "waveform": "Ramp"
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP1:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
       "id": "tektronix.afg31022|C2|ShapeChangedFrequency",
       "calls": [
         {
@@ -38189,6 +41838,25 @@
       "expectedError": "InvalidArgument"
     },
     {
+      "id": "tektronix.afg31022|C2|ProgramAmplitudeValuePrecedesUnitValidation",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 0,
+            "amplitude_unit": "Vrms",
+            "maximum_error": 0
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "InvalidArgument"
+    },
+    {
       "id": "tektronix.afg31022|C2|ProgramAmplitudeInclusiveReadbackTolerance",
       "calls": [
         {
@@ -38391,6 +42059,109 @@
           "kind": "query",
           "message": ":SOUR2:VOLT:AMPL?",
           "response": "2.126"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "Device"
+    },
+    {
+      "id": "tektronix.afg31022|C2|ProgramAmplitudeUsesSdkBinaryTolerance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorProgramAmplitude",
+          "arguments": {
+            "value": 2,
+            "amplitude_unit": "Vpp",
+            "maximum_error": 0.1
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.5"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:VOLT:AMPL 2.00000000000E+00"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "2.1"
         },
         {
           "kind": "close"
@@ -38609,6 +42380,109 @@
       }
     },
     {
+      "id": "tektronix.afg31022|C2|OffsetIncludesRoundedReadbackBoundary",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetOffset",
+          "arguments": {
+            "volts": 0.1005
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "2.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-5.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+5.0"
+        },
+        {
+          "kind": "write",
+          "message": ":SOUR2:VOLT:OFFS 1.00500000000E-01"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.101"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
       "id": "tektronix.afg31022|C2|SetLoad",
       "calls": [
         {
@@ -38763,6 +42637,68 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg31022|C2|LoadRequiresVpp",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorSetLoad",
+          "arguments": {
+            "ohms": 50
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR1:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:CONC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "DBM"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg31022|C2|SetOutputInverted",
@@ -39159,6 +43095,388 @@
       "expected": {
         "kind": "unit"
       }
+    },
+    {
+      "id": "tektronix.afg31022|C2|EnableQualifiedHighImpedance",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "15"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "2"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP2:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C2|HighImpedancePeakPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "9.9E+37"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "20"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": "0.001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "-10"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": "+10"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg31022|C2|EnableExactDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "0.1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "write",
+          "message": ":OUTP2:STAT ON"
+        },
+        {
+          "kind": "query",
+          "message": "*OPC?",
+          "response": "1"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:STAT?",
+          "response": "1"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expected": {
+        "kind": "unit"
+      }
+    },
+    {
+      "id": "tektronix.afg31022|C2|EnableRefusesOutsideDecimalVoltageLimits",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "SIN"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:COMB:FEED?",
+          "response": "\"\""
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:UNIT?",
+          "response": "VPP"
+        },
+        {
+          "kind": "query",
+          "message": ":OUTP2:IMP?",
+          "response": "50.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:AMPL?",
+          "response": "+4E-1"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:OFFS?",
+          "response": ".3"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:LOW?",
+          "response": "0.10000000000000001"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:VOLT:LIM:HIGH?",
+          "response": ".50"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
+    },
+    {
+      "id": "tektronix.afg31022|C2|CurrentFrequencyPreventsEnable",
+      "calls": [
+        {
+          "operation": "FunctionGeneratorOutputEnable",
+          "arguments": {
+            "enabled": true
+          }
+        }
+      ],
+      "script": [
+        {
+          "kind": "query",
+          "message": "*IDN?",
+          "response": "TEKTRONIX,AFG31022,C012345,1.0"
+        },
+        {
+          "kind": "query",
+          "message": ":SEQC:STAT?",
+          "response": "0"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:RMOD?",
+          "response": "CONT"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FUNC:SHAP?",
+          "response": "RAMP"
+        },
+        {
+          "kind": "query",
+          "message": ":SOUR2:FREQ:FIX?",
+          "response": "1000000"
+        },
+        {
+          "kind": "close"
+        }
+      ],
+      "expectedError": "UnsupportedOperation"
     },
     {
       "id": "tektronix.afg31022|C2|DisableOutput",

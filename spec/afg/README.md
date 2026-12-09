@@ -49,7 +49,7 @@ does not write a mode transition.
 | SetAmplitude / ProgramAmplitude | `SOURn:VOLT:AMPL` set and query | Vpp mode, selected output off, configured load and combined peak limits. ProgramAmplitude accepts Vpp and uses the caller's maximum error. |
 | SetAmplitudeUnit | `SOURn:VOLT:UNIT VPP` and query | Explicit transition to Vpp with the selected output off, other channel uncoupled. |
 | ReadOffset / SetOffset | `SOURn:VOLT:OFFS` query / set with readback | Volts. Setting requires Vpp, selected output off, configured load and combined peak limits. |
-| SetLoad | `OUTPn:IMP` set and query | 50 Ω or the driver-specific finite sentinel `9.9e37`, which sends `INF`. Reading the selection back verifies scaling for the expected external load. The instrument may rescale amplitude, offset, and high/low settings. Both manuals document this effect. Read or reprogram levels after changing load as needed. Output enable requalifies the current settings and limits. |
+| SetLoad | `OUTPn:IMP` set and query | Requires live Vpp mode and the selected output off. Choose 50 Ω or the driver-specific finite sentinel `9.9e37`, which sends `INF`. Reading the selection back verifies scaling for the expected external load. The instrument may rescale amplitude, offset, and high/low settings. Both manuals document this effect. Read or reprogram levels after changing load as needed. Output enable requalifies the current settings and limits. |
 | SetOutputInverted | `OUTPn:POL` set and query | Explicit normal/inverted polarity change with selected output off. |
 | SetRampSymmetry / ReadRampSymmetry | `SOURn:FUNC:RAMP:SYMM` set and query | Continuous ramp, setting 0 to 100% in 0.1% increments with selected output off. |
 | OutputEnable | `OUTPn:STAT` set and query | Explicit selected-output transition. Enable requires continuous supported waveform, verified load, Vpp and level envelope. Disable is permitted with the exact identified instrument in Basic mode, regardless of those waveform and level checks. |
@@ -97,13 +97,21 @@ and unit behavior is pending.
 Numeric setters emit 12 significant decimal digits in scientific
 notation. These are software comparison limits for instrument-reported
 settings. Electrical tolerance and calibration require measurements.
+Ordinary checked settings use an inclusive interval computed around the
+requested value. `ProgramAmplitude` uses the pinned SDK's binary64
+absolute-difference rule and returns the actual reported value. A decimal
+difference that appears equal to the requested tolerance can exceed it in
+binary64. For example, a reported 2.1 Vpp does not satisfy a 0.1 Vpp
+tolerance around a 2.0 Vpp request. The voltage envelope instead compares
+the exact decimal values on the wire, including for computed upper and
+lower waveform peaks. A valid peak at a programmed limit qualifies.
 
 | Checked setting | Local inputs and live check | Success |
 | --- | --- | --- |
 | Waveform | Sine, square, ramp. Both outputs off, Vpp, supported present waveform and frequency within the target's range. | Requested named shape and numerically unchanged frequency. |
 | Frequency | 1 µHz–25 MHz locally. After querying the current supported shape, apply its model-specific maximum. | Absolute error at most max(0.5 µHz, requested frequency × 5 × 10⁻¹²). |
 | Amplitude | 0.02–20 Vpp locally. Current unit, scaling, offset and programmed high/low limits must admit the request. | Absolute error at most max(50 µV, requested Vpp × 0.0005). |
-| ProgramAmplitude | Same Vpp policy; maximum error 0–20 Vpp. Refuse locally if encoding already exceeds that error. | Absolute error is at most the caller's tolerance. Return the reported Vpp. |
+| ProgramAmplitude | Same Vpp policy; maximum error 0–20 Vpp. Check value, unit, error bound, then encoding. Refuse locally if encoding already exceeds that error. | Absolute error is at most the caller's tolerance. Return the reported Vpp. |
 | Offset | −10 to +10 V locally. Check current unit, scaling, amplitude and high/low limits against the request. | Absolute error at most max(0.5 mV, absolute requested offset × 0.0005). |
 | Ramp symmetry | 0–100% in steps of 0.1; continuous ramp. | Absolute error at most 10⁻¹⁰ percentage points. |
 | Load, unit, polarity, output | Supported enumerator or named load. See live checks above. | Exact setting readback after `*OPC? = 1`. |
@@ -119,13 +127,17 @@ reported level and limits immediately before issuing a state change.
 | Recognized live mismatch or unsupported state | Read-only guards may run. No state-changing command is sent. | Session remains usable after a complete reply. |
 | Cancellation before any wire dispatch | Refuse without instrument traffic. | Existing session remains usable. The physical reservation stays held by the live handle. |
 | Malformed, ambiguous or canceled dispatched query before a write | Stop the operation. No follow-up reset or write. | Shared SDK quarantines this handle because response framing may be uncertain. |
-| Failed write attempt, completion/readback failure or cancellation after mutation | The state may already have changed. Stop immediately. | The handle stays quarantined until explicit close. Follow the station recovery process and reopen only once release and actual state are verified. |
+| Failed write attempt, completion/readback failure or cancellation after mutation | The state may already have changed. Stop immediately. | The handle stays quarantined until explicit close. Return the physical resource to command service only after the host verifies release, recovery and actual state. |
 | Close | Drain active host work before terminal release. Release the owned connection once. The borrowed resource remains host-owned. | No implied output shutoff or recovery. The host keeps competing aliases blocked during active ownership. A failed release remains a fenced condition until the host establishes actual closure and safe state. |
 
 For GPIB, compose the SDK's shared `BusCoordinator` and coordinated
 connector so aliases resolve to the same board and primary/secondary
 address. The coordinator holds the board from identity through readback
-and can keep a poisoned device fenced across handle reopen. The host
+and keeps a poisoned device fenced across handle reopen. A coordinator
+can create a resource wrapper after terminal release while the device is
+fenced. Attempts to transfer commands through that wrapper fail until
+the host completes its recovery procedure. The AFG catalog has no
+recovery or reset operation. The host
 must implement equivalent authority for non-GPIB aliases and fail if
 exclusive ownership cannot be confirmed. Do not reuse a borrowed
 connection through another code path before the owning host verifies

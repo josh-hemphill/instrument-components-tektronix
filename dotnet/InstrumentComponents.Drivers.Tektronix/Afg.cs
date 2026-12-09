@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Globalization;
+using System.Numerics;
 using InstrumentComponents.Drivers.Catalog;
 using InstrumentComponents.Scpi;
 
@@ -153,6 +154,29 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
         return value;
     }
 
+    // Compare as decimal voltages at a common scale, including all finite
+    // request exponents and documented instrument replies.
+    private static BigInteger Voltage(string body)
+    {
+        const int scale = 650;
+        _ = Number(body);
+        var marker = body.IndexOfAny(['E', 'e']);
+        var mantissa = marker < 0 ? body : body[..marker];
+        int exponent = 0;
+        if (marker >= 0 && !int.TryParse(body.AsSpan(marker + 1), NumberStyles.AllowLeadingSign,
+                CultureInfo.InvariantCulture, out exponent))
+            throw Parse();
+        if (!BigInteger.TryParse(mantissa.Replace(".", ""), NumberStyles.AllowLeadingSign,
+                CultureInfo.InvariantCulture, out var digits))
+            throw Parse();
+        if (digits.IsZero) return digits;
+        var point = mantissa.IndexOf('.');
+        var fraction = point < 0 ? 0 : mantissa.Length - point - 1;
+        var power = (long)exponent + scale - fraction;
+        if (power is < 0 or > 1000) throw Parse();
+        return digits * BigInteger.Pow(10, (int)power);
+    }
+
     private static bool Bit(string body) => body switch { "0" => false, "1" => true, _ => throw Parse() };
     private static AmplitudeUnit ReadUnit(string body) => body switch
     {
@@ -273,24 +297,27 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
         private void Envelope(List<MessageStep> plan, double? amplitude, double? offset)
         {
             Vpp(plan);
-            double peak = 0, minimum = 0, observedAmplitude = amplitude ?? 0, observedOffset = offset ?? 0, lowLimit = 0;
+            var observedAmplitude = Voltage(Real(amplitude ?? 0));
+            var observedOffset = Voltage(Real(offset ?? 0));
+            BigInteger peak = 0, minimum = 0, lowLimit = 0;
             Guard(plan, Output("IMP?"), body => (peak, minimum) = Number(body) switch
             {
-                50 => (5, 0.02), HighImpedanceLoadOhms => (10, 0.04),
+                50 => (Voltage("5"), Voltage("0.02")),
+                HighImpedanceLoadOhms => (Voltage("10"), Voltage("0.04")),
                 _ => throw Unsupported("Require confirmed 50 ohm or high-impedance load scaling")
             });
             if (amplitude is null)
-                Guard(plan, Source("VOLT:AMPL?"), body => observedAmplitude = Number(body));
+                Guard(plan, Source("VOLT:AMPL?"), body => observedAmplitude = Voltage(body));
             if (offset is null)
-                Guard(plan, Source("VOLT:OFFS?"), body => observedOffset = Number(body));
-            Guard(plan, Source("VOLT:LIM:LOW?"), body => lowLimit = Number(body));
+                Guard(plan, Source("VOLT:OFFS?"), body => observedOffset = Voltage(body));
+            Guard(plan, Source("VOLT:LIM:LOW?"), body => lowLimit = Voltage(body));
             Guard(plan, Source("VOLT:LIM:HIGH?"), body =>
             {
-                var highLimit = Number(body);
-                var half = observedAmplitude / 2;
-                Require(observedAmplitude >= minimum && observedAmplitude <= 2 * peak
-                    && Math.Abs(observedOffset) + half <= peak
-                    && observedOffset - half >= lowLimit && observedOffset + half <= highLimit,
+                var highLimit = Voltage(body);
+                var low = 2 * observedOffset - observedAmplitude;
+                var high = 2 * observedOffset + observedAmplitude;
+                Require(observedAmplitude >= minimum && low >= -2 * peak && high <= 2 * peak
+                    && low >= 2 * lowLimit && high <= 2 * highLimit,
                     "Requested or current voltage exceeds the configured AFG envelope");
             });
         }
@@ -301,7 +328,8 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
             plan.Add(new(path + "?", body =>
             {
                 var read = Number(body.Trim());
-                Confirm(Math.Abs(read - value) <= tolerance);
+                Confirm(reply ? Math.Abs(read - value) <= tolerance
+                    : read >= value - tolerance && read <= value + tolerance);
                 return reply ? new CatalogReply.Amplitude(new(read, AmplitudeUnit.Vpp)) : null;
             }));
         }
@@ -379,9 +407,11 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
                     SetNumber(plan, Source("FREQ:FIX"), freq.Hz, Math.Max(5e-7, freq.Hz * 5e-12));
                     break;
                 case FunctionGeneratorSetAmplitudeRequest amp:
+                    Range(amp.Vpp, 0.02, 20);
                     SetAmplitude(plan, amp.Vpp, Math.Max(0.00005, amp.Vpp * 0.0005), false);
                     break;
                 case FunctionGeneratorProgramAmplitudeRequest program:
+                    Range(program.Value, 0.02, 20);
                     Require(program.AmplitudeUnit == AmplitudeUnit.Vpp, "Qualified programming uses Vpp");
                     Range(program.MaximumError, 0, 20);
                     SetAmplitude(plan, program.Value, program.MaximumError, true);
@@ -458,7 +488,6 @@ public sealed class AfgFactory : IDriverFactory, IScpiFactoryInspection
 
         private void SetAmplitude(List<MessageStep> plan, double value, double tolerance, bool reply)
         {
-            Range(value, 0.02, 20);
             if (reply && Math.Abs(Number(Real(value)) - value) > tolerance)
                 throw Invalid("AFG wire precision exceeds the requested amplitude error");
             Setup(plan);

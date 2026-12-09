@@ -4,6 +4,7 @@ use instrument_api::{catalog::*, *};
 use instrument_scpi::{
     Connector, MessageCapabilities, NumericChannelInventory, ScpiFactoryInspection,
 };
+use num_bigint::BigInt;
 use std::{
     collections::{BTreeMap, BTreeSet},
     sync::{Arc, Mutex},
@@ -348,6 +349,32 @@ fn number(body: &str) -> Result<f64> {
         .filter(|v| v.is_finite())
         .ok_or_else(parse)
 }
+
+// Compare voltage settings as decimal values. The common scale covers all
+// finite f64 request exponents and documented instrument voltage replies.
+fn voltage(body: &str) -> Result<BigInt> {
+    const SCALE: i32 = 650;
+    number(body)?;
+    let (mantissa, exponent) = match body.split_once(['E', 'e']) {
+        Some((text, exponent)) => (text, exponent.parse::<i32>().map_err(|_| parse())?),
+        None => (body, 0),
+    };
+    let digits = mantissa
+        .replace('.', "")
+        .parse::<BigInt>()
+        .map_err(|_| parse())?;
+    if digits == BigInt::ZERO {
+        return Ok(digits);
+    }
+    let fraction = mantissa
+        .split_once('.')
+        .map_or(0, |(_, fraction)| fraction.len() as i32);
+    let power = exponent.checked_add(SCALE - fraction).ok_or_else(parse)?;
+    if !(0..=1000).contains(&power) {
+        return Err(parse());
+    }
+    Ok(digits * BigInt::from(10u8).pow(power as u32))
+}
 fn bit(body: &str) -> Result<bool> {
     match body {
         "0" => Ok(false),
@@ -391,11 +418,11 @@ struct Core {
 
 #[derive(Default)]
 struct Envelope {
-    peak: f64,
-    min_amp: f64,
-    amplitude: f64,
-    offset: f64,
-    low_limit: f64,
+    peak: BigInt,
+    min_amp: BigInt,
+    amplitude: BigInt,
+    offset: BigInt,
+    low_limit: BigInt,
 }
 
 impl Core {
@@ -496,19 +523,19 @@ impl Core {
         });
     }
 
-    fn envelope(&self, plan: &mut Plan, amplitude: Option<f64>, offset: Option<f64>) {
+    fn envelope(&self, plan: &mut Plan, amplitude: Option<f64>, offset: Option<f64>) -> Result<()> {
         self.vpp(plan);
         let values = Arc::new(Mutex::new(Envelope {
-            amplitude: amplitude.unwrap_or_default(),
-            offset: offset.unwrap_or_default(),
+            amplitude: voltage(&real(amplitude.unwrap_or_default()))?,
+            offset: voltage(&real(offset.unwrap_or_default()))?,
             ..Envelope::default()
         }));
         let v = values.clone();
         guard(plan, self.output("IMP?"), move |body| {
             let mut v = v.lock().unwrap();
             (v.peak, v.min_amp) = match number(body)? {
-                50.0 => (5.0, 0.02),
-                n if n == HIGH_IMPEDANCE_LOAD_OHMS => (10.0, 0.04),
+                50.0 => (voltage("5")?, voltage("0.02")?),
+                n if n == HIGH_IMPEDANCE_LOAD_OHMS => (voltage("10")?, voltage("0.04")?),
                 _ => {
                     return Err(unsupported(
                         "Require confirmed 50 ohm or high-impedance load scaling",
@@ -520,34 +547,39 @@ impl Core {
         if amplitude.is_none() {
             let v = values.clone();
             guard(plan, self.source("VOLT:AMPL?"), move |body| {
-                v.lock().unwrap().amplitude = number(body)?;
+                v.lock().unwrap().amplitude = voltage(body)?;
                 Ok(())
             });
         }
         if offset.is_none() {
             let v = values.clone();
             guard(plan, self.source("VOLT:OFFS?"), move |body| {
-                v.lock().unwrap().offset = number(body)?;
+                v.lock().unwrap().offset = voltage(body)?;
                 Ok(())
             });
         }
         let v = values.clone();
         guard(plan, self.source("VOLT:LIM:LOW?"), move |body| {
-            v.lock().unwrap().low_limit = number(body)?;
+            v.lock().unwrap().low_limit = voltage(body)?;
             Ok(())
         });
         guard(plan, self.source("VOLT:LIM:HIGH?"), move |body| {
-            let high_limit = number(body)?;
+            let high_limit = voltage(body)?;
             let v = values.lock().unwrap();
-            let half = v.amplitude / 2.;
+            let offset = &v.offset * 2u8;
+            let peak = &v.peak * 2u8;
+            let lower = &offset - &v.amplitude;
+            let upper = &offset + &v.amplitude;
             required(
-                (v.min_amp..=2. * v.peak).contains(&v.amplitude)
-                    && v.offset.abs() + half <= v.peak
-                    && v.offset - half >= v.low_limit
-                    && v.offset + half <= high_limit,
+                v.amplitude >= v.min_amp
+                    && upper <= peak
+                    && lower >= -peak
+                    && lower >= &v.low_limit * 2u8
+                    && upper <= high_limit * 2u8,
                 "Requested or current voltage exceeds the configured AFG envelope",
             )
         });
+        Ok(())
     }
 
     fn set_number(&self, plan: &mut Plan, path: String, value: f64, tolerance: f64, reply: bool) {
@@ -555,7 +587,11 @@ impl Core {
         complete(plan, format!("{path} {wire}"));
         query(plan, format!("{path}?"), move |body| {
             let received = number(body)?;
-            confirm((received - value).abs() <= tolerance)?;
+            if reply {
+                confirm((received - value).abs() <= tolerance)?;
+            } else {
+                confirm((value - tolerance..=value + tolerance).contains(&received))?;
+            }
             Ok(reply.then_some(CatalogReply::Amplitude(AmplitudeReading {
                 value: received,
                 unit: AmplitudeUnit::Vpp,
@@ -727,7 +763,7 @@ impl Engine for Core {
                     Shape::read(body)?;
                     Ok(())
                 });
-                self.envelope(&mut plan, Some(vpp), None);
+                self.envelope(&mut plan, Some(vpp), None)?;
                 self.set_number(&mut plan, self.source("VOLT:AMPL"), vpp, tolerance, reply);
             }
             FunctionGeneratorSetAmplitudeUnit { amplitude_unit } => {
@@ -748,7 +784,7 @@ impl Engine for Core {
                     Shape::read(body)?;
                     Ok(())
                 });
-                self.envelope(&mut plan, None, Some(volts));
+                self.envelope(&mut plan, None, Some(volts))?;
                 self.set_number(
                     &mut plan,
                     self.source("VOLT:OFFS"),
@@ -822,7 +858,7 @@ impl Engine for Core {
                         )),
                         _ => Err(parse()),
                     });
-                    self.envelope(&mut plan, None, None);
+                    self.envelope(&mut plan, None, None)?;
                 }
                 let state = if enabled { "ON" } else { "OFF" };
                 complete(&mut plan, format!("{} {state}", self.output("STAT")));
