@@ -79,6 +79,22 @@ Use a `ConnectionBinding` containing the canonical driver ID, exact endpoint and
 The committed exact wire cases now execute through endpoint bindings, including sparse channel IDs, per-operation transport failures and closed-handle checks. Source evidence remains distinct from physical evidence. All model hints in this repository are in initial scope; physical validation is pending.
 
 
+## AFG3022B and AFG31022 continuous output
+
+Register Rust `afg::Factory` or C# `AfgFactory` explicitly in the application's
+driver registry. Select the exact model and commission one channel per
+physical instrument. Use the existing typed catalog to set sine, square or
+ramp; read or program frequency, amplitude and offset; set ramp symmetry;
+choose 50 Ω or High Z load scaling; and explicitly enable or disable the
+commissioned output. Use the bounded SCPI connector and a host that owns
+the whole physical instrument, including aliases, for the session.
+
+The [AFG guide and exhaustive command audit](spec/afg/README.md) give
+Rust and C# registration, prerequisites, limits, recovery, and the deferred
+surface for each model. Tektronix documents AFG31022. An instrument labeled
+AFG31022B would require its own identity and command evidence. The new
+factories are pending a package release and physical verification.
+
 ## TDS1002 scalar subset in the 0.3 release target
 
 The exact confirmed model is **TDS1002**, without A/B. The coordinated **0.3.0-alpha.1** target includes its explicit manual-derived scalar backend. The historical 0.2 distribution excludes this factory. Hardware validation remains pending. Current package execution and Council distribution review gate publication; check the matching release for public availability.

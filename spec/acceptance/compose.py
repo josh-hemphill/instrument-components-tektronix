@@ -1,13 +1,29 @@
-"""Join the independent TDS1002 oracle; never reads a production backend."""
-import argparse,json
+"""Join the independent instrument oracles without reading production backends."""
+import argparse
+import json
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]
-parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
-p=root/'cases.json';document=json.loads(p.read_text());baseline=[c for c in document['cases'] if not c['id'].startswith('tektronix.tds1002|')]
-assert len(baseline)==118
-new=json.loads((root/'spec/acceptance/tds1002.catalog-cases.json').read_text())['cases'];assert len(new)==346
-combined=baseline+new;assert len(combined)==len({c['id']for c in combined})==464
-document['cases']=combined
-if args.check:assert document==json.loads(p.read_text()),'Acceptance shard drift'
-else:p.write_text(json.dumps(document,indent=2)+'\n')
-print('PASS 118 preserved Tek cases +346 independent TDS1002 cases=464')
+
+root = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--check', action='store_true')
+args = parser.parse_args()
+
+path = root / 'cases.json'
+original = json.loads(path.read_text())
+prefixes = ('tektronix.tds1002|', 'tektronix.afg3022b|', 'tektronix.afg31022|')
+baseline = [case for case in original['cases'] if not case['id'].startswith(prefixes)]
+assert len(baseline) == 118
+
+shards = [baseline]
+for name, size in [('tds1002', 346), ('afg', 128)]:
+    shard = root / 'spec/acceptance' / f'{name}.catalog-cases.json'
+    cases = json.loads(shard.read_text())['cases']
+    assert len(cases) == size
+    shards.append(cases)
+combined = [case for shard in shards for case in shard]
+assert len(combined) == len({case['id'] for case in combined})
+if args.check:
+    assert original['cases'] == combined, 'Acceptance shard drift'
+else:
+    path.write_text(json.dumps({**original, 'cases': combined}, indent=2) + '\n')
+print(f'PASS composed {len(combined)} cases from the baseline, TDS1002 and qualified AFG oracles')
