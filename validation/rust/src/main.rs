@@ -11,6 +11,7 @@ use std::{
     sync::Arc,
 };
 include!("../../../generated/cases.rs");
+mod afg_proof;
 mod tds_examples;
 mod tds_fixture;
 #[cfg(feature = "async")]
@@ -100,13 +101,47 @@ fn check(actual: Result<CatalogReply>, case: &CatalogCase, last: bool) {
         actual.unwrap();
     }
 }
+
+fn afg_factory(id: &str, script: &Script, native: bool) -> Result<Option<Arc<dyn DriverFactory>>> {
+    use driver::afg::{Binding, Channel, Commissioning, Factory, Model};
+    let mut fields = id.split('|');
+    let model = match fields.next() {
+        Some("tektronix.afg3022b") => Model::Afg3022B,
+        Some("tektronix.afg31022") => Model::Afg31022,
+        _ => return Ok(None),
+    };
+    let channel = match fields.next() {
+        Some("C1") => Channel::Ch1,
+        Some("C2") => Channel::Ch2,
+        _ => panic!("Missing qualified AFG channel in {id}"),
+    };
+    let factory = Factory::new(
+        model,
+        vec![Binding {
+            endpoint: candidate().endpoint,
+            channel,
+            commissioning: Commissioning::BasicContinuousOutputProgrammingAuthorized,
+        }],
+        Arc::new(script.clone()),
+    )?;
+    #[cfg(feature = "async")]
+    let factory = if native {
+        factory.with_native_connector(Arc::new(script.clone()))
+    } else {
+        factory
+    };
+    #[cfg(not(feature = "async"))]
+    assert!(!native);
+    Ok(Some(Arc::new(factory)))
+}
 fn identities() -> Result<()> {
     let script = crate::trusted_script([]);
-    let registry = DriverRegistry::new(driver::sync_factories(
-        Arc::new(script.clone()),
-        &BTreeMap::new(),
-    )?)?;
-    for factory in driver::sync_factories(Arc::new(script.clone()), &BTreeMap::new())? {
+    let mut composed = driver::sync_factories(Arc::new(script.clone()), &BTreeMap::new())?;
+    for id in ["tektronix.afg3022b|C1", "tektronix.afg31022|C2"] {
+        composed.push(afg_factory(id, &script, false)?.unwrap());
+    }
+    let registry = DriverRegistry::new(composed.clone())?;
+    for factory in composed {
         let descriptor = factory.descriptor();
         for rule in &descriptor.rules {
             let identity = match rule {
@@ -138,16 +173,29 @@ fn identities() -> Result<()> {
             );
         }
     }
+    let mut unverified = candidate();
+    unverified.identity.manufacturer = Some("TEKTRONIX".into());
+    unverified.identity.model = Some("AFG31022B".into());
+    assert_eq!(
+        registry
+            .select(&unverified, &Selection::default())
+            .unwrap_err()
+            .kind,
+        ErrorKind::DriverNotFound
+    );
     assert_eq!(script.opens(), 0);
     Ok(())
 }
 fn synchronous() -> Result<()> {
+    afg_proof::run()?;
     tds_examples::run()?;
     tds_proof::run()?;
     identities()?;
     for case in generated_cases::cases() {
-        let script = crate::trusted_script(case.script.clone());
-        let factories = if case.id.starts_with("tektronix.tds1002|") {
+        let script = catalog_script(&case);
+        let factories = if let Some(factory) = afg_factory(case.id, &script, false)? {
+            vec![factory]
+        } else if case.id.starts_with("tektronix.tds1002|") {
             vec![tds_fixture::factory(&script, false)?]
         } else {
             driver::sync_factories_for_connections(
@@ -183,12 +231,15 @@ fn synchronous() -> Result<()> {
 }
 #[cfg(feature = "async")]
 async fn asynchronous() -> Result<()> {
+    afg_proof::admission_async().await?;
     tds_proof::admission_async().await?;
     tds_pending_proof::run().await?;
     for mode in 0..3 {
         for case in generated_cases::cases() {
-            let script = crate::trusted_script(case.script.clone());
-            let factories = if case.id.starts_with("tektronix.tds1002|") {
+            let script = catalog_script(&case);
+            let factories = if let Some(factory) = afg_factory(case.id, &script, mode == 0)? {
+                vec![factory]
+            } else if case.id.starts_with("tektronix.tds1002|") {
                 vec![tds_fixture::factory(&script, mode == 0)?]
             } else if mode == 0 {
                 driver::native_factories_for_connections(
@@ -292,6 +343,16 @@ fn proof() -> Result<()> {
         })?;
     println!("PASS Tektronix package: {} independent cases; exact traffic, values, units, errors and resource lifetime",generated_cases::cases().len());
     Ok(())
+}
+
+fn catalog_script(case: &CatalogCase) -> Script {
+    let bounded_queries =
+        case.id.starts_with("tektronix.afg3022b|") || case.id.starts_with("tektronix.afg31022|");
+    Script::new(case.script.clone()).with_capabilities(instrument_scpi::MessageCapabilities {
+        bounded_queries,
+        exclusive_session: true,
+        ..Default::default()
+    })
 }
 
 fn trusted_script(steps: impl IntoIterator<Item = ScriptStep>) -> Script {

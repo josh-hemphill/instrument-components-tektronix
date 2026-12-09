@@ -5,6 +5,7 @@ use std::{collections::BTreeMap, sync::Arc};
 include!("../generated/profiles.rs");
 pub use generated_profiles::profiles;
 mod message_backend;
+pub mod afg;
 pub mod tds1002;
 /// A complete inventory for one endpoint under its canonical driver identity.
 /// Endpoint schemes are ASCII case-insensitive; addresses are exact.

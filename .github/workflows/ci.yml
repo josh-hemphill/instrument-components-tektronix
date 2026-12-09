@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python spec/acceptance/compose.py --check
+      - run: python spec/acceptance/build-afg-oracle.py --check
+      - run: python spec/afg/check-audit.py
       - run: python spec/acceptance/reproduce-tds1002.py
       - run: python spec/acceptance/trigger-boundaries.py --check
   # Every platform consumes the one locked external SDK producer; publication remains separate.
