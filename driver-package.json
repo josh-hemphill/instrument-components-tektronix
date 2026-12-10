@@ -3,6 +3,6 @@
   "rustPackage": "instrument-driver-tektronix",
   "nugetPackage": "InstrumentComponents.Drivers.Tektronix",
   "dotnetProject": "dotnet/InstrumentComponents.Drivers.Tektronix/InstrumentComponents.Drivers.Tektronix.csproj",
-  "version": "0.4.0-alpha.3",
+  "version": "0.4.0-alpha.4",
   "hardwareValidated": false
 }
