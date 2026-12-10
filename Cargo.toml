@@ -1,6 +1,6 @@
 [package]
 name = "instrument-driver-tektronix"
-version = "0.4.0-alpha.3"
+version = "0.4.0-alpha.4"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "Source-derived Tektronix device profiles; hardware validation pending"
@@ -8,12 +8,12 @@ repository = "https://github.com/josh-hemphill/instrument-components-tektronix"
 include = ["src/**", "generated/profiles.rs", "/LICENSE-*", "/README.md", "/spec/afg/**", "/validation/afg-coverage.md"]
 [dependencies]
 num-bigint = "=0.4.8"
-instrument-api = "=0.4.0-alpha.3"
-instrument-scpi = "=0.4.0-alpha.3"
+instrument-api = "=0.4.0-alpha.4"
+instrument-scpi = "=0.4.0-alpha.4"
 [features]
 default = []
 async = ["instrument-api/async", "instrument-scpi/async"]
 [dev-dependencies]
-instrument-runtime = {version="=0.4.0-alpha.3",features=["async"]}
-instrument-testkit = {version="=0.4.0-alpha.3",features=["async"]}
+instrument-runtime = {version="=0.4.0-alpha.4",features=["async"]}
+instrument-testkit = {version="=0.4.0-alpha.4",features=["async"]}
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
