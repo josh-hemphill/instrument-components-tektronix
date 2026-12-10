@@ -1,37 +1,38 @@
 # Instrument Components Tektronix drivers
 
-Preview release candidate **0.4.0-alpha.3** targets the matching Instrument Components SDK and adds passive inspection of the TDS1002's initial operations and configured inputs. Check the versioned prerelease for registry availability. Physical hardware verification is pending.
+**0.4.0-alpha.3** is published with the matching Instrument Components SDK. It includes passive inspection of the TDS1002's initial operations and configured inputs. Physical hardware verification is pending. [GitHub prerelease](https://github.com/josh-hemphill/instrument-components-tektronix/releases/tag/driver-v0.4.0-alpha.3)
 
-Use the [C# capability migration guide](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.3/docs-site/docs/csharp/extended-capability-migration.md) to compose the driver in a host application. The [development contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
+Use the [alpha.3 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/latest/docs/releases/0.4.0-alpha.3/INTEGRATION.md) to compose the driver in a host application. The [device contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
 
 The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty. The original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing.
 
-The non-B TDS1002 now adds full2500-point calibrated sample/average records and1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode,500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
+The non-B TDS1002 now adds full 2500-point calibrated sample/average records and 1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, 500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
 
-## Install the alpha.3 candidate once published
+## Install the published preview
 
 ```sh
 cargo add instrument-driver-tektronix@=0.4.0-alpha.3
 dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.4.0-alpha.3]"
 ```
 
-Use the [complete hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) before connecting equipment. It uses exact public package versions and an in-memory development connector. Select this family's factories explicitly; adding a package never probes or opens hardware. The [release source tag](https://github.com/josh-hemphill/instrument-components-tektronix/tree/driver-v0.3.0-alpha.1) selects the coordinated release once published; the latest branch contains ongoing development.
-
+Register the Tektronix factories explicitly. The [hardware-free package example](https://github.com/josh-hemphill/instrument-components/tree/v0.4.0-alpha.3/validation/public-preview)
+shows static Rust and C# composition with a development connector. Consult the
+[TDS1002 factory and operation constraints](spec/extended-capabilities.md)
+before selecting a model or transport.
 
 Models and aliases are passive hints carried forward from main commit
 `5eb92b17f775d326e5a3542ee40855b156321745`: AFG31000, FCA3100, MDO3024, RSA306B.
 See `provenance/identities.json` for every manufacturer alias and the source
 resolution, and `provenance/source.json` for frozen source hashes. A hint is not
-a claim that every listed model implements these commands. Suspicious inherited
-identities, including Keithley's E36312A hint, are preserved as unvalidated data.
+a claim that every listed model implements these commands.
 
 Applications explicitly register `sync_factories` / `native_factories` in Rust,
 or `Drivers.Factories` / `Drivers.NativeFactories` in C#. Connector ownership,
 serialization, cancellation, recovery and class views use the public SDK. No
 runtime assembly loading, reflection activation, or core registry installation
 is required. Multiple class views share the same opened handle. Factories have
-one canonical identity for equivalent aliases; the 2602B is one DMM+PSU factory.
+one canonical identity for equivalent aliases.
 
 Supported channel IDs are inherited hints, not complete physical inventories.
 Supply and generator outputs are unknown by default: metadata channel count and
@@ -47,9 +48,7 @@ It never implies reset. DMM/counter/power-meter output-off is a no-op for their
 modeled outputs. Temperature results default to Unknown physical units, also
 through Read/Fetch; no Celsius assumption or unit configuration command is sent.
 Generic remote-sense enable/disable maps Internal to OFF and External to ON,
-following the legacy source documentation. N6705 sense remains unsupported.
-DMM6500 ranged measurements explicitly preserve the old generic wire commands;
-this source-derived behavior still requires device evidence.
+following the legacy source documentation.
 
 `profiles.json` is the production wire plan. `cases.json` is a separately
 specified golden traffic/value corpus; its generation never reads production
@@ -79,7 +78,7 @@ Use a `ConnectionBinding` containing the canonical driver ID, exact endpoint and
 The committed exact wire cases now execute through endpoint bindings, including sparse channel IDs, per-operation transport failures and closed-handle checks. Source evidence remains distinct from physical evidence. All model hints in this repository are in initial scope; physical validation is pending.
 
 
-## AFG3022B and AFG31022 continuous output
+## AFG3022B and AFG31022 continuous output in current source
 
 Register Rust `afg::Factory` or C# `AfgFactory` explicitly in the application's
 driver registry. Select the exact model and commission one channel per
@@ -95,9 +94,9 @@ surface for each model. Tektronix documents AFG31022. An instrument labeled
 AFG31022B would require its own identity and command evidence. The new
 factories are pending a package release and physical verification.
 
-## TDS1002 scalar subset in the 0.3 release target
+## Historical TDS1002 scalar subset in 0.3
 
-The exact confirmed model is **TDS1002**, without A/B. The coordinated **0.3.0-alpha.1** target includes its explicit manual-derived scalar backend. The historical 0.2 distribution excludes this factory. Hardware validation remains pending. Current package execution and Council distribution review gate publication; check the matching release for public availability.
+The exact confirmed model is **TDS1002**, without A/B. The published **0.3.0-alpha.1** packages introduced its manual-derived scalar backend. This historical section describes that subset. Hardware validation remains pending.
 
 Register Rust `tds1002::Factory` / C# `Tds1002Factory` explicitly, with exact endpoint bindings and frozen module/probe/commissioning configuration. Each selected endpoint has its own probe factors. Current development source admits commissioned **TDS2CM, TDS2CMA and TDS2CMAX** GPIB modules. The [module compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) cites the exact-model manufacturer table; original CM is discontinued and Tektronix does not guarantee EMI specifications for that pairing. **TDS2MEM does not supply GPIB**. No direct USB/B-model adapter assumption or automatic interface discovery is made. Manufacturer TEKTRONIX and exact models TDS1002/TDS 1002 are passive matches; A/B aliases never match.
 
@@ -115,8 +114,12 @@ The [specification](spec/models/TDS1002.md) defines every command/range/parser/s
 
 An uncertain IO/parse/Device failure or active cancellation quarantines the whole handle. Cancellation may leave an acquisition running; resynchronize/recommission externally and reopen. There is no implicit STOP/clear/reset/retry or mode restoration. Close releases owned resources once, preserves borrowed resources and never claims device shutdown. Source/packed Native AOT evidence is software conformance, separate from hardware evidence and from OpenTAP host compatibility.
 
-## Coordinated 0.3 release
+## Release verification
 
-The 0.3.0-alpha.1 distribution includes the current merged software implementation and uses exact matching SDK dependencies. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
+The alpha.3 release passed fresh public-package tests on Linux and Windows x64
+with .NET 8 and 10. The [five-vendor public composition](https://github.com/josh-hemphill/instrument-components-keysight/actions/runs/48018322119)
+also ran the published driver.
 
-See [procedure feedback controls](spec/procedure-feedback.md) for delayed timebase/position/reset, exact trigger and channel-position boundaries, owned calibrated capture and required migration. Check the versioned release for package availability.
+See [procedure feedback controls](spec/procedure-feedback.md) for delayed
+timebase and position, reset, trigger and channel-position boundaries, and
+owned calibrated capture.
