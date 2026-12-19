@@ -390,6 +390,24 @@ fn unit(body: &str) -> Result<AmplitudeUnit> {
         _ => Err(parse()),
     }
 }
+// Equivalent to f64::next_up on Rust 1.85. IEEE 754 encodings increase
+// with magnitude, so the step reverses for negative values.
+fn next_higher(value: f64) -> f64 {
+    if value.is_nan() || value == f64::INFINITY {
+        return value;
+    }
+    if value == 0.0 {
+        return f64::from_bits(1);
+    }
+    let bits = value.to_bits();
+    f64::from_bits(if value > 0.0 { bits + 1 } else { bits - 1 })
+}
+
+fn readback_bounds(value: f64, tolerance: f64) -> std::ops::RangeInclusive<f64> {
+    // The next value below x is the reflection of the next value above -x.
+    -next_higher(-(value - tolerance))..=next_higher(value + tolerance)
+}
+
 fn real(value: f64) -> String {
     let number = format!("{value:.11E}");
     let (mantissa, exponent) = number
@@ -590,9 +608,7 @@ impl Core {
             if reply {
                 confirm((received - value).abs() <= tolerance)?;
             } else {
-                let lower = (value - tolerance).next_down();
-                let upper = (value + tolerance).next_up();
-                confirm((lower..=upper).contains(&received))?;
+                confirm(readback_bounds(value, tolerance).contains(&received))?;
             }
             Ok(reply.then_some(CatalogReply::Amplitude(AmplitudeReading {
                 value: received,
@@ -879,5 +895,40 @@ impl Engine for Core {
 
     fn decode(&self, check: Check, body: &str) -> Result<Option<CatalogReply>> {
         check(body.trim())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{next_higher, readback_bounds};
+
+    #[test]
+    fn readback_accepts_only_one_extra_step_at_each_end() {
+        let tiny = f64::from_bits(1);
+        let bounds = readback_bounds(0.5, 0.5);
+        assert!(bounds.contains(&-tiny));
+        assert!(!bounds.contains(&(-2.0 * tiny)));
+        assert!(bounds.contains(&(1.0 + f64::EPSILON)));
+        assert!(!bounds.contains(&(1.0 + 2.0 * f64::EPSILON)));
+        assert!(!bounds.contains(&f64::NAN));
+    }
+
+    #[test]
+    fn adjacent_bounds_preserve_signed_zero_and_extremes() {
+        let tiny = f64::from_bits(1);
+        for (value, higher) in [
+            (f64::NEG_INFINITY, f64::MIN),
+            (-1.0, -1.0 + f64::EPSILON / 2.0),
+            (-tiny, -0.0),
+            (-0.0, tiny),
+            (0.0, tiny),
+            (tiny, tiny * 2.0),
+            (1.0, 1.0 + f64::EPSILON),
+            (f64::MAX, f64::INFINITY),
+            (f64::INFINITY, f64::INFINITY),
+        ] {
+            assert_eq!(next_higher(value).to_bits(), higher.to_bits());
+        }
+        assert!(next_higher(f64::NAN).is_nan());
     }
 }
