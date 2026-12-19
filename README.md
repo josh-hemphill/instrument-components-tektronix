@@ -1,17 +1,16 @@
 # Instrument Components Tektronix drivers
 
-This source builds the **0.4.0-alpha.4** prerelease with the matching SDK. Physical hardware verification remains pending. [Alpha.4 integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.4/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
+**0.4.0-alpha.4** is published for Rust and .NET. Use the matching **0.4.0-alpha.4** Instrument Components SDK. Physical hardware verification remains pending.
 
-**0.4.0-alpha.3** is published with the matching Instrument Components SDK. It includes passive inspection of the TDS1002's initial operations and configured inputs. Physical hardware verification is pending. [GitHub prerelease](https://github.com/josh-hemphill/instrument-components-tektronix/releases/tag/driver-v0.4.0-alpha.3)
+[Driver prerelease](https://github.com/josh-hemphill/instrument-components-tektronix/releases/tag/driver-v0.4.0-alpha.4) · [SDK integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.4/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
 
-Use the [alpha.4 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/latest/docs/releases/0.4.0-alpha.4/INTEGRATION.md) to compose the driver in a host application. The [device contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
+The package supports passive inspection of the TDS1002's initial operations and configured inputs. The [device contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
 
 The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2CMA and TDS2CMAX on the exact non-B TDS1002. The [manufacturer compatibility decision](spec/models/TDS1002-MODULE-COMPATIBILITY.md) resolves the earlier CM uncertainty. The original module is discontinued and Tektronix does not guarantee EMI specifications for that pairing.
 
 The non-B TDS1002 now adds full 2500-point calibrated sample/average records and 1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, 500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
-
-## Install alpha.4 when published
+## Install the published preview
 
 ```sh
 cargo add instrument-driver-tektronix@=0.4.0-alpha.4
