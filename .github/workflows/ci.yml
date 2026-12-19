@@ -10,6 +10,13 @@ permissions:
   contents: read
   actions: read
 jobs:
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85.0
+      - run: cargo test --lib
+      - run: cargo test --lib --locked --all-features
   release-identity:
     runs-on: ubuntu-latest
     steps:
