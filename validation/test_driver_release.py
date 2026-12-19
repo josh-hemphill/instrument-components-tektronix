@@ -96,6 +96,21 @@ class DriverRelease(unittest.TestCase):
                 target.write_text(text.replace(before, after), encoding='utf-8')
                 self.candidate(reason)
 
+    def test_extra_dependency_tables(self):
+        for version in (PREVIEW, STABLE):
+            for table in ('build-dependencies', 'build_dependencies', 'dev_dependencies'):
+                with self.subTest(version=version, table=table):
+                    self.fixture(version)
+                    if version == PREVIEW:
+                        (self.root/COHORT).write_bytes((ROOT/COHORT).read_bytes())
+                    with (self.root/'Cargo.toml').open('a', encoding='utf-8') as manifest:
+                        manifest.write(f'\n[{table}]\ninstrument-extra = "={version}"\n')
+                    reason = 'Cargo edge mismatch: ' + table
+                    if version == PREVIEW:
+                        self.check('--tag', 'driver-v' + version, error=reason)
+                    else:
+                        self.candidate(reason)
+
     def test_approval(self):
         path = self.root / COHORT
         path.write_bytes(path.read_bytes() + b' ')

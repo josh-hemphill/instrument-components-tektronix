@@ -47,6 +47,9 @@ def check_cargo(version):
         ('dependencies', {'instrument-api', 'instrument-scpi'}),
         ('dev-dependencies', {'instrument-runtime', 'instrument-testkit'}),
         ('build-dependencies', set()),
+        # Edition 2021 also recognizes legacy underscore tables.
+        ('build_dependencies', set()),
+        ('dev_dependencies', set()),
     ]:
         found = set()
         for name, spec in cargo.get(table, {}).items():

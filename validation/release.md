@@ -8,7 +8,7 @@ python3 validation/driver_release.py --tag driver-v0.4.0-alpha.4
 python3 validation/test_driver_release.py -v
 ```
 
-Expect `0.4.0-alpha.4` and four passing tests. The preview workflow uses
+Expect `0.4.0-alpha.4` and five passing tests. The preview workflow uses
 this default mode. It accepts only the pinned alpha.4 declarations and
 SDK cohort. The test suite also rehearses a coordinated 0.4.0 stable
 candidate in temporary files with synthetic evidence.
