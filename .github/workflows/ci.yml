@@ -10,6 +10,15 @@ permissions:
   contents: read
   actions: read
 jobs:
+  release-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python validation/driver_release.py --tag driver-v0.4.0-alpha.4
+      - run: python validation/test_driver_release.py -v
   acceptance:
     runs-on: ubuntu-latest
     steps:
