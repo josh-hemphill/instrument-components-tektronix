@@ -4,13 +4,21 @@ on:
     branches: [latest]
   pull_request:
     branches: [latest]
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
   workflow_call:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   msrv:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.action != 'labeled' ||
+      github.event.label.name == 'ci-full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +26,10 @@ jobs:
       - run: cargo test --lib
       - run: cargo test --lib --locked --all-features
   release-identity:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.action != 'labeled' ||
+      github.event.label.name == 'ci-full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +39,10 @@ jobs:
       - run: python validation/driver_release.py --tag driver-v0.4.0-alpha.4
       - run: python validation/test_driver_release.py -v
   acceptance:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.action != 'labeled' ||
+      github.event.label.name == 'ci-full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +57,10 @@ jobs:
   # Every platform consumes the one locked external SDK producer; publication remains separate.
   package:
     needs: acceptance
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci-full') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
     uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@9c521157b8123ddf421f328e7bf4dbbee6ae8338
     with:
       validation_ref: 9c521157b8123ddf421f328e7bf4dbbee6ae8338
