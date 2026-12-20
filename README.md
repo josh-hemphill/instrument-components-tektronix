@@ -20,7 +20,10 @@ dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.4.0-alph
 Register the Tektronix factories explicitly. The [hardware-free package example](https://github.com/josh-hemphill/instrument-components/tree/v0.4.0-alpha.4/validation/public-preview)
 shows static Rust and C# composition with a development connector. Consult the
 [TDS1002 factory and operation constraints](spec/extended-capabilities.md)
-before selecting a model or transport.
+before selecting a model or transport. When porting a procedure that sets a
+trigger offset, [check which position the current view edits](spec/procedure-feedback.md#horizontal-position-by-view).
+Use main position in Main view. The driver provides no independent delayed
+position control while Main stays active.
 
 Models and aliases are passive hints carried forward from main commit
 `5eb92b17f775d326e5a3542ee40855b156321745`: AFG31000, FCA3100, MDO3024, RSA306B.
