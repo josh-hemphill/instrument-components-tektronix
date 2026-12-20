@@ -3,7 +3,7 @@ on:
   push:
     branches: [latest]
   pull_request:
-    branches: [latest]
+    branches: [latest, staging]
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
   workflow_call:
@@ -59,8 +59,8 @@ jobs:
     needs: acceptance
     if: >-
       github.event_name != 'pull_request' ||
-      (contains(github.event.pull_request.labels.*.name, 'ci-full') &&
-      (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
+      ((github.base_ref == 'latest' || contains(github.event.pull_request.labels.*.name, 'ci-full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
     uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@9c521157b8123ddf421f328e7bf4dbbee6ae8338
     with:
       validation_ref: 9c521157b8123ddf421f328e7bf4dbbee6ae8338
