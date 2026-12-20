@@ -4,7 +4,47 @@ The published `0.4.0-alpha.3` driver includes these additions for the original T
 
 Trigger-level validation uses exact canonical decimal arithmetic against `(-8-position)*scale <= volts <= (8-position)*scale`, selected channel, actual scale/probe/position and non-inverted triggering. It admits exact documented endpoints, including shifted high-probe envelopes, and refuses the immediately outside representable request. Vertical-position bounds use actual BNC scale and exact products; both channels have independent position. Impossible/malformed live replies are typed failures, including very large NR3 values in .NET.
 
-New neutral Main/Window/Zone view, delayed-scale, horizontal-position and probe-factor operations map to own-model commands. Main edits/acquires MAIN; Window edits/acquires DEL; Zone edits DEL while acquiring MAIN. Main readback always queries MAIN in every view. Delayed setters refuse target>MAIN instead of letting the instrument silently change MAIN. Owned delayed geometry is preserved when MAIN changes; passive factory DEL does not prevent the existing fast MAIN/SAMPLE path. PeakDetect requires the actual acquisition scale>=5us/div inclusive. Horizontal position has a −4*editing-scale floor and own-model positive20ms/50ms/50s limits; AUTO roll forbids editing. Returned position is observed native state.
+## Horizontal position by view
+
+For the original TDS1002, `OscilloscopeSetHorizontalPosition` and
+`OscilloscopeReadHorizontalPosition` use the instrument’s current view.
+The driver reads the view before choosing the position. A position request
+does not switch views.
+
+| Current view | Position write and readback | Scale used for position limits | Acquisition timebase |
+| --- | --- | --- | --- |
+| Main | `:HOR:MAIN:POS` and `:HOR:MAIN:POS?` | Main | Main |
+| Window | `:HOR:DEL:POS` and `:HOR:DEL:POS?` | Delayed | Delayed |
+| Zone | `:HOR:DEL:POS` and `:HOR:DEL:POS?` | Delayed | Main |
+
+**Porting a legacy procedure.** Use main position for a trigger offset in
+Main view. If an existing procedure must change the delayed position while
+keeping Main active, that operation is unsupported. Substituting an ordinary
+position write would move the main trigger offset. If the procedure permits
+a view change, use `OscilloscopeSetHorizontalView` to select Zone to keep
+acquiring on the main timebase, or Window to acquire on the delayed timebase.
+Then set the delayed position. Check the returned position in seconds. The
+driver reports the instrument’s readback, which can differ from the requested
+value. Returning to Main requires a separate view change.
+
+`OscilloscopeSetDelayedTimebaseScale` changes seconds per division.
+It cannot set a position in seconds. `OscilloscopeReadTimebaseScale` always
+reads the main scale, and `OscilloscopeReadDelayedTimebaseScale` always
+reads the delayed scale.
+
+The minimum position is −4 times the editing scale. The maximum is 20 ms at
+up to 10 ns/div, 50 ms above 10 ns/div through 100 µs/div, and 50 s above
+100 µs/div. In AUTO trigger mode, the driver refuses position edits at an
+acquisition timebase of 100 ms/div or slower. In Zone, check that condition
+against the main scale even though the position limits use the delayed scale.
+
+The delayed scale setter rejects a target above the main scale. When changing
+the main scale, the driver checks that the delayed scale stays unchanged if
+the driver owns it or the view is Window or Zone. This check covers the scale
+only. In Main view, a factory default delayed scale can follow a faster main
+scale. Peak Detect requires an acquisition timebase of at least 5 µs/div.
+
+## Readback and acquisition checks
 
 Read-only prospective guards precede HEAD/VERB normalization, preserving a completed epoch on benign refusal. Scalar decoding accepts exact matching short/full headers and documented arguments, including MAI in MAIN paths; it rejects wrong-channel/path headers, repeated colon/query markers and extra records. Settings and post-change collateral/view/mode checks remain explicit. Probe setters restore only the physically declared1/10/100/1000 factor; read reports actual valid display state. Reset uses *RST, *OPC? and error-bit-aware ESR proof, restores running/AUTO/EDGE/probe10 defaults, invalidates acquisition intent and does not repair an uncertain message stream.
 
