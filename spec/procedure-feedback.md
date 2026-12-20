@@ -21,10 +21,11 @@ does not switch views.
 Main view. If an existing procedure must change the delayed position while
 keeping Main active, that operation is unsupported. Substituting an ordinary
 position write would move the main trigger offset. If the procedure permits
-a view change, explicitly select Zone or Window with
-`OscilloscopeSetHorizontalView` before setting the delayed position. Check the
-returned position in seconds, which can differ from the request because the
-instrument quantizes it. Returning to Main requires a separate view change.
+a view change, use `OscilloscopeSetHorizontalView` to select Zone to keep
+acquiring on the main timebase, or Window to acquire on the delayed timebase.
+Then set the delayed position. Check the returned position in seconds. The
+driver reports the instrument’s readback, which can differ from the requested
+value. Returning to Main requires a separate view change.
 
 `OscilloscopeSetDelayedTimebaseScale` changes seconds per division.
 It cannot set a position in seconds. `OscilloscopeReadTimebaseScale` always
@@ -37,10 +38,11 @@ up to 10 ns/div, 50 ms above 10 ns/div through 100 µs/div, and 50 s above
 acquisition timebase of 100 ms/div or slower. In Zone, check that condition
 against the main scale even though the position limits use the delayed scale.
 
-The delayed scale setter rejects a target above the main scale. The driver
-preserves owned delayed geometry when the main scale changes. A passive
-factory delayed scale still permits the fast Main/Sample path. Peak Detect
-requires an acquisition timebase of at least 5 µs/div.
+The delayed scale setter rejects a target above the main scale. When changing
+the main scale, the driver checks that the delayed scale stays unchanged if
+the driver owns it or the view is Window or Zone. This check covers the scale
+only. In Main view, a factory default delayed scale can follow a faster main
+scale. Peak Detect requires an acquisition timebase of at least 5 µs/div.
 
 ## Readback and acquisition checks
 
