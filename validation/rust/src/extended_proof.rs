@@ -201,7 +201,11 @@ fn factory(id: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn Dri
                     },
                     channel_1_probe: Probe::X1,
                     channel_2_probe: Probe::X1,
-                    commissioning: Commissioning::QualifiedGpibNormalModeConfirmed,
+                    commissioning: if id.contains("|L|") {
+                        Commissioning::GpibPollAndPulseTriggerPreview
+                    } else {
+                        Commissioning::QualifiedGpibNormalModeConfirmed
+                    },
                 },
             }],
             host.clone(),

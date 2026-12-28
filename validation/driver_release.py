@@ -11,9 +11,9 @@ VENDOR = 'tektronix'
 RUST = 'instrument-driver-' + VENDOR
 NUGET = 'InstrumentComponents.Drivers.' + VENDOR.capitalize()
 PROJECT = f'dotnet/{NUGET}/{NUGET}.csproj'
-PREVIEW = '0.4.0-alpha.4'
-SOURCE = '9c521157b8123ddf421f328e7bf4dbbee6ae8338'
-DIGEST = 'c37b221fda96046f7c977cb948aaeed8554603329197fd39e54a3daf09e2f445'
+PREVIEW = '0.4.0-alpha.5'
+SOURCE = 'ed29f80bd1a396dc52f1cc6941b5c572e8761c90'
+DIGEST = '65c5dd7348df98700ce1440af75371a574d529f8ff4890319c9c3b1874d867f3'
 
 
 def require(condition, reason):

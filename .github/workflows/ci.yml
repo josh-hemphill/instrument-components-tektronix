@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python validation/driver_release.py --tag driver-v0.4.0-alpha.4
+      - run: python validation/driver_release.py --tag driver-v0.4.0-alpha.5
       - run: python validation/test_driver_release.py -v
   acceptance:
     if: >-
@@ -54,6 +54,7 @@ jobs:
       - run: python spec/afg/check-audit.py
       - run: python spec/acceptance/reproduce-tds1002.py
       - run: python spec/acceptance/trigger-boundaries.py --check
+      - run: python spec/acceptance/poll-and-pulse.py --check
   # Every platform consumes the one locked external SDK producer; publication remains separate.
   package:
     needs: acceptance
@@ -61,7 +62,7 @@ jobs:
       github.event_name != 'pull_request' ||
       ((github.base_ref == 'latest' || contains(github.event.pull_request.labels.*.name, 'ci-full')) &&
        (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@9c521157b8123ddf421f328e7bf4dbbee6ae8338
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@ed29f80bd1a396dc52f1cc6941b5c572e8761c90
     with:
-      validation_ref: 9c521157b8123ddf421f328e7bf4dbbee6ae8338
+      validation_ref: ed29f80bd1a396dc52f1cc6941b5c572e8761c90
       sdk_cohort: validation/sdk-cohort.json

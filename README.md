@@ -1,8 +1,8 @@
 # Instrument Components Tektronix drivers
 
-**0.4.0-alpha.4** is published for Rust and .NET. Use the matching **0.4.0-alpha.4** Instrument Components SDK. Physical hardware verification remains pending.
+**0.4.0-alpha.5** is published for Rust and .NET. Use the matching **0.4.0-alpha.5** Instrument Components SDK. Physical hardware verification remains pending.
 
-[Driver prerelease](https://github.com/josh-hemphill/instrument-components-tektronix/releases/tag/driver-v0.4.0-alpha.4) · [SDK integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.4/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
+[Driver prerelease](https://github.com/josh-hemphill/instrument-components-tektronix/releases/tag/driver-v0.4.0-alpha.5) · [SDK integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.5/docs/releases/0.4.0-alpha.5/INTEGRATION.md)
 
 The package supports passive inspection of the TDS1002's initial operations and configured inputs. The [device contracts](spec/extended-capabilities.md) cover model and option applicability, native commands, and recovery behavior.
 
@@ -10,14 +10,16 @@ The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2C
 
 The non-B TDS1002 now adds full 2500-point calibrated sample/average records and 1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, 500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
+Nonblocking polling, verified abort and pulse-width triggering are available for the TDS1002 when an application selects `GpibPollAndPulseTriggerPreview` commissioning. They are ready to use for bring-up but have not been tested on a physical scope. See [polling, abort and pulse width](https://github.com/josh-hemphill/instrument-components-tektronix/blob/latest/spec/poll-and-pulse.md).
+
 ## Install the published preview
 
 ```sh
-cargo add instrument-driver-tektronix@=0.4.0-alpha.4
-dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.4.0-alpha.4]"
+cargo add instrument-driver-tektronix@=0.4.0-alpha.5
+dotnet add package InstrumentComponents.Drivers.Tektronix --version "[0.4.0-alpha.5]"
 ```
 
-Register the Tektronix factories explicitly. The [hardware-free package example](https://github.com/josh-hemphill/instrument-components/tree/v0.4.0-alpha.4/validation/public-preview)
+Register the Tektronix factories explicitly. The [hardware-free package example](https://github.com/josh-hemphill/instrument-components/tree/v0.4.0-alpha.5/validation/public-preview)
 shows static Rust and C# composition with a development connector. Consult the
 [TDS1002 factory and operation constraints](spec/extended-capabilities.md)
 before selecting a model or transport. When porting a procedure that sets a
