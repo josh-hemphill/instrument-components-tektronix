@@ -5,7 +5,15 @@ using InstrumentComponents.Scpi;
 namespace InstrumentComponents.Drivers.Tektronix;
 public enum Tds1002CommunicationModule { Unknown,Tds2Cm,Tds2Cma,Tds2Cmax,Tds2Mem }
 public enum Tds1002Probe { Unknown,X1,X10,X100,X1000 }
-public enum Tds1002Commissioning { Unknown,QualifiedGpibNormalModeConfirmed }
+public enum Tds1002Commissioning
+{
+    Unknown,
+    QualifiedGpibNormalModeConfirmed,
+    /// <summary>Everything in QualifiedGpibNormalModeConfirmed, plus nonblocking polling, verified abort and
+    /// pulse-width triggering. Applications can select it for bench bring-up. The added operations have not been
+    /// tested on a physical scope.</summary>
+    GpibPollAndPulseTriggerPreview,
+}
 public sealed record Tds1002Configuration(Tds1002CommunicationModule CommunicationModule,Tds1002Probe Channel1Probe,Tds1002Probe Channel2Probe,Tds1002Commissioning Commissioning);
 public sealed record Tds1002Binding(Endpoint Endpoint,Tds1002Configuration Configuration);
 /// <summary>Explicit non-B scalar subset. Measurements replace acquisition state
@@ -30,6 +38,7 @@ public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspectio
         Operation.CatalogOscilloscopeSetTriggerMode,Operation.CatalogOscilloscopeSetTriggerSource,Operation.CatalogOscilloscopeSetTriggerSlope,Operation.CatalogOscilloscopeSetTriggerLevel,
         Operation.CatalogOscilloscopeSetChannelPosition,Operation.CatalogOscilloscopeReadChannelPosition,Operation.CatalogOscilloscopeSetChannelBandwidthLimit,Operation.CatalogOscilloscopeSetChannelInverted,
         Operation.CatalogOscilloscopeAutoset,Operation.CatalogOscilloscopeWaitSingle,Operation.CatalogOscilloscopeCaptureWaveform}.ToFrozenSet();
+    private static readonly FrozenSet<Operation> PollAndPulseSupported=Supported.Concat([Operation.CatalogOscilloscopePollSingle,Operation.CatalogOscilloscopeAbortAcquisition,Operation.CatalogOscilloscopeConfigurePulseWidthTrigger]).ToFrozenSet();
     public Tds1002Factory(IEnumerable<Tds1002Binding> bindings,IScpiConnector connector,IAsyncScpiConnector? nativeConnector=null)
     {
         if(bindings is null||connector is null)throw Bad();var entries=bindings.Take(4097).ToArray();
@@ -38,20 +47,21 @@ public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspectio
         {
             if(binding is null)throw Bad();EndpointValid(binding.Endpoint);var configuration=binding.Configuration;
             if(configuration is null||configuration.CommunicationModule is not(Tds1002CommunicationModule.Tds2Cm or Tds1002CommunicationModule.Tds2Cma or Tds1002CommunicationModule.Tds2Cmax)
-                ||configuration.Commissioning!=Tds1002Commissioning.QualifiedGpibNormalModeConfirmed)throw Bad();
-            var core=new Core(Factor(configuration.Channel1Probe),Factor(configuration.Channel2Probe));
+                ||configuration.Commissioning is not(Tds1002Commissioning.QualifiedGpibNormalModeConfirmed or Tds1002Commissioning.GpibPollAndPulseTriggerPreview))throw Bad();
+            var core=new Core(Factor(configuration.Channel1Probe),Factor(configuration.Channel2Probe),configuration.Commissioning==Tds1002Commissioning.GpibPollAndPulseTriggerPreview);
             if(!routes.TryAdd(NativeMessages.Key(binding.Endpoint),core))throw Bad();
         }
         _routes=routes.ToFrozenDictionary();_connector=connector;_native=nativeConnector;
     }
     private static uint Factor(Tds1002Probe probe)=>probe switch{Tds1002Probe.X1=>1,Tds1002Probe.X10=>10,Tds1002Probe.X100=>100,Tds1002Probe.X1000=>1000,_=>throw Bad()};
-    public DriverDescriptor Descriptor=>new("tektronix.tds1002",DriverContract.Major,new[]{"TDS1002","TDS 1002"}.Select(m=>new ExactIdentityRule("scpi","TEKTRONIX",m)),Supported);
+    // The union across bindings; each open narrows it to its own commissioning.
+    public DriverDescriptor Descriptor=>new("tektronix.tds1002",DriverContract.Major,new[]{"TDS1002","TDS 1002"}.Select(m=>new ExactIdentityRule("scpi","TEKTRONIX",m)),_routes.Values.Any(c=>c.PollAndPulse)?PollAndPulseSupported:Supported);
     public IReadOnlySet<ExecutionMode> ExecutionModes=>NativeMessages.Modes(_native is not null);
     private Core Selected(DriverOpenContext context)
     {
         EndpointValid(context.Candidate.Endpoint);if(!Enum.IsDefined(context.Ownership))throw Bad();
         if(!_routes.TryGetValue(NativeMessages.Key(context.Candidate.Endpoint),out var core))throw Bad();
-        if(context.RequiredOperations is{} required&&!required.IsSubsetOf(Supported))throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
+        if(context.RequiredOperations is{} required&&!required.IsSubsetOf(core.Operations))throw NativeMessages.Error(DriverErrorKind.UnsupportedOperation,"Unsupported TDS1002 operation");
         return core.Clone();
     }
     public IReadOnlySet<Operation> InspectOperations(DriverOpenContext context, MessageCapabilities declared)
@@ -100,9 +110,10 @@ public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspectio
     {if(body!=expected)throw known.Contains(body,StringComparer.Ordinal)?Device():Parse();return null;}
     private static CatalogReply? ProbeValue(string body,uint expected)
     {var value=Integer(body,1000);if(value is not(1 or 10 or 100 or 1000))throw Parse();if(value!=expected)throw Device();return null;}
-    private sealed partial class Core(uint channel1,uint channel2):IMessageEngine
+    private sealed partial class Core(uint channel1,uint channel2,bool pollAndPulse):IMessageEngine
     {
-        public IReadOnlySet<Operation> Operations=>Supported;
+        internal bool PollAndPulse=>pollAndPulse;
+        public IReadOnlySet<Operation> Operations=>pollAndPulse?PollAndPulseSupported:Supported;
         private uint Probe(uint channel)=>Array.IndexOf(InputChannels,channel) switch{0=>channel1,1=>channel2,_=>throw Bad()};
         private static MessageStep Query(string message,Func<string,CatalogReply?> check)=>new(message,b=>check(Scalar(message,b)));
         private static MessageStep Write(string message)=>new(message);
@@ -122,7 +133,7 @@ public sealed partial class Tds1002Factory:IDriverFactory, IScpiFactoryInspectio
         }
         public IReadOnlyList<MessageStep> Prepare(CatalogRequest request)
         {
-            if(_pending is not null&&request is not(OscilloscopeWaitSingleRequest or DeviceClearRequest or ResetRequest))throw Bad();
+            if(_pending is not null&&request is not(OscilloscopeWaitSingleRequest or OscilloscopePollSingleRequest or OscilloscopeAbortAcquisitionRequest or DeviceClearRequest or ResetRequest))throw Bad();
             if(Horizontal(request) is {} horizontal)return horizontal;
             if(request is DeviceClearRequest)return[new("",Action:InstrumentComponents.Scpi.Procedural.MessageAction.DeviceClear)];if(request is ClearStatusRequest)return[new("*CLS"),new("*ESR?",b=>{if(Integer(b,255)!=0)throw Device();return null;})];
             if(Extended(request) is {} extended)return extended;

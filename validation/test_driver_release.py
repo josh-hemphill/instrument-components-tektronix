@@ -12,7 +12,7 @@ CLI = ROOT / 'validation/driver_release.py'
 CONFIG = 'driver-package.json'
 COHORT = 'validation/sdk-cohort.json'
 PROJECT = json.loads((ROOT/CONFIG).read_bytes())['dotnetProject']
-PREVIEW = '0.4.0-alpha.4'
+PREVIEW = '0.4.0-alpha.5'
 STABLE = '0.4.0'
 TAG = 'driver-v' + STABLE
 FLAG = '--stable-candidate'
@@ -85,7 +85,7 @@ class DriverRelease(unittest.TestCase):
             ('Cargo.toml', 'instrument-runtime =', '# instrument-runtime =', 'Cargo edge'),
             (PROJECT, '<Version>', '<PackageID>Other</PackageID><Version>', 'packageid'),
             (PROJECT, '<Version>', '<packageVersion>0.3.0</packageVersion><Version>', 'packageversion'),
-            (PROJECT, '[0.4.0]', '[0.4.0-alpha.4]', 'packagereference'),
+            (PROJECT, '[0.4.0]', '[0.4.0-alpha.5]', 'packagereference'),
             (PROJECT, ' != ', ' == ', 'projectreference'),
         ]:
             with self.subTest(field=before):

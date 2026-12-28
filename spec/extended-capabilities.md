@@ -16,6 +16,7 @@ Single, WaitSingle and CaptureWaveform require ExclusiveSession across operation
 |---|---|
 | Single | Guard MAIN/YT/EDGE/NORMAL, legal timebase, acquisition mode/count and displayed channels; STOP; STOPA SEQ; verify SEQUENCE; RUN. Starts an owned pending epoch, without waiting. |
 | WaitSingle | Require an owned pending epoch; bounded OPC=1, STATE=0, STOPA=SEQUENCE, unchanged mode and NUMACQ=1 or requested averaging count, clean ESR. Produces a completed capture epoch. |
+| PollSingle, AbortAcquisition, ConfigurePulseWidthTrigger | Need `GpibPollAndPulseTriggerPreview` commissioning. See [polling, abort and pulse width](poll-and-pulse.md). |
 | CaptureWaveform(channel) | Require an owned completed epoch and displayed source; recheck frame state/timebase/probe, configure ASC/width1/start1/stop2500, verify source/bounds/preamble, read full CURVE and recheck stopped acquisition/count/ESR. |
 | SetAcquisitionMode | SAMPLE, AVERAGE or PEAKDETECT. Peak requires timebase≥5 µs/div; faster timebases fall back to SAMPLE and are rejected. |
 | SetAverageCount | Exactly4,16,64,128; verify native NUMAVG. |
@@ -46,7 +47,7 @@ Per-channel position uses displayed divisions, actual scale and declared probe f
 
 DeviceClear is explicit addressed recovery and invalidates epochs. ClearStatus discards event/status state but is not stream recovery. Generic Recover does not infer addressed clear or reset. Close preserves instrument outputs/settings and only releases ownership/resources.
 
-Adjacent delayed-window/XY, MATH/REF, cursor/screen-image transfer, binary waveform transfer, pulse/video trigger families are excluded until their own complete frame/state contracts are qualified. The main-channel sample and peak-envelope APIs do not claim support for those modes. Firmware and communication-module applicability remain commissioning assertions, not automatic discovery.
+Adjacent delayed-window/XY, MATH/REF, cursor/screen-image transfer, binary waveform transfer, video trigger families are excluded until their own complete frame/state contracts are qualified. The main-channel sample and peak-envelope APIs do not claim support for those modes. Firmware and communication-module applicability remain commissioning assertions, not automatic discovery.
 
 Independent scalar/control cases are in cases.json and their original manual-derived oracle shards. Full-frame, acquisition/trigger, malformed records, calibration boundaries and stale-setting cases are in validation/extended-cases.json. Generated fixtures contain static source for Native AOT. The same registered sync/native/worker corpus and per-exchange injected timeouts run from source and packed validation consumers. Core coordinator tests separately prove alias/board concurrency and cancellation. Matching-revision Linux/Windows x64 .NET8/10 source and packed Native AOT runs, generator drift checks and Council acceptance remain delivery gates. No test in this package establishes physical bench evidence.
 
