@@ -10,6 +10,8 @@ The published 0.4 baseline admits explicitly commissioned original TDS2CM, TDS2C
 
 The non-B TDS1002 now adds full 2500-point calibrated sample/average records and 1250-bin peak envelopes; owned Single→WaitSingle→Capture epochs; autoset with explicit settle; peak/average controls; NOISEREJ trigger coupling; source-aware trigger level, slope/mode, 500 ns–10 s holdoff set/read, per-channel position, inversion and bandwidth. Setting readbacks are checked, and addressed clear invalidates capture freshness. These controls retain GPIB-module/probe commissioning and finite-deadline requirements. Close is resource-only.
 
+Nonblocking polling, verified abort and pulse-width triggering are available for the TDS1002 when an application selects `GpibPollAndPulseTriggerPreview` commissioning. They are ready to use for bring-up but have not been tested on a physical scope. See [polling, abort and pulse width](https://github.com/josh-hemphill/instrument-components-tektronix/blob/latest/spec/poll-and-pulse.md).
+
 ## Install the published preview
 
 ```sh

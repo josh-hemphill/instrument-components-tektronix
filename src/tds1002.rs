@@ -38,6 +38,11 @@ impl Probe {
 pub enum Commissioning {
     Unknown,
     QualifiedGpibNormalModeConfirmed,
+    /// Everything in `QualifiedGpibNormalModeConfirmed`, plus nonblocking
+    /// polling, verified abort and pulse-width triggering. Applications can select
+    /// it for bench bring-up. The added operations have not been tested on a
+    /// physical scope.
+    GpibPollAndPulseTriggerPreview,
 }
 #[derive(Clone, Copy, Debug)]
 pub struct Configuration {
@@ -84,8 +89,17 @@ fn endpoint(value: &Endpoint) -> Result<()> {
 }
 #[path = "tds1002_acquisition.rs"]
 mod acquisition;
-fn operations() -> BTreeSet<Operation> {
+fn operations(poll_and_pulse: bool) -> BTreeSet<Operation> {
     use CatalogOperation::*;
+    let commissioned: &[CatalogOperation] = if poll_and_pulse {
+        &[
+            OscilloscopePollSingle,
+            OscilloscopeAbortAcquisition,
+            OscilloscopeConfigurePulseWidthTrigger,
+        ]
+    } else {
+        &[]
+    };
     [
         DeviceClear,
         ClearStatus,
@@ -124,7 +138,9 @@ fn operations() -> BTreeSet<Operation> {
         OscilloscopeWaitSingle,
         OscilloscopeCaptureWaveform,
     ]
-    .into_iter()
+    .iter()
+    .chain(commissioned)
+    .copied()
     .map(Operation::Catalog)
     .collect()
 }
@@ -142,11 +158,13 @@ impl Factory {
                 CommunicationModule::Tds2Cm
                     | CommunicationModule::Tds2Cma
                     | CommunicationModule::Tds2Cmax
-            ) || c.commissioning != Commissioning::QualifiedGpibNormalModeConfirmed
+            ) || c.commissioning == Commissioning::Unknown
             {
                 return Err(bad());
             }
             let core = Core {
+                poll_and_pulse: c.commissioning
+                    == Commissioning::GpibPollAndPulseTriggerPreview,
                 probes: [c.channel_1_probe.factor()?, c.channel_2_probe.factor()?],
                 state: std::sync::Mutex::new(acquisition::State::default()),
             };
@@ -178,7 +196,7 @@ impl Factory {
             .routes
             .get(&tx::endpoint_key(&context.candidate.endpoint))
             .ok_or_else(bad)?;
-        if !context.required.is_subset(&operations()) {
+        if !context.required.is_subset(&operations(core.poll_and_pulse)) {
             return Err(error(
                 ErrorKind::UnsupportedOperation,
                 "Unsupported TDS1002 operation",
@@ -224,7 +242,8 @@ impl DriverFactory for Factory {
                     model: model.into(),
                 })
                 .collect(),
-            operations: operations(),
+            // The union across bindings; each open narrows it to its own commissioning.
+            operations: operations(self.routes.values().any(|core| core.poll_and_pulse)),
         }
     }
     fn execution_modes(&self) -> BTreeSet<ExecutionMode> {
@@ -264,12 +283,14 @@ impl DriverFactory for Factory {
     }
 }
 struct Core {
+    poll_and_pulse: bool,
     probes: [u32; 2],
     state: std::sync::Mutex<acquisition::State>,
 }
 impl Clone for Core {
     fn clone(&self) -> Self {
         Self {
+            poll_and_pulse: self.poll_and_pulse,
             probes: self.probes,
             state: std::sync::Mutex::new(acquisition::State::default()),
         }
@@ -450,12 +471,19 @@ impl Core {
 impl Engine for Core {
     type Check = Check;
     fn operations(&self) -> BTreeSet<Operation> {
-        operations()
+        operations(self.poll_and_pulse)
     }
     fn prepare(&self, request: &CatalogRequest) -> Result<Vec<Step<Check>>> {
         use CatalogRequest::*;
         if self.state.lock().unwrap().pending.is_some()
-            && !matches!(request, OscilloscopeWaitSingle | DeviceClear | Reset)
+            && !matches!(
+                request,
+                OscilloscopeWaitSingle
+                    | OscilloscopePollSingle
+                    | OscilloscopeAbortAcquisition
+                    | DeviceClear
+                    | Reset
+            )
         {
             return Err(bad());
         }

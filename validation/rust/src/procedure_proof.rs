@@ -281,7 +281,11 @@ fn factory(case: &str, endpoint: &Endpoint, script: &Script) -> Result<Arc<dyn D
                         Probe::X10
                     },
                     channel_2_probe: Probe::X1,
-                    commissioning: Commissioning::QualifiedGpibNormalModeConfirmed,
+                    commissioning: if case.contains("|L|") {
+                        Commissioning::GpibPollAndPulseTriggerPreview
+                    } else {
+                        Commissioning::QualifiedGpibNormalModeConfirmed
+                    },
                 },
             }],
             host.clone(),
