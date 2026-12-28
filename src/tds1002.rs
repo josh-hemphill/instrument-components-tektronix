@@ -163,8 +163,7 @@ impl Factory {
                 return Err(bad());
             }
             let core = Core {
-                poll_and_pulse: c.commissioning
-                    == Commissioning::GpibPollAndPulseTriggerPreview,
+                poll_and_pulse: c.commissioning == Commissioning::GpibPollAndPulseTriggerPreview,
                 probes: [c.channel_1_probe.factor()?, c.channel_2_probe.factor()?],
                 state: std::sync::Mutex::new(acquisition::State::default()),
             };
